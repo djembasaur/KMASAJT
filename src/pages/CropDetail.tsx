@@ -23,7 +23,9 @@ export default function CropDetailPage() {
     <>
       <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-2 lg:pt-16 text-center">
         <Reveal>
-          <Kicker className="justify-center">INSA REMMY</Kicker>
+          <nav aria-label="Breadcrumb" className="text-sm text-pine-800">
+            <Link to="/supstrat">INSA REMMY</Link>
+          </nav>
           <h1 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(2.1rem,4.6vw,3.2rem)] leading-[1.06]">
             Supstrat za <em className="italic text-rasp-600">{crop.nameAcc}</em>
           </h1>
@@ -49,7 +51,7 @@ export default function CropDetailPage() {
         </Reveal>
 
         <Reveal delay={100} className="mt-10">
-          <Kicker>Specifikacija mešavine</Kicker>
+          <h2 className="font-display font-bold text-xl text-pine-900">Specifikacija mešavine</h2>
           <p className="mt-4 text-[16.5px] leading-relaxed text-ink/80">{crop.spec}</p>
         </Reveal>
 

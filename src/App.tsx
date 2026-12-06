@@ -79,6 +79,18 @@ export default function App() {
     document.title = title;
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
 
+    const localPath = route === "/" ? "/" : route + "/";
+    for (const lang of ["sr", "en", "x-default"]) {
+      let link = document.head.querySelector<HTMLLinkElement>(`link[hreflang="${lang}"]`);
+      if (!link) {
+        link = document.createElement("link");
+        link.rel = "alternate";
+        link.hreflang = lang;
+        document.head.appendChild(link);
+      }
+      link.href = new URL((lang === "en" ? "/en" : "") + localPath, canonical).href;
+    }
+
     const metadata = {
       'name="description"': description,
       'property="og:title"': title,

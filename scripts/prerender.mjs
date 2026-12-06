@@ -104,6 +104,11 @@ async function main() {
 
   try {
     const page = await browser.newPage();
+    await page.setRequestInterception(true);
+    page.on("request", request => {
+      const local = request.url().startsWith(`http://localhost:${PORT}/`) || request.url().startsWith("data:");
+      if (local) request.continue(); else request.abort();
+    });
 
     const englishRoutes = ROUTES.map(route => route === "/" ? "/en/" : "/en" + route);
     for (const route of [...ROUTES, ...englishRoutes]) {
@@ -113,6 +118,9 @@ async function main() {
         () => document.documentElement.dataset.prerenderReady === "true"
       );
 
+      const expected = new URL(route.endsWith("/") ? route : route + "/", "https://www.insakma.com").href;
+      const canonical = await page.$eval('link[rel="canonical"]', link => link.href);
+      if (canonical !== expected) throw new Error(`Incorrect canonical on ${route}: ${canonical}`);
       const html = await page.content();
 
       const outPath =

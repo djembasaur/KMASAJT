@@ -73,7 +73,7 @@ function HealthStatus() {
 
 function VarietyDetails() {
   return (
-    <section className="bg-pine-950 dark-rows text-cream">
+    <section id="sorte" className="scroll-mt-24 bg-pine-950 dark-rows text-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
         <Reveal className="max-w-2xl">
           <Kicker light>Sorte u ponudi</Kicker>

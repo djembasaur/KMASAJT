@@ -237,7 +237,7 @@ const CROP_GROUPS: CropGroup[] = ["Bobičasto voće", "Povrće", "Ostalo"];
 
 function PogodneKulture() {
   return (
-    <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
+    <section id="kulture" className="scroll-mt-24 max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
       <Reveal className="max-w-2xl">
         <Kicker>Pogodne kulture</Kicker>
         <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">

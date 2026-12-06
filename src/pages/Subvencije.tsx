@@ -1,3 +1,5 @@
+import { submitInquiry } from "../lib/submitInquiry";
+import { translate } from "../i18n/language";
 import React, { useState } from "react";
 import {
   CONTACT,
@@ -322,8 +324,8 @@ function Faq() {
     "@type": "FAQPage",
     mainEntity: SUBVENCIJE_FAQ.map((f) => ({
       "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      name: translate(f.q),
+      acceptedAnswer: { "@type": "Answer", text: translate(f.a) },
     })),
   };
   return (
@@ -375,25 +377,26 @@ function Faq() {
 
 /* ── Povezujući pasus pre formulara ────────────────────────── */
 function Bridge() {
-  return (
-    <div className="bg-paper border-t border-pine-800/10">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 pb-14 lg:pb-16 text-center">
-        <Reveal>
-          <p className="text-[16px] leading-relaxed text-ink/78 max-w-2xl mx-auto">
-            Bez obzira u kojoj ste fazi procedure, prvi i najvažniji korak je da imate
-            sertifikovan sadni materijal spreman za kupovinu — tu vam mi pomažemo.
-          </p>
-        </Reveal>
-      </div>
-    </div>
-  );
+  const [stage, setStage] = useState("");
+  const [result, setResult] = useState("");
+  const nextSteps: Record<string, string> = {
+    plan: "Zapišite površinu parcele, sortu i planirani termin sadnje. Zatim proverite uslove aktuelnog javnog poziva.",
+    order: "Zatražite od dobavljača spisak dokumenata koji prate sadnice i uporedite ga sa zahtevima javnog poziva.",
+    planted: "Prikupite dokumentaciju o nabavci i sadnji, pa proverite rok i način prijave u aktuelnom javnom pozivu.",
+  };
+  return <section className="max-w-4xl mx-auto px-4 py-16">
+    <h2 className="font-display font-bold text-3xl text-pine-900">Koji je vaš sledeći korak?</h2>
+    <form className="mt-5" onSubmit={e => { e.preventDefault(); setResult(stage); }}>
+      <label htmlFor="faza">U kojoj ste fazi podizanja zasada?</label>
+      <select id="faza" className="field my-3" required value={stage} onChange={e => { setStage(e.target.value); setResult(""); }}>
+        <option value="">Izaberite fazu</option><option value="plan">Planiram zasad</option><option value="order">Pripremam nabavku sadnica</option><option value="planted">Sadnice su posađene</option>
+      </select>
+      <button className="btn btn-pine px-5 py-3">Prikažite sledeći korak</button>
+    </form>
+    {result && <div role="status" className="mt-6 border-l-2 border-moss-500 pl-4"><p>{nextSteps[result]}</p><p className="mt-3 text-sm">Za više informacija kontaktirajte nas putem telefona <a className="underline" href={CONTACT.phoneHref}>{CONTACT.phone}</a>.</p></div>}
+  </section>;
 }
 
-/* ── Sekcija 7 — Formular (lead gen) ───────────────────────── */
-/* Polja su namerno definisana kao konfiguracija — Željko šalje
-   tačna Mautic polja naknadno, pa se lista dole lako proširuje
-   bez diranja logike forme. Do tada slanje ide preko mailto,
-   isti obrazac kao kontakt forma na /kontakt. */
 type SubForm = { name: string; phone: string; email: string };
 const SUB_FORM_FIELDS: {
   id: keyof SubForm;
@@ -421,6 +424,8 @@ function validateSubForm(f: SubForm) {
 function SubvencijeForm() {
   const [f, setF] = useState<SubForm>(subFormEmpty);
   const [errors, setErrors] = useState<Partial<Record<keyof SubForm, string>>>({});
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [sent, setSent] = useState(false);
 
   const set = (k: keyof SubForm) => (ev: React.ChangeEvent<HTMLInputElement>) => {
@@ -428,32 +433,24 @@ function SubvencijeForm() {
     if (errors[k]) setErrors({ ...errors, [k]: undefined });
   };
 
-  const submit = (ev: React.FormEvent) => {
+  const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     const e = validateSubForm(f);
     setErrors(e);
     if (Object.keys(e).length) return;
 
-    const subject = "Upit sa sajta INSA KMA Fields — Subvencije";
-    const body = [
-      `Ime i prezime: ${f.name.trim()}`,
-      `Telefon: ${f.phone.trim()}`,
-      f.email.trim() ? `Email: ${f.email.trim()}` : "",
-      "",
-      "Zainteresovan/a sam za besplatne konsultacije o subvenciji za sadni materijal.",
-      "",
-      "— poslato preko forme na stranici /subvencije",
-    ]
-      .filter((l, i) => !(l === "" && i === 2))
-      .join("\n");
-
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
     try {
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      (window as any).dataLayer.push({ event: "lead", cta_id: "cta-subvencije-form" });
-    } catch {}
-
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+      await submitInquiry({ ...f, interest: "Subvencije" });
+      setSent(true);
+      ((window as any).dataLayer ||= []).push({ event: "lead", cta_id: "cta-subvencije-form", lead_interest: "Subvencije" });
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   if (sent) {
@@ -463,12 +460,10 @@ function SubvencijeForm() {
           <Icons.check className="w-8 h-8" />
         </span>
         <h3 className="mt-6 font-display font-black text-pine-900 text-[26px] tracking-tight">
-          Hvala na upitu!
+          Primili smo vaš upit.
         </h3>
         <p className="mt-3 text-[15.5px] leading-relaxed text-ink/75 max-w-md mx-auto">
-          Otvorili smo vaš email program sa već popunjenim podacima za{" "}
-          <strong className="text-pine-900">{CONTACT.email}</strong> — samo pritisnite Send.
-          Ako želite brže, pozovite{" "}
+          Za više informacija kontaktirajte nas putem telefona{" "}
           <a href={CONTACT.phoneHref} className="font-semibold text-rasp-600 hover:underline">
             {CONTACT.phone}
           </a>
@@ -527,14 +522,12 @@ function SubvencijeForm() {
         ))}
       </div>
 
-      <button type="submit" className="btn btn-rasp w-full px-6 py-4 text-base mt-6 cursor-pointer">
+      <button disabled={busy} aria-busy={busy} type="submit" className="btn btn-rasp w-full px-6 py-4 text-base mt-6 cursor-pointer">
         Zakažite besplatne konsultacije
         <Icons.arrow className="btn-arrow w-4.5 h-4.5" />
       </button>
-      <p className="mt-3.5 text-[12.5px] leading-relaxed text-ink/55 text-center">
-        Slanjem se otvara vaš email program sa već popunjenim podacima za{" "}
-        <strong className="text-ink/80">{CONTACT.email}</strong>.
-      </p>
+      {busy && <p role="status">Slanje upita…</p>}
+      {failed && <p role="alert">Slanje poruke nije potvrđeno. Pokušajte ponovo ili pozovite <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.</p>}
     </form>
   );
 }

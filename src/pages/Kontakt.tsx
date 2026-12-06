@@ -1,5 +1,6 @@
+import { submitInquiry } from "../lib/submitInquiry";
 import React, { useState } from "react";
-import { CONTACT, INTERESTS, KONTAKT_FAQ } from "../data";
+import { CONTACT, CROPS, INTERESTS, KONTAKT_FAQ } from "../data";
 import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
 
 type Form = {
@@ -23,8 +24,13 @@ function validate(f: Form) {
 }
 
 function ContactForm() {
-  const [f, setF] = useState<Form>(empty);
+  const crop = CROPS.find(c => c.slug === new URLSearchParams(location.search).get("kultura"));
+  const topic = crop ? `Kokosov supstrat za ${crop.nameAcc}` : "";
+  const initial = { ...empty, interest: topic || empty.interest };
+  const [f, setF] = useState<Form>(initial);
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [sent, setSent] = useState(false);
 
   const set = (k: keyof Form) => (ev: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -32,38 +38,24 @@ function ContactForm() {
     if (errors[k]) setErrors({ ...errors, [k]: undefined });
   };
 
-  const submit = (ev: React.FormEvent) => {
+  const submit = async (ev: React.FormEvent) => {
     ev.preventDefault();
     const e = validate(f);
     setErrors(e);
     if (Object.keys(e).length) return;
 
-    const subject = `Upit sa sajta INSA KMA Fields — ${f.interest}`;
-    const body = [
-      `Ime i prezime: ${f.name.trim()}`,
-      `Telefon: ${f.phone.trim()}`,
-      f.email.trim() ? `Email: ${f.email.trim()}` : "",
-      `Zainteresovan/a sam za: ${f.interest}`,
-      "",
-      "Poruka:",
-      f.message.trim() || "—",
-      "",
-      "— poslato preko kontakt forme na sajtu",
-    ]
-      .filter((l, i) => !(l === "" && i === 2))
-      .join("\n");
-
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
     try {
-      (window as any).dataLayer = (window as any).dataLayer || [];
-      (window as any).dataLayer.push({
-        event: "lead",
-        cta_id: "cta-kontakt-form",
-        lead_interest: f.interest,
-      });
-    } catch {}
-
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+      await submitInquiry(f);
+      setSent(true);
+      ((window as any).dataLayer ||= []).push({ event: "lead", cta_id: "cta-kontakt-form", lead_interest: f.interest });
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
   };
 
   if (sent) {
@@ -73,12 +65,10 @@ function ContactForm() {
           <Icons.check className="w-8 h-8" />
         </span>
         <h3 className="mt-6 font-display font-black text-pine-900 text-[26px] tracking-tight">
-          Hvala na upitu!
+          Primili smo vaš upit.
         </h3>
         <p className="mt-3 text-[15.5px] leading-relaxed text-ink/75 max-w-md mx-auto">
-          Otvorili smo vaš email program sa već popunjenim podacima za{" "}
-          <strong className="text-pine-900">{CONTACT.email}</strong> — samo pritisnite
-          Send. Ako želite brže, pozovite{" "}
+          Za više informacija kontaktirajte nas putem telefona{" "}
           <a href={CONTACT.phoneHref} className="font-semibold text-rasp-600 hover:underline">
             {CONTACT.phone}
           </a>
@@ -86,7 +76,7 @@ function ContactForm() {
         </p>
         <button
           onClick={() => {
-            setF(empty);
+            setF(initial);
             setSent(false);
           }}
           className="btn btn-ghost px-5 py-3 mt-7 cursor-pointer"
@@ -164,6 +154,7 @@ function ContactForm() {
           Zainteresovan/a sam za
         </label>
         <select id="interest" value={f.interest} onChange={set("interest")} className="field cursor-pointer">
+          {topic && <option>{topic}</option>}
           {INTERESTS.map((i) => (
             <option key={i} value={i}>
               {i}
@@ -186,14 +177,12 @@ function ContactForm() {
         />
       </div>
 
-      <button type="submit" className="btn btn-rasp w-full px-6 py-4 text-base mt-6 cursor-pointer">
+      <button disabled={busy} aria-busy={busy} type="submit" className="btn btn-rasp w-full px-6 py-4 text-base mt-6 cursor-pointer">
         Pošaljite upit
         <Icons.arrow className="btn-arrow w-4.5 h-4.5" />
       </button>
-      <p className="mt-3.5 text-[12.5px] leading-relaxed text-ink/55 text-center">
-        Slanjem se otvara vaš email program sa već popunjenim podacima za{" "}
-        <strong className="text-ink/80">{CONTACT.email}</strong>.
-      </p>
+      {busy && <p role="status">Slanje upita…</p>}
+      {failed && <p role="alert">Slanje poruke nije potvrđeno. Pokušajte ponovo ili pozovite <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>.</p>}
     </form>
   );
 }

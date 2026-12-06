@@ -105,7 +105,8 @@ async function main() {
   try {
     const page = await browser.newPage();
 
-    for (const route of ROUTES) {
+    const englishRoutes = ROUTES.map(route => route === "/" ? "/en/" : "/en" + route);
+    for (const route of [...ROUTES, ...englishRoutes]) {
       const url = `http://localhost:${PORT}${route}`;
       await page.goto(url, { waitUntil: "networkidle0" });
       await page.waitForFunction(

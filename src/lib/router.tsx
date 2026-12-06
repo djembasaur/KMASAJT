@@ -1,3 +1,4 @@
+import { english } from "../i18n/language";
 import React, { useEffect, useState, useCallback } from "react";
 
 /* Mali router: 6 strana, deep-linkabilne, bez zavisnosti. Koristi
@@ -61,7 +62,7 @@ export const BASE = (() => {
 
 export function withBase(to: Route): string {
   const path = to === "/" ? to : `${to}/`;
-  return BASE.replace(/\/$/, "") + path;
+  return (english ? "/en" : "") + BASE.replace(/\/$/, "") + path;
 }
 
 function stripBase(pathname: string): string {
@@ -72,7 +73,7 @@ function stripBase(pathname: string): string {
 }
 
 function parsePath(): Route {
-  const raw = stripBase(window.location.pathname);
+  const raw = stripBase(window.location.pathname.replace(/^\/en(?=\/|$)/, ""));
   const path = raw.replace(/\/+$/, "") || "/";
   return (ROUTES as string[]).includes(path) ? (path as Route) : "/";
 }

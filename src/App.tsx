@@ -1,3 +1,4 @@
+import { english, translate } from "./i18n/language";
 import React, { useEffect, useRef } from "react";
 import { useRoute, type Route } from "./lib/router";
 import { CROPS, IMG } from "./data";
@@ -59,12 +60,17 @@ const PAGES: Record<Route, React.ComponentType> = {
 export default function App() {
   const route = useRoute();
   const Page = PAGES[route];
+  React.useEffect(() => {
+    const anchor = location.hash.slice(1);
+    if (anchor) document.getElementById(anchor)?.scrollIntoView();
+  }, [route]);
   const isFirstRender = useRef(true);
 
   useEffect(() => {
-    const title = TITLES[route];
-    const description = DESCRIPTIONS[route];
-    const canonical = new URL(route === "/" ? route : `${route}/`, "https://www.insakma.com").href;
+    document.documentElement.lang = english ? "en" : "sr";
+    const title = translate(TITLES[route]);
+    const description = translate(DESCRIPTIONS[route]);
+    const canonical = new URL((english ? "/en" : "") + (route === "/" ? route : `${route}/`), "https://www.insakma.com").href;
     const crop = CROPS.find(({ to }) => to === route);
     const imagePath = crop?.img ??
       (route === "/supstrat" ? IMG.remmyLineup : route === "/sadnice" ? IMG.sadnice : IMG.hero);

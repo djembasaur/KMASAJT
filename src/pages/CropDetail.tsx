@@ -79,9 +79,9 @@ export default function CropDetailPage() {
         )}
 
         <Reveal delay={240} className="mt-10">
-          <CTA id={`cta-crop-${crop.slug}`} href="/kontakt" size="lg">
-            Zatražite ponudu
-          </CTA>
+          <a href={`/kontakt/?kultura=${crop.slug}#cta-kontakt-form`} className="btn btn-rasp px-7 py-4 text-base">
+            Pitajte za supstrat za {crop.nameAcc}
+          </a>
         </Reveal>
       </section>
 

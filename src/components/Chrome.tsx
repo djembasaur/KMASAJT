@@ -1,3 +1,4 @@
+import { english } from "../i18n/language";
 import React, { useEffect, useState } from "react";
 import { CONTACT, NAV, TICKER } from "../data";
 import { Link, type Route } from "../lib/router";
@@ -57,6 +58,10 @@ export function Header({ route }: { route: Route }) {
             <Logo />
           </Link>
 
+          <a hrefLang={english ? "sr" : "en"} lang={english ? "sr" : "en"}
+            aria-label={english ? "Pređi na srpski" : "Switch to English"}
+            href={(english ? location.pathname.replace(/^\/en/, "") || "/" : "/en" + location.pathname) + location.search + location.hash}
+            className="shrink-0 px-2 py-2 font-semibold text-pine-900 underline">{english ? "SR" : "EN"}</a>
           <nav className="hidden xl:flex items-center gap-0.5" aria-label="Glavna navigacija">
             {NAV.map((n) => (
               <Link

@@ -1,3 +1,4 @@
+import { translate } from "../i18n/language";
 import React, { useMemo, useState } from "react";
 import { ARTICLES, CONTACT, type Article } from "../data";
 import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
@@ -129,7 +130,7 @@ export default function BazaZnanja() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-20 lg:pb-24">
         <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-moss-500 mb-6">
           {list.length} {list.length === 1 ? "tekst" : "tekstova"}
-          {cat !== "Sve" ? ` · ${cat}` : ""}
+          {cat !== "Sve" ? ` · ${translate(cat)}` : ""}
         </p>
         <div className="grid md:grid-cols-2 gap-6" key={cat}>
           {list.map((a, i) => (

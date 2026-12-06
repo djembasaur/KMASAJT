@@ -46,6 +46,20 @@ const DESCRIPTIONS: Record<Route, string> = {
   "/kontakt": "Zatražite ponudu za sadnice maline i kokosov supstrat — pozovite 064 8648 522 ili pišite na sandra.capin@insakma.com. Dostava širom Srbije, stručna podrška.",
 } as Record<Route, string>;
 
+const SEARCH_COPY: Partial<Record<Route, [string, string, string, string]>> = {
+  "/sadnice": [
+    "Sadnice maline Enrosadira i Ofelia | INSA KMA Fields",
+    "Uporedite sorte maline Enrosadira i Ofelia. Pogledajte poreklo sertifikovanih sadnica, način rezervacije i kontakt za proveru dostupnosti.",
+    "Enrosadira and Ofelia raspberry plants | INSA KMA Fields",
+    "Compare Enrosadira and Ofelia raspberry plants, learn about their certified nursery origin and contact INSA KMA Fields to check availability.",
+  ],
+  "/subvencije": [
+    "Subvencije za sadnice maline: uslovi i dokumentacija | INSA KMA",
+    "Planirate novi zasad maline? Pregledajte uslove za podsticaje, potrebnu dokumentaciju i pitanja koja treba proveriti u javnom pozivu.",
+    "Raspberry planting grants in Serbia | INSA KMA Fields",
+    "Planning a raspberry plantation in Serbia? Review eligibility, supporting documents and the details to check in the applicable public call.",
+  ],
+};
 const PAGES: Record<Route, React.ComponentType> = {
   ...CROP_PAGES,
   "/": Home,
@@ -68,8 +82,9 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = english ? "en" : "sr";
-    const title = translate(TITLES[route]);
-    const description = translate(DESCRIPTIONS[route]);
+    const copy = SEARCH_COPY[route];
+    const title = copy ? copy[english ? 2 : 0] : translate(TITLES[route]);
+    const description = copy ? copy[english ? 3 : 1] : translate(DESCRIPTIONS[route]);
     const canonical = new URL((english ? "/en" : "") + (route === "/" ? route : `${route}/`), "https://www.insakma.com").href;
     const crop = CROPS.find(({ to }) => to === route);
     const imagePath = crop?.img ??

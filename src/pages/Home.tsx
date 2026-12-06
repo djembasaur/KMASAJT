@@ -54,16 +54,16 @@ function Hero() {
           <h1 className="mt-5 font-display font-black text-pine-900 tracking-tight text-[clamp(2.5rem,6.2vw,4.6rem)] leading-[1.02]">
             <span className="lm">
               <span style={{ ["--lm-delay" as any]: "60ms" }}>Profesionalna</span>
-            </span>
+            </span>{" "}
             <span className="lm">
               <span style={{ ["--lm-delay" as any]: "160ms" }}>proizvodnja maline</span>
-            </span>
+            </span>{" "}
             <span className="lm">
               <span style={{ ["--lm-delay" as any]: "260ms" }}>
                 počinje od{" "}
                 <em className="text-rasp-600 font-display italic font-bold">dobrog</em>
               </span>
-            </span>
+            </span>{" "}
             <span className="lm">
               <span style={{ ["--lm-delay" as any]: "360ms" }}>
                 sadnog materijala<span className="text-rasp-500">.</span>

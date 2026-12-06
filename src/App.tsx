@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
 import { useRoute, type Route } from "./lib/router";
-import { CROPS } from "./data";
+import { CROPS, IMG } from "./data";
 import { Footer, FloatCTA, Header } from "./components/Chrome";
 import Home from "./pages/Home";
 import Supstrat from "./pages/Supstrat";
@@ -12,7 +12,7 @@ import BazaZnanja from "./pages/BazaZnanja";
 import Kontakt from "./pages/Kontakt";
 
 const CROP_TITLES = Object.fromEntries(
-  CROPS.map((c) => [c.to, `INSA REMMY — Supstrat za ${c.nameAcc}`])
+  CROPS.map((c) => [c.to, `Kokosov supstrat za ${c.nameAcc} | INSA REMMY`])
 ) as Partial<Record<Route, string>>;
 
 const CROP_DESCRIPTIONS = Object.fromEntries(
@@ -26,7 +26,7 @@ const CROP_PAGES = Object.fromEntries(
 const TITLES: Record<Route, string> = {
   ...CROP_TITLES,
   "/": "INSA KMA Fields — Sertifikovane sadnice maline i kokosov supstrat",
-  "/supstrat": "INSA KMA Fields — INSA REMMY kokosov supstrat (pH 5.5–6.5, EC < 0.2)",
+  "/supstrat": "Kokosov supstrat za voće i povrće | INSA REMMY",
   "/sadnice": "INSA KMA Fields — Sadnice maline (Enrosadira, Ofelia)",
   "/subvencije": "Subvencije za sadni materijal do 70% | INSA KMA Fields",
   "/o-nama": "INSA KMA Fields — O nama, partner u proizvodnji",
@@ -37,7 +37,7 @@ const TITLES: Record<Route, string> = {
 const DESCRIPTIONS: Record<Route, string> = {
   ...CROP_DESCRIPTIONS,
   "/": "EU-sertifikovane sadnice maline (Enrosadira, Ofelia) iz Italije i Holandije i kokosov supstrat za klimu Srbije. Subvencije 40–70%, dostava Srbijom.",
-  "/supstrat": "Premium INSA REMMY kokosov supstrat za malinu — 100% kokos bez treseta, ispran i puferisan, pH 5.5–6.5 i EC < 0.2 mS/cm. Vek 3–4 godine, vreće od 1.5 do 80 litara.",
+  "/supstrat": "INSA REMMY kokosov supstrat za voće i povrće. Ispran i puferisan kokos bez treseta, u pakovanjima od 1,5 do 80 litara. Pogledajte preporuke po kulturama.",
   "/sadnice": "EU-sertifikovane sadnice maline Enrosadira i Ofelia iz rasadnika Italije i Holandije — dokumentovano poreklo i ograničene godišnje rezervacije.",
   "/subvencije": "Subvencije od 40 do 70% za kupovinu sertifikovanog sadnog materijala — ko ima pravo, koliko iznosi i kako se prijaviti preko eAgrar. Vodič za nosioce RPG statusa.",
   "/o-nama": "INSA KMA Fields — partner u proizvodnji maline: uvoz sertifikovanih sadnica i kokosovog supstrata uz stručnu podršku od planiranja zasada do berbe i subvencija.",
@@ -62,15 +62,31 @@ export default function App() {
   const isFirstRender = useRef(true);
 
   useEffect(() => {
-    document.title = TITLES[route];
+    const title = TITLES[route];
+    const description = DESCRIPTIONS[route];
+    const canonical = new URL(route === "/" ? route : `${route}/`, "https://www.insakma.com").href;
+    const crop = CROPS.find(({ to }) => to === route);
+    const imagePath = crop?.img ??
+      (route === "/supstrat" ? IMG.remmyLineup : route === "/sadnice" ? IMG.sadnice : IMG.hero);
+    const image = new URL(imagePath, canonical).href;
 
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", DESCRIPTIONS[route]);
+    document.title = title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
 
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute("href", `https://www.insakma.com${route === "/" ? "" : route}`);
+    const metadata = {
+      'name="description"': description,
+      'property="og:title"': title,
+      'property="og:description"': description,
+      'property="og:url"': canonical,
+      'property="og:image"': image,
+      'name="twitter:title"': title,
+      'name="twitter:description"': description,
+      'name="twitter:image"': image,
+    };
+
+    for (const [attribute, content] of Object.entries(metadata)) {
+      document.querySelector(`meta[${attribute}]`)?.setAttribute("content", content);
+    }
 
     // GA4 — gtag config koristi send_page_view: false, pa čak i prvi
     // page_view (inicijalni load) mora ručno da se pošalje ovde.

@@ -60,8 +60,8 @@ export const BASE = (() => {
 })();
 
 export function withBase(to: Route): string {
-  if (BASE === "/") return to;
-  return BASE.replace(/\/$/, "") + to;
+  const path = to === "/" ? to : `${to}/`;
+  return BASE.replace(/\/$/, "") + path;
 }
 
 function stripBase(pathname: string): string {

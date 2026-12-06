@@ -395,11 +395,11 @@ export default function Supstrat() {
   return (
     <>
       <PageHero
-        kicker="INSA REMMY — premium kokosov supstrat"
+        kicker="INSA REMMY"
         title={
           <>
-            Stabilna sredina za vaš zasad —{" "}
-            <em className="italic text-rasp-600">od prvog dana.</em>
+            Kokosov supstrat{" "}
+            <em className="italic text-rasp-600">za voće i povrće</em>
           </>
         }
         text="100% INSA REMMY kokosov supstrat bez treseta, 2× ispran i puferisan — sa stabilnim pH i EC od prvog dana. Prilagođen klimi Srbije: podnosi visoke letnje temperature i sušne periode."

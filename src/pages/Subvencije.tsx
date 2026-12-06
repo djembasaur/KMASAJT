@@ -129,7 +129,7 @@ function Amounts() {
                     Vrsta podsticaja
                   </th>
                   <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">
-                    Do 2025.
+                    Opis
                   </th>
                   <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">
                     Od 2026.
@@ -138,14 +138,14 @@ function Amounts() {
               </thead>
               <tbody className="divide-y divide-pine-800/10">
                 {SUBSIDY_MAX_AMOUNTS.map((r, i) => (
-                  <tr key={r.k} className={i === SUBSIDY_MAX_AMOUNTS.length - 1 ? "border-t-2 border-pine-800/25" : ""}>
+                  <tr key={r.l} className={i === SUBSIDY_MAX_AMOUNTS.length - 1 ? "border-t-2 border-pine-800/25" : ""}>
                     <td className={`py-3 px-4 text-[14px] ${i === SUBSIDY_MAX_AMOUNTS.length - 1 ? "font-bold text-pine-900" : "font-medium text-pine-900"}`}>
-                      {r.k}
+                      {r.l}
                     </td>
-                    <td className="py-3 px-4 text-[13.5px] text-ink/45 line-through decoration-ink/30">
-                      {r.old} din
+                    <td className="py-3 px-4 text-[13.5px] text-ink/65">
+                      {r.d}
                     </td>
-                    <td className="py-3 px-4 text-[14px] font-bold text-moss-500">{r.new} din</td>
+                    <td className="py-3 px-4 text-[14px] font-bold text-moss-500">{r.v}</td>
                   </tr>
                 ))}
               </tbody>

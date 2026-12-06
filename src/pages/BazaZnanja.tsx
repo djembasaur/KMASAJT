@@ -63,7 +63,7 @@ function ArticleCard({ a, i }: { a: Article; i: number }) {
                 </p>
               ))}
               <a
-                href="/kontakt"
+                href="/kontakt/"
                 className="inline-flex items-center gap-2 font-semibold text-rasp-600 hover:text-rasp-500 transition-colors pt-1"
               >
                 Postavite pitanje stručnjaku

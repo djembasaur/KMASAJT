@@ -45,7 +45,7 @@ export const NAV = [
 
 export const TICKER = [
   "Rezervacije za sezonu proleće / jesen 2027. su otvorene",
-  "EU-sertifikovane sadnice iz Italije i Holandije",
+  "EU-sertifikovane sadnice iz Holandije",
   "Dostava širom Srbije",
   "Subvencije 40–70% za sertifikovan sadni materijal",
   "Enrosadira® · Ofelia®",
@@ -94,7 +94,7 @@ export const OFFERS: {
     to: "/sadnice",
     tag: "Sadni materijal",
     title: "Sertifikovane sadnice maline",
-    text: "Originalne, EU-sertifikovane sadnice iz rasadnika u Italiji i Holandiji. Matični materijal vrhunskog kvaliteta, sa dokumentovanim poreklom i visokim zdravstvenim statusom.",
+    text: "Originalne, EU-sertifikovane sadnice iz rasadnika u Holandiji. Matični materijal vrhunskog kvaliteta, sa dokumentovanim poreklom i visokim zdravstvenim statusom.",
     bullets: [
       "EU sertifikat i sledljivost porekla",
       "Matične linije vrhunskog kvaliteta",
@@ -289,7 +289,7 @@ export const CROPS: Crop[] = [
     metaDescription:
       "INSA REMMY kokosov supstrat za malinu — Activ i Activ+ mešavine za hidrataciju korena i navodnjavanje, za proizvodnju tokom cele godine.",
     extraCta: {
-      text: "Sadite maline? Pogledajte i naše premium sadnice iz Holandije i Italije.",
+      text: "Sadite maline? Pogledajte i naše premium sadnice iz Holandije.",
       to: "/sadnice",
       label: "Sadnice maline",
     },
@@ -433,7 +433,7 @@ export const SADNICE_FAQ = [
   },
   {
     q: "Šta tačno dobijam uz sadnice?",
-    a: "Originalne, EU-sertifikovane sadnice sa dokumentovanim poreklom iz renomiranih rasadnika Italije i Holandije, visokog zdravstvenog statusa — uz svu prateću dokumentaciju i savet pri sadnji.",
+    a: "Originalne, EU-sertifikovane sadnice sa dokumentovanim poreklom iz renomiranih rasadnika Holandije, visokog zdravstvenog statusa — uz svu prateću dokumentaciju i savet pri sadnji.",
   },
   {
     q: "Koje sorte su u ponudi?",
@@ -513,7 +513,7 @@ export const ARTICLES: Article[] = [
     body: [
       "Malina je višegodišnja kultura — zasad koji podižete danas braćete narednih pet do deset godina. Zato svaka karakteristika sadnice, od zdravstvenog statusa do genetske stabilnosti, direktno određuje prinos i klasu tokom čitavog veka zasada.",
       "Razlika najčešće potiče iz porekla: matični, sertifikovani materijal ili sadnica iz višegodišnje lokalne reprodukcije, gde se zdravstveni status i genetska čistoća postepeno gube. Na dan sadnje to golim okom ne vidite — vidite ga u drugoj i trećoj godini, kroz ujednačenost, kondiciju i klasu ploda.",
-      "Profesionalni proizvođači zato ne rizikuju: kupuju provereno i sigurno. EU sertifikat, dokumentovano poreklo iz renomiranih rasadnika Italije i Holandije i visok zdravstveni status su osnova od koje počinje svaki ozbiljan zasad.",
+      "Profesionalni proizvođači zato ne rizikuju: kupuju provereno i sigurno. EU sertifikat, dokumentovano poreklo iz renomiranih rasadnika Holandije i visok zdravstveni status su osnova od koje počinje svaki ozbiljan zasad.",
     ],
   },
   {

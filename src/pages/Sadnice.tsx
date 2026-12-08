@@ -16,7 +16,7 @@ function HealthStatus() {
           <p className="mt-5 text-[16px] leading-relaxed text-ink/75">
             Zasad koji podižete danas braćete narednih pet do deset godina. Zato
             uvozimo isključivo originalan, EU-sertifikovan sadni materijal iz renomiranih
-            matičnih rasadnika Italije i Holandije.
+            matičnih rasadnika Holandije.
           </p>
         </Reveal>
         <Reveal variant="rv-scale" delay={150} className="mt-8 relative">
@@ -45,7 +45,7 @@ function HealthStatus() {
           },
           {
             icon: Icons.globe,
-            t: "Renomirani rasadnici Italije i Holandije",
+            t: "Renomirani rasadnici Holandije",
             d: "Radimo sa rasadnicima čiji se programi selekcije mere decenijama profesionalne proizvodnje.",
           },
           {
@@ -282,7 +282,7 @@ export default function Sadnice() {
         title={
           <>
             Sertifikovane sadnice maline iz{" "}
-            <em className="italic text-rasp-600">Italije i Holandije</em>
+            <em className="italic text-rasp-600">Holandije</em>
           </>
         }
         text="Originalne, EU-sertifikovane sadnice iz vodećih rasadnika — matični materijal vrhunskog kvaliteta, sa dokumentovanim poreklom i visokim zdravstvenim statusom. Dve remontantne sorte za intenzivnu proizvodnju."
@@ -291,7 +291,7 @@ export default function Sadnice() {
         note="Sezona proleće / jesen 2027."
         chips={[
           { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: "EU sertifikat" },
-          { icon: <Icons.globe className="w-4 h-4 text-moss-500" />, label: "Italija & Holandija" },
+          { icon: <Icons.globe className="w-4 h-4 text-moss-500" />, label: "Holandija" },
           { icon: <Icons.berry className="w-4 h-4 text-moss-500" />, label: "2 remontantne sorte" },
         ]}
       >

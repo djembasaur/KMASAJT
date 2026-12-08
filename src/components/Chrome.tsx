@@ -188,7 +188,7 @@ export function Footer() {
         <div>
           <Logo light />
           <p className="mt-5 text-[15px] leading-relaxed text-sage-300 max-w-sm">
-            Uvozne, EU-sertifikovane sadnice maline iz Italije i Holandije i premium
+            Uvozne, EU-sertifikovane sadnice maline iz Holandije i premium
             kokosov supstrat prilagođen klimi Srbije — uz stručnu podršku od
             planiranja do fertirigacije.
           </p>

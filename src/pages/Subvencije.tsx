@@ -259,7 +259,7 @@ function WhyInsaKma() {
           </h2>
           <p className="mt-5 text-[16px] leading-relaxed text-sage-200/90">
             Subvencija važi isključivo za sertifikovan sadni materijal. Sadnice malina koje INSA
-            KMA Fields uvozi iz Holandije i Italije su vrhunske, dokumentovane sorte
+            KMA Fields uvozi iz Holandije su vrhunske, dokumentovane sorte
             (Enrosadira®, Ofelia®), a INSA REMMY kokosov supstrat je prihvatljiv
             trošak u okviru pripreme zemljišta.
           </p>

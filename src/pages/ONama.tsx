@@ -35,7 +35,7 @@ function Story() {
               INSA KMA Fields postoji zato što profesionalna proizvodnja maline u Srbiji
               zaslužuje bolji start: sadni materijal čije se poreklo ne prepričava, već{" "}
               <strong className="text-pine-900">dokumentuje</strong>. Uvozimo isključivo
-              EU-sertifikovane sadnice iz vodećih rasadnika Italije i Holandije i
+              EU-sertifikovane sadnice iz vodećih rasadnika Holandije i
               premium kokosov supstrat prilagođen klimi Srbije.
             </p>
             <p>
@@ -258,7 +258,7 @@ export default function ONama() {
             Partner u proizvodnji, <em className="italic text-rasp-600">a ne samo dobavljač</em>
           </>
         }
-        text="INSA KMA Fields spaja uvoz EU-sertifikovanih sadnica maline iz Italije i Holandije, premium kokosov supstrat prilagođen klimi Srbije i stručnu podršku — od planiranja zasada do fertirigacije."
+        text="INSA KMA Fields spaja uvoz EU-sertifikovanih sadnica maline iz Holandije, premium kokosov supstrat prilagođen klimi Srbije i stručnu podršku — od planiranja zasada do fertirigacije."
         img={IMG.handberry}
         alt="Plod maline u ruci proizvođača"
         note="Kvalitet koji se vidi i meri"

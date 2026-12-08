@@ -73,7 +73,7 @@ function Hero() {
 
           <Reveal delay={380}>
             <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-ink/75">
-              EU-sertifikovane sadnice iz vodećih rasadnika Italije i Holandije, premium
+              EU-sertifikovane sadnice iz vodećih rasadnika Holandije, premium
               kokosov supstrat prilagođen klimi Srbije i stručna podrška — od planiranja
               do fertirigacije.
             </p>
@@ -99,7 +99,7 @@ function Hero() {
           <Reveal delay={580} className="mt-9 flex flex-wrap gap-2.5">
             {[
               { i: Icons.shield, t: "EU sertifikat" },
-              { i: Icons.globe, t: "Poreklo: Italija & Holandija" },
+              { i: Icons.globe, t: "Poreklo: Holandija" },
               { i: Icons.berry, t: "Enrosadira · Ofelia" },
             ].map((c, idx) => (
               <span
@@ -161,6 +161,39 @@ function Hero() {
               </p>
             </div>
           </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
+/* ── Holandski rasadnici ─────────────────────────────────── */
+function DutchNursery() {
+  return (
+    <section className="bg-paper border-y border-pine-800/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <Reveal className="max-w-2xl">
+          <Kicker>Holandski rasadnici</Kicker>
+          <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
+            Sadnice iz Holandije — kvalitet od samog početka
+          </h2>
+          <p className="mt-5 text-[16px] leading-relaxed text-ink/75">Naše sadnice malina uvozimo isključivo iz vrhunskih rasadnika u Holandiji – svetskog lidera u poljoprivrednim inovacijama. Primenom najsavremenijih tehnologija uzgoja i najstrožih fitosanitarnih standarda, naši holandski partneri proizvode sertifikovani, bezvirusni sadni materijal neprevaziđene genetske čistoće i visokog potencijala rodnosti. Uz naše sadnice, ulažete u najviši standard kvaliteta na svetu i dobijate sadni materijal prve klase.</p>
+          <Link to="/sadnice" className="group mt-6 inline-flex items-center gap-2.5 font-semibold text-rasp-600 hover:text-rasp-500 transition-colors">
+            Saznajte više o sadnicama
+            <Icons.arrow className="w-4.5 h-4.5 transition-transform duration-300 group-hover:translate-x-1.5" />
+          </Link>
+        </Reveal>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          <figure className="col-span-2 relative overflow-hidden bg-pine-800">
+            <img src={IMG.nursery} alt="Rasadnik maline u Holandiji" className="w-full aspect-[16/8] object-cover" loading="lazy" />
+          </figure>
+          <figure className="relative overflow-hidden bg-pine-800">
+            <img src={IMG.sadnice} alt="Sertifikovana sadnica maline sa razvijenim korenom" className="w-full aspect-[4/3] object-cover" loading="lazy" />
+          </figure>
+          <figure className="relative overflow-hidden bg-pine-800">
+            <img src={IMG.greenhouse} alt="Uzgoj sadnica u savremenom holandskom stakleniku" className="w-full aspect-[4/3] object-cover" loading="lazy" />
+          </figure>
         </div>
       </div>
     </section>
@@ -684,6 +717,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <DutchNursery />
       <Stats />
       <BigMarquee />
       <Quality />

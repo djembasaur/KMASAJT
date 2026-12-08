@@ -186,13 +186,13 @@ function DutchNursery() {
         </Reveal>
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <figure className="col-span-2 relative overflow-hidden bg-pine-800">
-            <img src={IMG.nursery} alt="Rasadnik maline u Holandiji" className="w-full aspect-[16/8] object-cover" loading="lazy" />
+            <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" className="w-full aspect-[16/8] object-cover" loading="lazy" />
           </figure>
           <figure className="relative overflow-hidden bg-pine-800">
-            <img src={IMG.sadnice} alt="Sertifikovana sadnica maline sa razvijenim korenom" className="w-full aspect-[4/3] object-cover" loading="lazy" />
+            <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" className="w-full aspect-[4/3] object-cover" loading="lazy" />
           </figure>
           <figure className="relative overflow-hidden bg-pine-800">
-            <img src={IMG.greenhouse} alt="Uzgoj sadnica u savremenom holandskom stakleniku" className="w-full aspect-[4/3] object-cover" loading="lazy" />
+            <img src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" className="w-full aspect-[4/3] object-cover" loading="lazy" />
           </figure>
         </div>
       </div>

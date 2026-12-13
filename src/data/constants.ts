@@ -1,0 +1,81 @@
+/* ─────────────────────────────────────────────────────────────
+   INSA KMA Fields — Konstante
+   ───────────────────────────────────────────────────────────── */
+
+import { BASE, type Route } from "../lib/router";
+
+const img = (file: string) => `${BASE}${file}`;
+
+export const IMG = {
+  hero: img("hero.webp"),
+  sadnice: img("sadnice.webp"),
+  nursery: img("nursery.webp"),
+  subvencijeHero: img("subvencije/subvencije-hero.webp"),
+  subvencijeDokumentacija: img("subvencije/subvencije-dokumentacija.webp"),
+  subvencijeSertifikat: img("subvencije/subvencije-sertifikat.webp"),
+  subvencijeRezultat: img("subvencije/subvencije-rezultat.webp"),
+  kalkulatorHero: img("subvencije/kalkulator-hero.webp"),
+  dutchNursery: img("dutch-nursery.webp"),
+  dutchRaspberryPlant: img("dutch-raspberry-plant.webp"),
+  dutchGreenhouseAisle: img("dutch-greenhouse-aisle.webp"),
+  coirBags: img("coir-bags.webp"),
+  remmyLineup: img("insa-remmy-in-line.webp"),
+  greenhouse: img("greenhouse.webp"),
+  plants: img("plants.webp"),
+  berries: img("berries.webp"),
+  harvest: img("harvest.webp"),
+  handberry: img("handberry.webp"),
+  crates: img("crates.webp"),
+} as const;
+
+export const CONTACT = {
+  person: "Sandra Ćapin",
+  initials: "SĆ",
+  phone: "064 8648 522",
+  phoneHref: "tel:+381648648522",
+  email: "sandra.capin@insakma.com",
+  instagram: "https://instagram.com/uvozne_sadnice_maline",
+  instagramLabel: "@uvozne_sadnice_maline",
+} as const;
+
+export const NAV = [
+  { to: "/", label: "Početna" },
+  { to: "/supstrat", label: "Supstrat" },
+  { to: "/sadnice", label: "Sadnice" },
+  { to: "/subvencije", label: "Subvencije" },
+  { label: "O kompaniji", isDropdown: true, children: [
+    { to: "/baza-znanja", label: "Baza znanja" },
+    { to: "/kalkulator", label: "Kalkulator sadnica i supstrata" },
+    { to: "/o-nama", label: "O nama" },
+    { to: "/kontakt", label: "Kontakt" },
+  ]},
+] as const;
+
+export type NavLinkItem = { readonly to: Route; readonly label: string };
+export type NavDropdownItem = { readonly label: string; readonly isDropdown: true; readonly children: readonly NavLinkItem[] };
+export type NavItem = NavLinkItem | NavDropdownItem;
+export type DropdownItem = NavLinkItem;
+
+export const TICKER = [
+  "Rezervacije za sezonu proleće / jesen 2027. su otvorene",
+  "EU-sertifikovane sadnice iz Holandije",
+  "Dostava širom Srbije",
+  "Subvencije 40–70% za sertifikovan sadni materijal",
+  "Enrosadira® · Ofelia®",
+  "Kokosov supstrat: pH 5.5–6.5 · EC < 0.2 mS/cm",
+];
+
+export const STATS = [
+  { prefix: "40–", value: 70, suffix: "%", label: "Subvencije za sertifikovan sadni materijal" },
+  { prefix: "3–", value: 4, suffix: " god.", label: "Vek kokosovog supstrata (naspram 1–2 g. treseta)" },
+  { prefix: "", value: 100, suffix: "%", label: "Kokosov supstrat — bez treseta, ispran i puferisan" },
+  { prefix: "", value: 8, suffix: "", label: "Veličina vreća supstrata, od 1.5 L do 80 L" },
+];
+
+export const INTERESTS = [
+  "Sadnice maline (Enrosadira / Ofelia)",
+  "Kokosov supstrat",
+  "Sadnice + supstrat",
+  "Subvencije i dokumentacija",
+  "Stručna podrška / konsultacije",
+];

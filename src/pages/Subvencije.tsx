@@ -1,20 +1,38 @@
 import { submitInquiry } from "../lib/submitInquiry";
 import { translate } from "../i18n/language";
 import React, { useEffect, useState } from "react";
-import {
-  CONTACT,
-  IMG,
-  SUBSIDY_DENSITY,
-  SUBSIDY_DOCS,
-  SUBSIDY_ELIGIBILITY,
-  SUBSIDY_MAX_AMOUNTS,
-  SUBSIDY_SEEDLING_TABLE,
-  SUBSIDY_STEPS,
-  SUBVENCIJE_FAQ,
-} from "../data";
 import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
 import PageHero from "../components/PageHero";
 import { FinalCTA } from "./Home";
+import heroImg from "../assets/subvencije/subvencije-hero.webp";
+import sertifikatImg from "../assets/subvencije/subvencije-sertifikat.webp";
+import dokumentacijaImg from "../assets/subvencije/subvencije-dokumentacija.webp";
+import rezultatImg from "../assets/subvencije/subvencije-rezultat.webp";
+import {
+  DENSITY_TABLE,
+  SEEDLING_COUNT_TABLE,
+  MAX_AMOUNTS,
+} from "../subvencijeTables";
+import {
+  SUBVENCIJE_FAQ,
+  CHECKLIST_STEPS,
+  EAGRAR_DOCS,
+  APPLICATION_STEPS,
+  ELIGIBILITY,
+  SUBSIDY_STATUS,
+  SUBSIDY_SPECIAL_RULE_2026,
+  SPECIAL_RULE_TABLE,
+  QUICK_GUIDE,
+  SUBSIDY_CALC_EXAMPLE,
+  DOMACE_SORTE_NOTE,
+  NON_ELIGIBLE_COSTS,
+  TRANSITIONAL_2026,
+  DISCLAIMER,
+  PRODUCER_NOTE,
+  OTHER_PROGRAMMES,
+  CONTACT_INFO,
+} from "../subvencijeData";
+import { CONTACT } from "../data";
 
 const iconMap: Record<string, (p: { className?: string }) => React.ReactElement> = {
   shield: Icons.shield,
@@ -30,28 +48,14 @@ const iconMap: Record<string, (p: { className?: string }) => React.ReactElement>
 function IntroCTA() {
   return (
     <section className="bg-honey-400 relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(65deg, transparent 0 26px, var(--color-pine-950) 26px 27px)",
-        }}
-        aria-hidden="true"
-      />
+      <div className="absolute inset-0 opacity-[0.14]" style={{ backgroundImage: "repeating-linear-gradient(65deg, transparent 0 26px, var(--color-pine-950) 26px 27px)" }} aria-hidden="true" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center gap-6 justify-between">
         <Reveal variant="rv-left" className="max-w-2xl">
-          <p className="font-display font-bold text-pine-950 text-[19px] sm:text-[21px] leading-snug">
-            Ostavite podatke i ostvarite besplatne konsultacije sa našim timom eksperata
-          </p>
-          <p className="mt-2 text-[14.5px] text-pine-900/80 leading-relaxed">
-            Pre nego što pređete na proceduru, proverite sa nama da li vaš zasad ispunjava
-            uslove — i kako da uz to poručite tačno ono što je pokriveno subvencijom.
-          </p>
+          <p className="font-display font-bold text-pine-950 text-[19px] sm:text-[21px] leading-snug">Ostavite podatke i ostvarite besplatne konsultacije sa našim timom eksperata</p>
+          <p className="mt-2 text-[14.5px] text-pine-900/80 leading-relaxed">Pre nego što pređete na proceduru, proverite sa nama da li vaš zasad ispunjava uslove — i kako da uz to poručite tačno ono što je pokriveno subvencijom.</p>
         </Reveal>
         <Reveal variant="rv-right" delay={120} className="shrink-0">
-          <CTA id="cta-subvencije-intro" href="#subvencije-formular" variant="btn-pine">
-            Zakažite besplatne konsultacije
-          </CTA>
+          <CTA id="cta-subvencije-intro" href="#subvencije-formular" variant="btn-pine">Zakažite besplatne konsultacije</CTA>
         </Reveal>
       </div>
     </section>
@@ -154,13 +158,8 @@ function DensityTable() {
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
       <Reveal className="max-w-2xl">
         <Kicker>Tabela gustine sadnje i limiti</Kicker>
-        <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-          Prihvatljiva gustina i maksimalna cena po sadnici
-        </h2>
-        <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-xl">
-          Obračun se radi po propisanoj gustini za svaki sistem gajenja. Najviši prihvatljiv tržišni
-          trošak po sadnici bez PDV-a određuje osnovicu za subvenciju.
-        </p>
+        <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">Prihvatljiva gustina i maksimalna cena po sadnici</h2>
+        <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-xl">Obračun se radi po propisanoj gustini za svaki sistem gajenja. Najviši prihvatljiv tržišni trošak po sadnici bez PDV-a određuje osnovicu za subvenciju.</p>
       </Reveal>
       <div className="mt-12 overflow-x-auto bg-white border border-pine-800/12 rounded-xl">
         <table className="w-full text-left border-collapse min-w-[640px]">
@@ -173,12 +172,12 @@ function DensityTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-pine-800/10">
-            {SUBSIDY_DENSITY.map((row, i) => (
+            {DENSITY_TABLE.map((row, i) => (
               <tr key={i} className={i % 2 === 0 ? "bg-sage-100/30" : ""}>
-                <td className="py-4 px-4 text-[14px] font-medium text-pine-900">{row.system}</td>
+                <td className="py-4 px-4 text-[14px] font-medium text-pine-900">{translate(row.system.sr)}</td>
                 <td className="py-4 px-4 text-[14px] text-ink/70">{row.perHa}</td>
                 <td className="py-4 px-4 text-[14px] text-ink/70">{row.per10Ari}</td>
-                <td className="py-4 px-4 text-[14px] font-bold text-rasp-600">{row.limit}</td>
+                <td className="py-4 px-4 text-[14px] font-bold text-rasp-600">{translate(row.limit.sr)}</td>
               </tr>
             ))}
           </tbody>
@@ -197,10 +196,10 @@ function DensityTable() {
               </tr>
             </thead>
             <tbody className="divide-y divide-cream/10">
-              {SUBSIDY_SEEDLING_TABLE.map((row, i) => (
+              {SEEDLING_COUNT_TABLE.map((row, i) => (
                 <tr key={i}>
-                  <td className="py-3 px-4 text-[14px] font-medium text-cream">{row.ari}</td>
-                  <td className="py-3 px-4 text-[14px] text-sage-200/80">{row.ha}</td>
+                  <td className="py-3 px-4 text-[14px] font-medium text-cream">{translate(row.area.sr)}</td>
+                  <td className="py-3 px-4 text-[14px] text-sage-200/80">{translate(row.ha.sr)}</td>
                   <td className="py-3 px-4 text-[14px] text-sage-200/80">{row.min}</td>
                   <td className="py-3 px-4 text-[14px] text-sage-200/80">{row.max}</td>
                 </tr>
@@ -229,7 +228,7 @@ function Eligibility() {
       </Reveal>
 
       <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-pine-800/15 border border-pine-800/15">
-        {SUBSIDY_ELIGIBILITY.map((f, i) => {
+        {ELIGIBILITY.map((f, i) => {
           const Ic = iconMap[f.icon] ?? Icons.leaf;
           return (
             <Reveal key={i} delay={(i % 3) * 90} className="bg-cream">
@@ -237,8 +236,8 @@ function Eligibility() {
                 <span className="inline-flex items-center justify-center w-11 h-11 bg-pine-900 text-honey-300 transition-colors duration-300 group-hover:bg-rasp-600 group-hover:text-cream">
                   <Ic className="w-5.5 h-5.5" />
                 </span>
-                <h3 className="mt-4 font-display font-bold text-[18px] text-pine-900">{f.t}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-ink/72">{f.d}</p>
+                <h3 className="mt-4 font-display font-bold text-[18px] text-pine-900">{translate(f.title.sr)}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-ink/72">{translate(f.desc.sr)}</p>
               </div>
             </Reveal>
           );
@@ -255,56 +254,29 @@ function Amounts() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
         <Reveal className="max-w-3xl">
           <Kicker>Koliko iznosi subvencija</Kicker>
-          <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-            Procenat od propisanih troškova, <em className="italic text-rasp-600">ne od svake cene</em>
-          </h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-ink/78">
-            Zavisno od područja gazdinstva i aktuelnog javnog poziva, subvencija za kupovinu
-            sertifikovanog sadnog materijala može iznositi od 40% do 70% od vrednosti
-            prihvatljive investicije (do propisanog maksimuma po sadnici/hektaru). Tačan
-            procenat za tekuću sezonu utvrđuje se godišnjom Uredbom Vlade Srbije i objavljuje
-            se uz svaki javni poziv.
-          </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink/65">
-            Drugim rečima: mehanizam nije prost procenat od stvarno fakturisane cene — obračun
-            ide od propisanih maksimalnih „prihvatljivih tržišnih troškova” po sadnici,
-            odnosno hektaru. Ako platite više od tablice, razlika se ne subvencioniše.
-          </p>
+          <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">Procenat od propisanih troškova, <em className="italic text-rasp-600">ne od svake cene</em></h2>
+          <p className="mt-5 text-[16px] leading-relaxed text-ink/78">Zavisno od područja gazdinstva i aktuelnog javnog poziva, subvencija za kupovinu sertifikovanog sadnog materijala može iznositi od 40% do 70% od vrednosti prihvatljive investicije (do propisanog maksimuma po sadnici/hektaru). Tačan procenat za tekuću sezonu utvrđuje se godišnjom Uredbom Vlade Srbije i objavljuje se uz svaki javni poziv.</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-ink/65">Drugim rečima: mehanizam nije prost procenat od stvarno fakturisane cene — obračun ide od propisanih maksimalnih „prihvatljivih tržišnih troškova” po sadnici, odnosno hektaru. Ako platite više od tablice, razlika se ne subvencioniše.</p>
         </Reveal>
 
         <Reveal delay={160} className="mt-10">
-          <h3 className="font-display font-bold text-pine-900 text-[19px]">
-            Maksimalni iznosi po korisniku — ažurirano za 2026.
-          </h3>
-          <p className="mt-2 text-[14px] text-ink/60">
-            Izmena pravilnika (121/2025) podiže plafone od 1.1.2026 — veći dozvoljeni iznos
-            znači i veći mogući podsticaj.
-          </p>
+          <h3 className="font-display font-bold text-pine-900 text-[19px]">Maksimalni iznosi po korisniku — ažurirano za 2026.</h3>
+          <p className="mt-2 text-[14px] text-ink/60">Izmena pravilnika (121/2025) podiže plafone od 1.1.2026 — veći dozvoljeni iznos znači i veći mogući podsticaj.</p>
           <div className="mt-5 overflow-x-auto bg-white border border-pine-800/12">
             <table className="w-full text-left border-collapse min-w-[560px]">
               <thead>
                 <tr className="border-b border-pine-800/15">
-                  <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">
-                    Vrsta podsticaja
-                  </th>
-                  <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">
-                    Opis
-                  </th>
-                  <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">
-                    Od 2026.
-                  </th>
+                  <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">Vrsta podsticaja</th>
+                  <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">Opis</th>
+                  <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">Od 2026.</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-pine-800/10">
-                {SUBSIDY_MAX_AMOUNTS.map((r, i) => (
-                  <tr key={r.l} className={i === SUBSIDY_MAX_AMOUNTS.length - 1 ? "border-t-2 border-pine-800/25" : ""}>
-                    <td className={`py-3 px-4 text-[14px] ${i === SUBSIDY_MAX_AMOUNTS.length - 1 ? "font-bold text-pine-900" : "font-medium text-pine-900"}`}>
-                      {r.l}
-                    </td>
-                    <td className="py-3 px-4 text-[13.5px] text-ink/65">
-                      {r.d}
-                    </td>
-                    <td className="py-3 px-4 text-[14px] font-bold text-moss-500">{r.v}</td>
+                {MAX_AMOUNTS.map((r, i) => (
+                  <tr key={i} className={i === MAX_AMOUNTS.length - 1 ? "border-t-2 border-pine-800/25" : ""}>
+                    <td className={`py-3 px-4 text-[14px] ${i === MAX_AMOUNTS.length - 1 ? "font-bold text-pine-900" : "font-medium text-pine-900"}`}>{translate(r.label.sr)}</td>
+                    <td className="py-3 px-4 text-[13.5px] text-ink/65">{translate(r.desc.sr)}</td>
+                    <td className="py-3 px-4 text-[14px] font-bold text-moss-500">{translate(r.value.sr)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -313,17 +285,13 @@ function Amounts() {
         </Reveal>
 
         <Reveal delay={200} className="mt-10 bg-white border border-pine-800/12 p-6 sm:p-7 max-w-3xl">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">
-            Domaće/odomaćene sorte
-          </p>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-ink/75">
-            Za sadnice maline domaćih sorti (Gradina, Krupna dvorodna) i kupine (Čačanska
-            bestrna), upisane u Registar sorti, podsticaj za nabavku sadnica uvećava se za
-            dodatnih 100.000 dinara po hektaru podignutog zasada. Uvozne sorte koje nudi INSA
-            KMA Fields (Enrosadira®, Ofelia®) nisu domaće/odomaćene sorte, pa ovaj
-            dodatni podsticaj po pravilu ne važi za njih — osnovni podsticaj od 40–70% i dalje
-            važi.
-          </p>
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">Domaće/odomaćene sorte</p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-ink/75">{translate(DOMACE_SORTE_NOTE.sr)}</p>
+        </Reveal>
+
+        <Reveal delay={240} className="mt-8 bg-sage-100 border border-moss-500/25 p-6 sm:p-7 max-w-3xl">
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">Nepriljubljivi troškovi</p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-ink/75">{translate(NON_ELIGIBLE_COSTS.sr)}</p>
         </Reveal>
       </div>
     </section>
@@ -346,13 +314,13 @@ function Steps() {
       </Reveal>
 
       <div className="mt-12 space-y-0 divide-y divide-pine-800/12 border-y border-pine-800/12">
-        {SUBSIDY_STEPS.map((s, i) => (
+        {APPLICATION_STEPS.map((s, i) => (
           <Reveal key={s.no} delay={i * 70}>
             <div className="grid sm:grid-cols-[70px_1fr] gap-4 sm:gap-8 py-6">
               <p className="font-display font-black text-[36px] leading-none text-sage-300">{s.no}</p>
               <div>
-                <h3 className="font-display font-bold text-[18.5px] text-pine-900">{s.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-ink/72 max-w-2xl">{s.text}</p>
+                <h3 className="font-display font-bold text-[18.5px] text-pine-900">{translate(s.title.sr)}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-ink/72 max-w-2xl">{translate(s.text.sr)}</p>
               </div>
             </div>
           </Reveal>
@@ -376,10 +344,10 @@ function Steps() {
             Potrebna dokumentacija
           </p>
           <ul className="mt-3 space-y-2">
-            {SUBSIDY_DOCS.map((d, i) => (
+            {EAGRAR_DOCS.map((d, i) => (
               <li key={i} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-pine-900/85">
                 <span className="mt-1 w-1.5 h-1.5 shrink-0 bg-moss-500 rotate-45" />
-                {d}
+                {translate(d.doc.sr)}
               </li>
             ))}
           </ul>
@@ -427,7 +395,7 @@ function WhyInsaKma() {
             <div className="group relative overflow-hidden bg-pine-900/50 border border-cream/12 h-full flex flex-col transition-all duration-400 hover:border-honey-300/50 hover:bg-pine-900">
               <div className="relative overflow-hidden bg-pine-800">
                 <img
-                  src={IMG.nursery}
+                  src={sertifikatImg}
                   alt="Sertifikovane sadnice maline INSA KMA Fields"
                   loading="lazy"
                   width={900}
@@ -451,7 +419,7 @@ function WhyInsaKma() {
             <div className="group relative overflow-hidden bg-pine-900/50 border border-cream/12 h-full flex flex-col transition-all duration-400 hover:border-honey-300/50 hover:bg-pine-900">
               <div className="relative overflow-hidden bg-pine-800">
                 <img
-                  src={IMG.subvencijeSertifikat}
+                  src={dokumentacijaImg}
                   alt="Sertifikat supstrata INSA REMMY za subvenciju"
                   loading="lazy"
                   width={900}
@@ -485,8 +453,8 @@ function Faq() {
     "@type": "FAQPage",
     mainEntity: SUBVENCIJE_FAQ.map((f) => ({
       "@type": "Question",
-      name: translate(f.q),
-      acceptedAnswer: { "@type": "Answer", text: translate(f.a) },
+      name: translate(f.q.sr),
+      acceptedAnswer: { "@type": "Answer", text: translate(f.a.sr) },
     })),
   };
   return (
@@ -511,7 +479,7 @@ function Faq() {
                 aria-expanded={open === i}
               >
                 <span className="font-display font-bold text-[17px] sm:text-[18.5px] text-pine-900 group-hover:text-rasp-600 transition-colors">
-                  {f.q}
+                  {translate(f.q.sr)}
                 </span>
                 <span
                   className={`w-8 h-8 shrink-0 border flex items-center justify-center transition-all duration-300 ${
@@ -525,7 +493,7 @@ function Faq() {
               </button>
               <div className={`acc-body ${open === i ? "open" : ""}`}>
                 <div>
-                  <p className="pb-6 pr-10 text-[15px] leading-relaxed text-ink/75">{f.a}</p>
+                  <p className="pb-6 pr-10 text-[15px] leading-relaxed text-ink/75">{translate(f.a.sr)}</p>
                 </div>
               </div>
             </Reveal>
@@ -760,12 +728,12 @@ function Documentation() {
               sertifikat supstrata INSA REMMY.
             </p>
             <div className="mt-10 space-y-3">
-              {SUBSIDY_DOCS.map((doc, i) => (
+              {EAGRAR_DOCS.map((doc, i) => (
                 <div key={i} className="flex items-start gap-3 text-[14.5px] leading-relaxed text-pine-900/85">
                   <span className="mt-0.5 w-5 h-5 shrink-0 bg-rasp-600/10 text-rasp-600 flex items-center justify-center rounded-sm">
                     <Icons.check className="w-3 h-3" />
                   </span>
-                  {doc}
+                  {translate(doc.doc.sr)}
                 </div>
               ))}
             </div>
@@ -773,7 +741,7 @@ function Documentation() {
           <Reveal variant="rv-right" delay={120} className="relative">
             <div className="relative overflow-hidden bg-pine-800 rounded-xl aspect-[4/3]">
               <img
-                src={IMG.subvencijeDokumentacija}
+                src={dokumentacijaImg}
                 alt="Dokumentacija za subvenciju — računi, sertifikati, otpremnice"
                 loading="lazy"
                 width={900}
@@ -820,7 +788,7 @@ function ResultSection() {
         </Reveal>
         <div className="mt-12 relative overflow-hidden bg-pine-800 rounded-xl aspect-[4/3]">
           <img
-            src={IMG.subvencijeRezultat}
+            src={rezultatImg}
             alt="Rezultat ulaganja — zdrav malinjak i plodovi"
             loading="lazy"
             width={900}
@@ -844,7 +812,7 @@ export default function Subvencije() {
           </>
         }
         text="Nosioci registrovanog poljoprivrednog gazdinstva (RPG) imaju pravo na državnu subvenciju za kupovinu sertifikovanog sadnog materijala — uključujući malinu u saksijama/vrećama sa supstratom. INSA KMA Fields prodaje tačno ono što je pokriveno subvencijom i pomaže vam kroz ceo proces."
-        img={IMG.subvencijeHero}
+        img={heroImg}
         alt="Sertifikovane sadnice maline spremne za sadnju uz subvenciju"
         width={1400}
         height={900}

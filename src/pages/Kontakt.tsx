@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { CONTACT, CROPS, INTERESTS, KONTAKT_FAQ } from "../data";
 import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
 import { MauticInquiryForm } from "../components/MauticInquiryForm";
+import { cropNameMap, type CultureSlug } from "../data/cultureData";
+import { english, translate } from "../i18n/language";
 
 function InfoColumn() {
   return (
@@ -148,6 +150,8 @@ function Faq() {
 }
 
 export default function Kontakt() {
+  const slug = new URLSearchParams(location.search).get("kultura") as CultureSlug;
+  const crop = Object.prototype.hasOwnProperty.call(cropNameMap, slug) ? cropNameMap[slug] : "";
   return (
     <>
       <section className="relative overflow-hidden">
@@ -164,7 +168,8 @@ export default function Kontakt() {
           <InfoColumn />
           <Reveal variant="rv-right" delay={160}>
             <MauticInquiryForm
-              defaultInterest=""
+              defaultInterest={crop ? "Kokosov Supstrat" : ""}
+              defaultMessage={crop ? (english ? "Crop: " : "Kultura: ") + translate(crop) : ""}
               formTitle={{ sr: "Forma za upit", en: "Inquiry form" }}
               submitLabel={{ sr: "Pošaljite upit", en: "Send inquiry" }}
             />

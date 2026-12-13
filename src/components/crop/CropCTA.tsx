@@ -3,7 +3,8 @@
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";
-import { Link } from "../../lib/router";
+import { MauticInquiryForm } from "../MauticInquiryForm";
+import { translate } from "../../i18n/language";
 import { CTA, Icons, Kicker, Reveal } from "../../lib/ui";
 
 interface CropCTAProps {
@@ -25,7 +26,7 @@ export function CropCTA({ slug, culture }: CropCTAProps) {
             i preporukom mešovine za {culture.nameAcc.toLowerCase()}.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <CTA id={`cta-crop-${slug}-main`} href={`/kontakt/?kultura=${slug}#cta-kontakt-form`} variant="btn-pine" size="lg">
+            <CTA id={`cta-crop-${slug}-main`} href="#upit" variant="btn-pine" size="lg">
               Zatražite ponudu za {culture.nameAcc}
             </CTA>
             <a href="tel:+381648648522" className="btn btn-ghost px-6 py-4 text-base">
@@ -37,6 +38,10 @@ export function CropCTA({ slug, culture }: CropCTAProps) {
             Kontakt: <strong>Sandra Ćapin</strong> — 064 8648 522 / sandra.capin@insakma.com
           </p>
         </Reveal>
+        <div id="upit" className="mt-8 text-left scroll-mt-28">
+          <MauticInquiryForm defaultInterest="Kokosov Supstrat"
+            defaultMessage={translate("Kokosov supstrat za " + culture.nameAcc.toLowerCase())} />
+        </div>
       </div>
     </section>
   );

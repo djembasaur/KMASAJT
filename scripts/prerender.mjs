@@ -131,7 +131,7 @@ async function main() {
     for (const route of [...ROUTES, ...englishRoutes]) {
       const url = `http://localhost:${PORT}${route}`;
       console.log(`Prerendering ${route}...`);
-      await page.goto(url, { waitUntil: "networkidle0", timeout: 60000 });
+      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
       await page.waitForFunction(
         () => document.documentElement.dataset.prerenderReady === "true",
         { timeout: 30000 }

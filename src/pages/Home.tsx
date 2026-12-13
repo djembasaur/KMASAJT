@@ -1,4 +1,5 @@
 import React from "react";
+import { MauticInquiryForm } from "../components/MauticInquiryForm";
 import {
   BENEFITS,
   CONTACT,
@@ -647,6 +648,8 @@ function Gallery() {
 
 /* ── Finalni CTA ─────────────────────────────────────────── */
 export function FinalCTA({ idPrefix }: { idPrefix: string }) {
+  const interest = idPrefix === "sadnice" ? "Sadnice Maline (Enrosadira/Ofelia)"
+    : idPrefix === "supstrat" ? "Kokosov Supstrat" : "";
   return (
     <section className="bg-pine-900 dark-rows text-cream relative overflow-hidden">
       <div
@@ -669,7 +672,7 @@ export function FinalCTA({ idPrefix }: { idPrefix: string }) {
             </p>
           </Reveal>
           <Reveal delay={140} className="mt-8 flex flex-wrap gap-4">
-            <CTA id={`cta-${idPrefix}-final`} href="/kontakt" size="lg">
+            <CTA id={`cta-${idPrefix}-final`} href={idPrefix === "subvencije" ? "/kontakt" : "#upit"} size="lg">
               Zatražite ponudu
             </CTA>
             <a
@@ -681,6 +684,11 @@ export function FinalCTA({ idPrefix }: { idPrefix: string }) {
             </a>
           </Reveal>
         </div>
+        {idPrefix !== "subvencije" ? (
+          <div id="upit" className="scroll-mt-28 text-ink">
+            <MauticInquiryForm defaultInterest={interest} />
+          </div>
+        ) : (
         <Reveal variant="rv-right" delay={150}>
           <div className="grid gap-3">
             <a
@@ -714,6 +722,7 @@ export function FinalCTA({ idPrefix }: { idPrefix: string }) {
             </div>
           </div>
         </Reveal>
+        )}
       </div>
     </section>
   );

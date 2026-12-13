@@ -75,7 +75,7 @@ export function PackagesTable() {
         </div>
 
         <Reveal delay={300} className="mt-10 text-center">
-          <CTA id="cta-supstrat-packages" href="/kontakt#cta-kontakt-form" variant="btn-pine">
+          <CTA id="cta-supstrat-packages" href="#upit" variant="btn-pine">
             Zatražite specifikaciju pakovanja za vašu kulturu
           </CTA>
         </Reveal>

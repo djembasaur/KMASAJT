@@ -555,7 +555,7 @@ function Formular() {
           <MauticInquiryForm
             defaultInterest="Subvencije i Dokumentacija"
             formTitle={{ sr: "Forma za konsultacije", en: "Consultation form" }}
-            submitLabel={{ sr: "ZakaÅ¾ite besplatne konsultacije", en: "Book free consultation" }}
+            submitLabel={{ sr: "Zakažite besplatne konsultacije", en: "Book free consultation" }}
           />
         </Reveal>
       </div>

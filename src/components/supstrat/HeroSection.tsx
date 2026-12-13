@@ -27,7 +27,7 @@ export function HeroSection() {
       ]}
     >
       <div className="flex flex-wrap items-center gap-4">
-        <CTA id="cta-supstrat-hero" href="/kontakt#cta-kontakt-form" size="lg">
+        <CTA id="cta-supstrat-hero" href="#upit" size="lg">
           Zatražite ponudu za vašu kulturu
         </CTA>
         <a href="tel:+381648648522" className="btn btn-ghost px-6 py-4 text-base">

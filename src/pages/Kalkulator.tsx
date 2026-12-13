@@ -92,7 +92,7 @@ export default function Kalkulator() {
   const liters = bags * bagSize;
   
   const message = [
-    `Poračun iz kalkulatora (insakma.com/kalkulator)`,
+    `Proračun iz kalkulatora (insakma.com/kalkulator)`,
     `Kultura: ${english ? culture.labelEn : culture.labelSr}`,
     `Površina: ${n(areaM2)} m²${mode === "tunnels" ? ` (${parseFloat(tunnelsRaw) || 0} plastenika × 400 m²)` : ""}`,
     `Gustina sadnje: ${density} biljaka/m²`,
@@ -244,7 +244,7 @@ export default function Kalkulator() {
             </div>
           </div>
           <MauticInquiryForm
-            defaultInterest="Kalkulator — sadnice i supstrata"
+            defaultInterest="Sadnice + Supstrat"
             defaultMessage={message}
             formTitle={{ sr: "Pošalji upit Sandri", en: "Send inquiry to Sandra" }}
             submitLabel={{ sr: "Pošalji upit", en: "Send inquiry" }}

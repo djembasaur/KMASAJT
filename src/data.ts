@@ -13,6 +13,11 @@ export const IMG = {
   hero: img("hero.webp"),
   sadnice: img("sadnice.webp"),
   nursery: img("nursery.webp"),
+  subvencijeHero: img("subvencije/subvencije-hero.webp"),
+  subvencijeDokumentacija: img("subvencije/subvencije-dokumentacija.webp"),
+  subvencijeSertifikat: img("subvencije/subvencije-sertifikat.webp"),
+  subvencijeRezultat: img("subvencije/subvencije-rezultat.webp"),
+  kalkulatorHero: img("subvencije/kalkulator-hero.webp"),
   dutchNursery: img("dutch-nursery.webp"),
   dutchRaspberryPlant: img("dutch-raspberry-plant.webp"),
   dutchGreenhouseAisle: img("dutch-greenhouse-aisle.webp"),
@@ -618,7 +623,22 @@ export const SUBSIDY_ELIGIBILITY = [
   {
     icon: "doc",
     t: "Aktivna registracija u RPG",
-    d: "Gazdinstvo mora biti u aktivnom statusu u Registru poljoprivrednih gazdinstava.",
+    d: "Gazdinstvo mora biti u aktivnom statusu u Registru poljoprivrednih gazdinstava. Registracija se obnavlja za godinu prijave.",
+  },
+  {
+    icon: "chart",
+    t: "Površina zasada 0,10 do 5 ha (10 do 500 ari)",
+    d: "Dozvoljena površina novog malinjaka je od 0,10 do 5 ha (10 do 500 ari) na susednim parcelama koje čine celinu. Pojedinačne parcele se ne sabiraju ako nisu susedne i jedinstvene.",
+  },
+  {
+    icon: "check",
+    t: "Obavezan prijem najmanje 90% sadnica",
+    d: "Obavezan je prijem najmanje 90% posađenih sadnica i njihovo čuvanje i nega najmanje 7 godina od podizanja zasada.",
+  },
+  {
+    icon: "globe",
+    t: "Kupovina od registrovanog dobavljača",
+    d: "Sadnice se kupuju od registrovanog dobavljača, a sorta mora biti upisana u Registar sorti Republike Srbije.",
   },
 ];
 
@@ -629,23 +649,34 @@ export const SUBSIDY_MAX_AMOUNTS = [
     d: "Za nabavku sertifikovanih sadnica voćaka i hmelja po jednoj kalendarskoj godini.",
   },
   {
+    l: "Prihvatljiv supstrat sa sertifikatom",
+    v: "400.000 RSD",
+    d: "Uslovljeno nabavkom sadnica iz mere; za sadnju u saksijama/vrećama sa supstratom.",
+  },
+  {
     l: "Maksimalan iznos po podnosiocu za naslone i mreže",
-    v: "5.000.000 RSD",
+    v: "1.000.000 RSD",
     d: "Za nabavku kolja, stubova, žica, usidrivača i protivgradnih mreža po jednoj kalendarskoj godini.",
   },
   {
+    l: "Analiza zemljišta",
+    v: "100.000 RSD",
+    d: "Za analizu zemljišta potrebnu za prijavu podsticaja.",
+  },
+  {
     l: "Ukupan maksimalan iznos podsticaja",
-    v: "8.500.000 RSD",
+    v: "5.000.000 RSD",
     d: "Maksimalni ukupni iznos podsticaja koji jedan korisnik može ostvariti u jednoj kalendarskoj godini.",
   },
 ];
 
 export const SUBSIDY_DOCS = [
-  "Zahtev za ostvarivanje prava na podsticaje (elektronski putem eAgrar-a)",
-  "Račun i dokaz o izvršenom plaćanju sadnog materijala",
-  "Sertifikat o zdravstvenom stanju i poreklu sadnog materijala (dobija se uz sadnice)",
-  "Potvrda o upisu u Registar poljoprivrednih gazdinstava (RPG) u aktivnom statusu",
+  "Račun / e-faktura izdato na ime nosioca RPG-a",
+  "Dokaz o izvršenom plaćanju sadnog materijala",
+  "Otpremnica sadnog materijala",
   "Kopija katastarskog plana / dokaz o vlasništvu ili zakupu zemljišta",
+  "EU fitosanitarni sertifikat i dokumentacija o poreklu i zdravstvenoj ispravnosti (obezbeđuje INSA KMA Fields)",
+  "Sertifikat supstrata INSA REMMY",
 ];
 
 export const SUBSIDY_STEPS = [
@@ -671,6 +702,37 @@ export const SUBSIDY_STEPS = [
   },
 ];
 
+export const SUBSIDY_DENSITY = [
+  {
+    system: "Malina u saksijama ili vrećama sa supstratom",
+    perHa: "10.000 – 25.000",
+    per10Ari: "1.000 – 2.500",
+    limit: "500 RSD / sadnica",
+    note: "Bez PDV-a, najviši prihvatljiv tržišni trošak po sadnici.",
+  },
+  {
+    system: "Malina sa dvorodnim sortama (Enrosadira®, Ofelia®)",
+    perHa: "6.500 – 25.000",
+    per10Ari: "650 – 2.500",
+    limit: "240 RSD / sadnica",
+    note: "Bez PDV-a, najviši prihvatljiv tržišni trošak po sadnici.",
+  },
+  {
+    system: "Malina sa jednorodnim sortama",
+    perHa: "10.000 – 25.000",
+    per10Ari: "1.000 – 2.500",
+    limit: "210 RSD / sadnica",
+    note: "Bez PDV-a, najviši prihvatljiv tržišni trošak po sadnici.",
+  },
+];
+
+export const SUBSIDY_SEEDLING_TABLE = [
+  { ari: "10 ari", ha: "0,10 ha", min: "1.000", max: "2.500" },
+  { ari: "20 ari", ha: "0,20 ha", min: "2.000", max: "5.000" },
+  { ari: "50 ari", ha: "0,50 ha", min: "5.000", max: "12.500" },
+  { ari: "1 hektar", ha: "1,00 ha", min: "10.000", max: "25.000" },
+];
+
 export const SUBVENCIJE_FAQ = [
   {
     q: "Koji je procenat povraćaja sredstava za sadni materijal?",
@@ -683,5 +745,25 @@ export const SUBVENCIJE_FAQ = [
   {
     q: "Kada se podnosi zahtev za subvencije?",
     a: "Zahtev se podnosi po objavljivanju Javnog poziva od strane Ministarstva poljoprivrede, obično u toku tekuće godine nakon realizovane nabavke i sadnje.",
+  },
+  {
+    q: "Imam 8 ari ili dve odvojene parcele. Da li ispunjavam uslov površine?",
+    a: "Osam ari je manje od propisanih 10 ari. Ako se jedan zasad prostire na više katastarskih parcela, one moraju biti susedne i činiti celinu. Dve odvojene parcele se ne sabiraju da bi se dostigao minimum za jedan zasad.",
+  },
+  {
+    q: "Mogu li da kupim nekoliko sadnica za popunu starog malinjaka?",
+    a: "Ova nacionalna mera je namenjena podizanju novog proizvodnog zasada. Za obnovu postojećeg zasada proverite da li drugi program izričito obuhvata tu investiciju.",
+  },
+  {
+    q: "Da li mogu da prijavim samo supstrat?",
+    a: "Podrška za odgovarajući supstrat uslovljena je izvršenom nabavkom sadnica iz mere. Ako ste sadnice već kupili, proverite period realizacije i dokumentaciju za zasad i supstrat.",
+  },
+  {
+    q: "Kupio sam sadnice 2026. Da li ih mogu prijaviti?",
+    a: "Godina na računu sama po sebi ne rešava pitanje. Opšte pravilo predviđa potpuno realizovanu investiciju od 1. januara prethodne godine do dana podnošenja zahteva. Za kupovinu iz 2026. proverite uslove poziva koji želite da koristite.",
+  },
+  {
+    q: "Da li mogu da koristim opštinski, pokrajinski ili IPARD konkurs?",
+    a: "Svaki program objavljuje sopstvene uslove, dokumentaciju i pravila o početku ulaganja. Proverite zvanične objave opštine, pokrajine ako je primenljivo, ili IPARD poziv. Trošak istih sadnica nemojte prijavljivati paralelno u dva postupka.",
   },
 ];

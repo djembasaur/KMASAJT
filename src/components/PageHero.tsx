@@ -10,6 +10,9 @@ export default function PageHero({
   chips = [],
   children,
   note,
+  width,
+  height,
+  loading = "lazy",
 }: {
   kicker: string;
   title: React.ReactNode;
@@ -19,6 +22,9 @@ export default function PageHero({
   chips?: { icon: React.ReactElement; label: string }[];
   children?: React.ReactNode;
   note?: string;
+  width?: number;
+  height?: number;
+  loading?: "eager" | "lazy";
 }) {
   return (
     <section className="relative overflow-hidden">
@@ -63,7 +69,7 @@ export default function PageHero({
           <Reveal variant="rv-scale" delay={180} className="relative">
             <div className="absolute -bottom-4 -right-4 w-full h-full border-2 border-moss-500/40" aria-hidden="true" />
             <div className="relative overflow-hidden bg-pine-800 aspect-[4/3]">
-              <img src={img} alt={alt} className="w-full h-full object-cover animate-kenburns" />
+              <img src={img} alt={alt} width={width} height={height} loading={loading} className="w-full h-full object-cover animate-kenburns" />
               {note && (
                 <p className="absolute bottom-4 left-4 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/85 bg-pine-950/60 px-3 py-1.5">
                   {note}

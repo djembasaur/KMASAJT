@@ -139,9 +139,11 @@ export default function Kalkulator() {
         kicker={T("kicker")}
         title={T("title")}
         text={T("text")}
-        img={IMG.remmyLineup}
+        img={IMG.kalkulatorHero}
         alt={english ? "INSA REMMY coco substrate bags, sizes 1.5 L to 80 L" : "Vreća INSA REMMY supstrata, veličine od 1.5 L do 80 L"}
-        note="8 veličina · 1.5–80 L"
+        width={900}
+        height={600}
+        loading="eager"
         chips={[
           { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: "RHP sertifikat" },
           { icon: <Icons.flask className="w-4 h-4 text-moss-500" />, label: "pH 5.5–6.5 · EC < 0.2 mS/cm" },

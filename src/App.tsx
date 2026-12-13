@@ -8,6 +8,7 @@ import Supstrat from "./pages/Supstrat";
 import CropDetailPage from "./pages/CropDetail";
 import Sadnice from "./pages/Sadnice";
 import Subvencije from "./pages/Subvencije";
+import Kalkulator from "./pages/Kalkulator";
 import ONama from "./pages/ONama";
 import BazaZnanja from "./pages/BazaZnanja";
 import Kontakt from "./pages/Kontakt";
@@ -33,6 +34,7 @@ const TITLES: Record<Route, string> = {
   "/o-nama": "INSA KMA Fields — O nama, partner u proizvodnji",
   "/baza-znanja": "INSA KMA Fields — Baza znanja: sadnice, supstrat, subvencije",
   "/kontakt": "INSA KMA Fields — Kontakt, zatražite ponudu",
+  "/kalkulator": "Kalkulator sadnica i kokosovog supstrat | INSA KMA Fields",
 } as Record<Route, string>;
 
 const DESCRIPTIONS: Record<Route, string> = {
@@ -44,6 +46,7 @@ const DESCRIPTIONS: Record<Route, string> = {
   "/o-nama": "INSA KMA Fields — partner u proizvodnji maline: uvoz sertifikovanih sadnica i kokosovog supstrata uz stručnu podršku od planiranja zasada do berbe i subvencija.",
   "/baza-znanja": "Praktični vodič za proizvođače maline: gustina sadnje, fertirigacija, izbor supstrata i postupak za subvencije 40–70% za sertifikovan sadni materijal.",
   "/kontakt": "Zatražite ponudu za sadnice maline i kokosov supstrat — pozovite 064 8648 522 ili pišite na sandra.capin@insakma.com. Dostava širom Srbije, stručna podrška.",
+  "/kalkulator": "Izračunajte koliko sertifikovanih sadnica i INSA REMMY kokosovog supstrata treba za vaš zad — RHP sertifikat, pH 5.5–6.5, EC < 0.2 mS/cm, holandsko poreklo sadnica i agronomska podrška. Subvencije 40–70%.",
 } as Record<Route, string>;
 
 const SEARCH_COPY: Partial<Record<Route, [string, string, string, string]>> = {
@@ -69,6 +72,7 @@ const PAGES: Record<Route, React.ComponentType> = {
   "/o-nama": ONama,
   "/baza-znanja": BazaZnanja,
   "/kontakt": Kontakt,
+  "/kalkulator": Kalkulator,
 } as Record<Route, React.ComponentType>;
 
 export default function App() {

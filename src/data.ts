@@ -39,6 +39,7 @@ export const CONTACT = {
 export const NAV = [
   { to: "/", label: "Početna" },
   { to: "/supstrat", label: "Supstrat" },
+  { to: "/kalkulator", label: "Kalkulator" },
   { to: "/sadnice", label: "Sadnice" },
   { to: "/subvencije", label: "Subvencije" },
   { to: "/o-nama", label: "O nama" },

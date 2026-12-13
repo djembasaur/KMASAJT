@@ -14,6 +14,7 @@ declare global {
 
 export type Route =
   | "/"
+  | "/kalkulator"
   | "/supstrat"
   | "/supstrat/paradajz"
   | "/supstrat/krastavac"
@@ -32,6 +33,7 @@ export type Route =
 
 export const ROUTES: Route[] = [
   "/",
+  "/kalkulator",
   "/supstrat",
   "/supstrat/paradajz",
   "/supstrat/krastavac",

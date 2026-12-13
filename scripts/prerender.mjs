@@ -26,6 +26,7 @@ const ROUTES = [
   "/supstrat/kupina",
   "/supstrat/borovnica",
   "/supstrat/ruza",
+  "/kalkulator",
   "/sadnice",
   "/subvencije",
   "/o-nama",

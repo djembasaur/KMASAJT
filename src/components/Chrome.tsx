@@ -6,7 +6,7 @@ import { CTA, Icons, Logo } from "../lib/ui";
 
 /* ── Traka sa ključnim porukama (marquee) ────────────────── */
 function TickerBar() {
-  const items = [...TICKER, ...TICKER];
+  const items = TICKER;
   return (
     <div className="bg-pine-950 text-sage-200 overflow-hidden marquee-paused">
       <div className="marquee-track py-2">

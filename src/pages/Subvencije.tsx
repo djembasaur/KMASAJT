@@ -489,6 +489,7 @@ function SubvencijeForm() {
       noValidate
       className="bg-white border border-pine-800/15 p-6 sm:p-8 shadow-[0_36px_70px_-44px_rgba(12,26,18,0.5)]"
     >
+      <input name="_honey" type="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="flex items-center justify-between gap-4">
         <h3 className="font-display font-bold text-pine-900 text-[22px] tracking-tight">
           Forma za konsultacije

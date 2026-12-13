@@ -237,7 +237,7 @@ function BigMarquee() {
     "Visok zdravstveni status",
     "Subvencije 40–70%",
   ];
-  const row = [...words, ...words];
+  const row = words;
   return (
     <div className="bg-rasp-600 text-cream overflow-hidden marquee-paused py-4 -rotate-[0.6deg] scale-[1.01]">
       <div className="marquee-track">
@@ -609,7 +609,7 @@ function Gallery() {
     { src: IMG.crates, alt: "Gajbe ubranih malina" },
     { src: IMG.greenhouse, alt: "Plastenička proizvodnja maline" },
   ];
-  const row = [...items, ...items];
+  const row = items;
   return (
     <section className="py-20 lg:py-24 overflow-hidden">
       <Reveal className="max-w-7xl mx-auto px-4 sm:px-6">

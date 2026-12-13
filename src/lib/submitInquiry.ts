@@ -14,6 +14,7 @@ export async function submitInquiry(inquiry: Inquiry) {
     body: JSON.stringify({
       _subject: "INSA KMA — novi upit",
       _url: window.location.origin + "/",
+      _honey: "",
       Ime: inquiry.name,
       Telefon: inquiry.phone,
       Email: inquiry.email,

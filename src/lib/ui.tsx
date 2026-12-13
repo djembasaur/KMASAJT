@@ -87,7 +87,7 @@ export function CountUp({
 }) {
   const { ref, inView } = useInView<HTMLSpanElement>(0.4);
   const reduced = useReducedMotion();
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(value);
 
   useEffect(() => {
     if (!inView) return;

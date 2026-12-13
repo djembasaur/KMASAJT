@@ -29,7 +29,8 @@ export type Route =
   | "/subvencije"
   | "/o-nama"
   | "/baza-znanja"
-  | "/kontakt";
+  | "/kontakt"
+  | "/thankyou";
 
 export const ROUTES: Route[] = [
   "/",
@@ -49,6 +50,7 @@ export const ROUTES: Route[] = [
   "/o-nama",
   "/baza-znanja",
   "/kontakt",
+  "/thankyou",
 ];
 
 /* BASE_URL je "./" lokalno (dev/build) ili "/" na GitHub Actions/custom

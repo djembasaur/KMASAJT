@@ -32,6 +32,7 @@ const ROUTES = [
   "/o-nama",
   "/baza-znanja",
   "/kontakt",
+  "/thankyou",
 ];
 
 const MIME_TYPES = {

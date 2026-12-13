@@ -9,7 +9,7 @@ export default defineConfig({
   // external .css/.js asset URLs left to 404 — the "unstyled page"
   // failure mode becomes impossible. Images from public/ remain separate
   // files and keep working via absolute root paths.
-  resolve: { alias: { "site-i18n/jsx-dev-runtime": new URL("./src/i18n/jsx-dev-runtime.ts", import.meta.url).pathname, "site-i18n/jsx-runtime": new URL("./src/i18n/jsx-runtime.ts", import.meta.url).pathname } },
+  resolve: { alias: { "site-i18n/jsx-dev-runtime": "./src/i18n/jsx-dev-runtime.ts", "site-i18n/jsx-runtime": "./src/i18n/jsx-runtime.ts" } },
   plugins: [react({ jsxImportSource: "site-i18n" }), tailwindcss(), viteSingleFile({ overrideConfig: { base: "/" } })],
   // Fixed to "/" unconditionally. The site has a permanent custom domain
   // (www.insakma.com, see public/CNAME) that serves from the domain root,

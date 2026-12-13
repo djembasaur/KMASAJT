@@ -44,13 +44,28 @@ export const CONTACT = {
 export const NAV = [
   { to: "/", label: "Početna" },
   { to: "/supstrat", label: "Supstrat" },
-  { to: "/kalkulator", label: "Kalkulator" },
   { to: "/sadnice", label: "Sadnice" },
   { to: "/subvencije", label: "Subvencije" },
-  { to: "/o-nama", label: "O nama" },
-  { to: "/baza-znanja", label: "Baza znanja" },
-  { to: "/kontakt", label: "Kontakt" },
+  {
+    label: "O kompaniji",
+    isDropdown: true,
+    children: [
+      { to: "/baza-znanja", label: "Baza znanja" },
+      { to: "/kalkulator", label: "Kalkulator sadnica i supstrata" },
+      { to: "/o-nama", label: "O nama" },
+      { to: "/kontakt", label: "Kontakt" },
+    ],
+  },
 ] as const;
+
+export type NavLinkItem = { readonly to: Route; readonly label: string };
+export type NavDropdownItem = {
+  readonly label: string;
+  readonly isDropdown: true;
+  readonly children: readonly NavLinkItem[];
+};
+export type NavItem = NavLinkItem | NavDropdownItem;
+export type DropdownItem = NavLinkItem;
 
 export const TICKER = [
   "Rezervacije za sezonu proleće / jesen 2027. su otvorene",

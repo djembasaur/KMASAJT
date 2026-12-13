@@ -1,8 +1,16 @@
 import { english } from "../i18n/language";
 import React, { useEffect, useState } from "react";
-import { CONTACT, NAV, TICKER } from "../data";
+import { CONTACT, NAV, TICKER, type NavItem, type NavDropdownItem, type NavLinkItem } from "../data";
 import { Link, type Route } from "../lib/router";
 import { CTA, Icons, Logo } from "../lib/ui";
+
+function isDropdownItem(item: NavItem): item is NavDropdownItem {
+  return "isDropdown" in item;
+}
+
+function isLinkItem(item: NavItem): item is NavLinkItem {
+  return "to" in item;
+}
 
 /* ── Traka sa ključnim porukama (marquee) ────────────────── */
 function TickerBar() {
@@ -20,6 +28,82 @@ function TickerBar() {
           </span>
         ))}
       </div>
+    </div>
+  );
+}
+
+/* ── Dropdown Nav Item (Desktop) ─────────────────────────── */
+function DropdownNavItem({
+  item,
+  route,
+}: {
+  item: NavDropdownItem;
+  route: Route;
+}) {
+  const [open, setOpen] = useState(false);
+  const wrapperRef = React.useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    }
+    if (open) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [open]);
+
+  const isActive = item.children.some((c) => route === c.to);
+
+  return (
+    <div
+      ref={wrapperRef}
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        className={`relative whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors duration-200 flex items-center gap-1.5 ${
+          isActive ? "text-rasp-600" : "text-pine-900 hover:text-rasp-600"
+        } after:absolute after:left-2.5 after:right-2.5 after:-bottom-0.5 after:h-[2px] after:origin-left after:transition-transform after:duration-300 ${
+          isActive ? "after:bg-rasp-500 after:scale-x-100" : "after:bg-rasp-500/60 after:scale-x-0 hover:after:scale-x-100"
+        }`}
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-label={`${item.label} (padajući meni)`}
+      >
+        {item.label}
+        <Icons.chevron
+          className={`w-4 h-4 text-pine-900 transition-transform duration-200 ${
+            open ? "rotate-180" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div
+          className="absolute left-0 top-full mt-1.5 min-w-[220px] bg-cream border border-pine-800/15 rounded-xl shadow-[0_20px_40px_-20px_rgba(12,26,18,0.4)] py-2 z-50 animate-fade-page"
+          role="menu"
+        >
+          {item.children.map((child) => (
+            <Link
+              key={child.to}
+              to={child.to}
+              onClick={() => setOpen(false)}
+              className={`block px-4 py-2.5 text-[14px] font-medium transition-colors duration-200 ${
+                route === child.to
+                  ? "bg-rasp-500/10 text-rasp-600"
+                  : "text-pine-900 hover:bg-sage-100 hover:text-rasp-600"
+              }`}
+              role="menuitem"
+            >
+              {child.label}
+            </Link>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -63,21 +147,26 @@ export function Header({ route }: { route: Route }) {
             href={(english ? location.pathname.replace(/^\/en/, "") || "/" : "/en" + location.pathname) + location.search + location.hash}
             className="shrink-0 px-2 py-2 font-semibold text-pine-900 underline">{english ? "SR" : "EN"}</a>
           <nav className="hidden xl:flex items-center gap-0.5" aria-label="Glavna navigacija">
-            {NAV.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                className={`relative whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors duration-200 ${
-                  route === n.to
-                    ? "text-rasp-600"
-                    : "text-pine-900 hover:text-rasp-600"
-                } after:absolute after:left-2.5 after:right-2.5 after:-bottom-0.5 after:h-[2px] after:origin-left after:transition-transform after:duration-300 ${
-                  route === n.to ? "after:bg-rasp-500 after:scale-x-100" : "after:bg-rasp-500/60 after:scale-x-0 hover:after:scale-x-100"
-                }`}
-              >
-                {n.label}
-              </Link>
-            ))}
+            {NAV.map((n: NavItem) => {
+              if (isDropdownItem(n)) {
+                return <DropdownNavItem key={n.label} item={n} route={route} />;
+              }
+              return (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  className={`relative whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors duration-200 ${
+                    route === n.to
+                      ? "text-rasp-600"
+                      : "text-pine-900 hover:text-rasp-600"
+                  } after:absolute after:left-2.5 after:right-2.5 after:-bottom-0.5 after:h-[2px] after:origin-left after:transition-transform after:duration-300 ${
+                    route === n.to ? "after:bg-rasp-500 after:scale-x-100" : "after:bg-rasp-500/60 after:scale-x-0 hover:after:scale-x-100"
+                  }`}
+                >
+                  {n.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="hidden xl:flex items-center gap-3">
@@ -125,26 +214,64 @@ export function Header({ route }: { route: Route }) {
           </div>
 
           <nav className="mt-10 flex flex-col gap-1" aria-label="Mobilna navigacija">
-            {NAV.map((n, i) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                onClick={() => setOpen(false)}
-                className={`group flex items-center justify-between border-b border-cream/10 py-4 transition-transform duration-500 ${
-                  open ? "translate-x-0" : "translate-x-6"
-                }`}
-                style={{ transitionDelay: `${120 + i * 55}ms` }}
-              >
-                <span
-                  className={`font-display text-[26px] font-bold tracking-tight ${
-                    route === n.to ? "text-honey-300" : "text-cream group-hover:text-honey-300"
+            {NAV.flatMap((n: NavItem, idx) => {
+              const baseDelay = 120 + idx * 55;
+              if (isDropdownItem(n)) {
+                return [
+                  <div
+                    key={`${n.label}-header`}
+                    className={`group flex items-center justify-between border-b border-cream/10 py-4 transition-transform duration-500 ${
+                      open ? "translate-x-0" : "translate-x-6"
+                    }`}
+                    style={{ transitionDelay: `${baseDelay}ms` }}
+                  >
+                    <span className="font-display text-[26px] font-bold tracking-tight text-cream">
+                      {n.label}
+                    </span>
+                    <Icons.chevron className="w-5 h-5 text-rasp-400" />
+                  </div>,
+                  ...n.children.map((child: NavLinkItem, childIdx) => (
+                    <Link
+                      key={child.to}
+                      to={child.to}
+                      onClick={() => setOpen(false)}
+                      className={`ml-6 border-l-2 border-cream/10 pl-4 py-3 transition-transform duration-500 ${
+                        open ? "translate-x-0" : "translate-x-6"
+                      }`}
+                      style={{ transitionDelay: `${baseDelay + 55 + childIdx * 40}ms` }}
+                    >
+                      <span
+                        className={`font-medium text-[17px] tracking-tight ${
+                          route === child.to ? "text-honey-300" : "text-sage-300 group-hover:text-honey-300"
+                        }`}
+                      >
+                        {child.label}
+                      </span>
+                    </Link>
+                  )),
+                ];
+              }
+              return (
+                <Link
+                  key={n.to}
+                  to={n.to}
+                  onClick={() => setOpen(false)}
+                  className={`group flex items-center justify-between border-b border-cream/10 py-4 transition-transform duration-500 ${
+                    open ? "translate-x-0" : "translate-x-6"
                   }`}
+                  style={{ transitionDelay: `${baseDelay}ms` }}
                 >
-                  {n.label}
-                </span>
-                <Icons.arrow className="w-5 h-5 text-rasp-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
-              </Link>
-            ))}
+                  <span
+                    className={`font-display text-[26px] font-bold tracking-tight ${
+                      route === n.to ? "text-honey-300" : "text-cream group-hover:text-honey-300"
+                    }`}
+                  >
+                    {n.label}
+                  </span>
+                  <Icons.arrow className="w-5 h-5 text-rasp-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="mt-auto pt-8 space-y-4">
@@ -206,16 +333,29 @@ export function Footer() {
             Strane
           </p>
           <ul className="space-y-2.5">
-            {NAV.map((n) => (
-              <li key={n.to}>
-                <Link
-                  to={n.to}
-                  className="text-[15px] text-sage-300 hover:text-honey-300 transition-colors"
-                >
-                  {n.label}
-                </Link>
-              </li>
-            ))}
+            {NAV.flatMap((n: NavItem) =>
+              isDropdownItem(n)
+                ? n.children.map((child: NavLinkItem) => (
+                    <li key={child.to}>
+                      <Link
+                        to={child.to}
+                        className="text-[15px] text-sage-300 hover:text-honey-300 transition-colors"
+                      >
+                        {child.label}
+                      </Link>
+                    </li>
+                  ))
+                : (
+                    <li key={n.to}>
+                      <Link
+                        to={n.to}
+                        className="text-[15px] text-sage-300 hover:text-honey-300 transition-colors"
+                      >
+                        {n.label}
+                      </Link>
+                    </li>
+                  )
+            )}
           </ul>
         </div>
 

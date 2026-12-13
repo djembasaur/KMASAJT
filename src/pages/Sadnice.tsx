@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { CONTACT, IMG, SADNICE_FAQ, VARIETIES } from "../data";
 import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
+import { Link } from "../lib/router";
 import PageHero from "../components/PageHero";
 import { FinalCTA } from "./Home";
 
@@ -276,6 +277,41 @@ function Faq() {
   );
 }
 
+function CalculatorCTA() {
+  return (
+    <section className="bg-honey-400 relative overflow-hidden">
+      <div
+        className="absolute inset-0 opacity-[0.14]"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(65deg, transparent 0 26px, var(--color-pine-950) 26px 27px)",
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 flex flex-col lg:flex-row gap-8 justify-between items-center">
+        <div className="max-w-2xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-pine-800">
+            Kalkulator
+          </p>
+          <h2 className="mt-3 font-display font-black text-pine-950 text-[clamp(1.6rem,3vw,2rem)] leading-snug">
+            Izračunajte potrebnu količinu sadnica i vreća supstrata
+          </h2>
+          <p className="mt-4 text-[14.5px] leading-relaxed text-pine-900/85">
+            Brzo izračunajte koliko sertifikovanih sadnica i vreća INSA REMMY supstrata vam treba za vaš zasad.
+          </p>
+        </div>
+        <Link
+          to="/kalkulator"
+          className="shrink-0 btn btn-pine px-8 py-4 text-base flex items-center gap-2"
+        >
+          Izračunajte potrebnu količinu sadnica i vreća supstrata →
+          <Icons.arrow className="w-4.5 h-4.5" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 export default function Sadnice() {
   return (
     <>
@@ -311,6 +347,7 @@ export default function Sadnice() {
       <Reservation />
       <Density />
       <Faq />
+      <CalculatorCTA />
       <FinalCTA idPrefix="sadnice" />
     </>
   );

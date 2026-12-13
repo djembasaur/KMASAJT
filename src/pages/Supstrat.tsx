@@ -4,6 +4,7 @@ import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
 import { Link } from "../lib/router";
 import PageHero from "../components/PageHero";
 import { FinalCTA } from "./Home";
+import { NAV } from "../data";
 
 type CultureKey = "malina" | "kupina" | "jagoda" | "borovnica" | "paradajz" | "paprika" | "krastavac" | "patlidzan" | "ruze";
 
@@ -511,6 +512,47 @@ function Climate({ english }: { english: boolean }) {
   );
 }
 
+function CalculatorCTA({ english }: { english: boolean }) {
+  return (
+    <section className="bg-honey-400 relative overflow-hidden">
+      <div
+        className="absolute inset-0 opacity-[0.14]"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(65deg, transparent 0 26px, var(--color-pine-950) 26px 27px)",
+        }}
+        aria-hidden="true"
+      />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 flex flex-col lg:flex-row gap-8 justify-between items-center">
+        <div className="max-w-2xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-pine-800">
+            Kalkulator
+          </p>
+          <h2 className="mt-3 font-display font-black text-pine-950 text-[clamp(1.6rem,3vw,2rem)] leading-snug">
+            {english
+              ? "Calculate seedlings & substrate needed"
+              : "Izračunajte potrebnu količinu sadnica i vreća supstrata"}
+          </h2>
+          <p className="mt-4 text-[14.5px] leading-relaxed text-pine-900/85">
+            {english
+              ? "Quickly calculate how many certified seedlings and INSA REMMY substrate bags you need for your plantation."
+              : "Brzo izračunajte koliko sertifikovanih sadnica i vreća INSA REMMY supstrata vam treba za vaš zasad."}
+          </p>
+        </div>
+        <Link
+          to="/kalkulator"
+          className="shrink-0 btn btn-pine px-8 py-4 text-base flex items-center gap-2"
+        >
+          {english
+            ? "Open calculator →"
+            : "Izračunajte potrebnu količinu sadnica i vreća supstrata →"}
+          <Icons.arrow className="w-4.5 h-4.5" />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 function TechFaq({ english }: { english: boolean }) {
   const faqs = [
     { qSr: "Šta znači \"2× ispran i puferisan\"?", qEn: "What does \"2× washed and buffered\" mean?", aSr: "Sirova kokosova vlakna mogu sadržati viškove soli iz procesa proizvodnje. Dvostruko inspiranje uklanja te viškove, a puferovanje stabilizira pH vrednost u opsegu 5.5–6.5 koji biljke traže. Rezultat je supstrat bez štetnih soli sa EC < 0.2 mS/cm od prvog dana.", aEn: "Raw coconut fibers may contain excess salts from the production process. Double washing removes these salts, and buffering stabilizes the pH in the 5.5–6.5 range that plants need. The result is a substrate free of harmful salts with EC < 0.2 mS/cm from day one." },
@@ -585,6 +627,7 @@ export default function Supstrat() {
       <Origin english={english} />
       <Comparison english={english} />
       <Climate english={english} />
+      <CalculatorCTA english={english} />
       <SpecTable />
       <TechFaq english={english} />
       <FinalCTA idPrefix="supstrat" />

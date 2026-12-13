@@ -56,7 +56,15 @@ function serveFile(res, filePath) {
   res.writeHead(200, {
     "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
   });
-  fs.createReadStream(filePath).pipe(res);
+  const stream = fs.createReadStream(filePath);
+  stream.on("error", (err) => {
+    console.error(`Error reading file ${filePath}:`, err.message);
+    if (!res.headersSent) {
+      res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    }
+    res.end("Internal server error reading file");
+  });
+  stream.pipe(res);
 }
 
 // Minimalni statični server sa SPA fallback-om (ekvivalent "serve -s"):
@@ -80,7 +88,14 @@ function createServer() {
       return;
     }
 
-    serveFile(res, path.join(distDir, "index.html"));
+    // Fallback na index.html sa proverom da fajl postoji
+    const fallbackPath = path.join(distDir, "index.html");
+    if (fs.existsSync(fallbackPath) && fs.statSync(fallbackPath).isFile()) {
+      serveFile(res, fallbackPath);
+    } else {
+      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("index.html not found in dist directory");
+    }
   });
 }
 
@@ -115,9 +130,11 @@ async function main() {
     const englishRoutes = ROUTES.map(route => route === "/" ? "/en/" : "/en" + route);
     for (const route of [...ROUTES, ...englishRoutes]) {
       const url = `http://localhost:${PORT}${route}`;
-      await page.goto(url, { waitUntil: "networkidle0" });
+      console.log(`Prerendering ${route}...`);
+      await page.goto(url, { waitUntil: "networkidle0", timeout: 60000 });
       await page.waitForFunction(
-        () => document.documentElement.dataset.prerenderReady === "true"
+        () => document.documentElement.dataset.prerenderReady === "true",
+        { timeout: 30000 }
       );
 
       const expected = new URL(route.endsWith("/") ? route : route + "/", "https://www.insakma.com").href;

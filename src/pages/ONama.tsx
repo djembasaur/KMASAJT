@@ -15,6 +15,8 @@ function Story() {
             src={IMG.crates}
             alt="Gajbe ubranih malina iz profesionalnog zasada"
             loading="lazy"
+            width={900}
+            height={1200}
             className="w-full aspect-[16/12] object-cover transition-transform duration-[1500ms] hover:scale-[1.05]"
           />
           <p className="absolute bottom-4 left-4 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/85 bg-pine-950/60 px-3 py-1.5">

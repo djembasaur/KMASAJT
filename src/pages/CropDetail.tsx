@@ -38,7 +38,7 @@ export default function CropDetailPage() {
             <img
               src={crop.img}
               alt={`INSA REMMY supstrat za ${crop.nameAcc}`}
-              loading="eager"
+              loading="lazy"
               className="w-full max-w-[280px] h-auto object-contain"
             />
           </div>

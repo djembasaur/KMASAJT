@@ -10,20 +10,20 @@ import { BASE, type Route } from "./lib/router";
 const img = (file: string) => `${BASE}${file}`;
 
 export const IMG = {
-  hero: img("hero.jpg"),
-  sadnice: img("sadnice.jpg"),
-  nursery: img("nursery.jpg"),
-  dutchNursery: img("dutch-nursery.jpg"),
-  dutchRaspberryPlant: img("dutch-raspberry-plant.jpg"),
-  dutchGreenhouseAisle: img("dutch-greenhouse-aisle.jpg"),
-  coirBags: img("coir-bags.jpg"),
-  remmyLineup: img("insa-remmy-in-line.jpg"),
-  greenhouse: img("greenhouse.jpg"),
-  plants: img("plants.jpg"),
-  berries: img("berries.jpg"),
-  harvest: img("harvest.jpg"),
-  handberry: img("handberry.jpg"),
-  crates: img("crates.jpg"),
+  hero: img("hero.webp"),
+  sadnice: img("sadnice.webp"),
+  nursery: img("nursery.webp"),
+  dutchNursery: img("dutch-nursery.webp"),
+  dutchRaspberryPlant: img("dutch-raspberry-plant.webp"),
+  dutchGreenhouseAisle: img("dutch-greenhouse-aisle.webp"),
+  coirBags: img("coir-bags.webp"),
+  remmyLineup: img("insa-remmy-in-line.webp"),
+  greenhouse: img("greenhouse.webp"),
+  plants: img("plants.webp"),
+  berries: img("berries.webp"),
+  harvest: img("harvest.webp"),
+  handberry: img("handberry.webp"),
+  crates: img("crates.webp"),
 } as const;
 
 export const CONTACT = {
@@ -230,10 +230,10 @@ export const SUBSTRATE_ORIGIN = {
 } as const;
 
 export const SUBSTRATE_CERTS = [
-  { id: "rhp", name: "RHP", img: img("cert-rhp.jpg") },
-  { id: "mps-ecas", name: "MPS-ECAS", img: img("cert-mps-ecas.jpg") },
-  { id: "sa8000", name: "SA 8000", img: img("cert-sa8000.jpg") },
-  { id: "omri", name: "OMRI Listed", img: img("cert-omri.jpg") },
+  { id: "rhp", name: "RHP", img: img("cert-rhp.webp") },
+  { id: "mps-ecas", name: "MPS-ECAS", img: img("cert-mps-ecas.webp") },
+  { id: "sa8000", name: "SA 8000", img: img("cert-sa8000.webp") },
+  { id: "omri", name: "OMRI Listed", img: img("cert-omri.webp") },
 ] as const;
 
 export const COIR_VS_PEAT = [

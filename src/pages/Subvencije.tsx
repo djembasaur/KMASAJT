@@ -273,6 +273,8 @@ function WhyInsaKma() {
                   src={IMG.nursery}
                   alt="Sertifikovane sadnice maline INSA KMA Fields"
                   loading="lazy"
+                  width={900}
+                  height={1200}
                   className="w-full aspect-[16/10] object-cover transition-transform duration-[1400ms] group-hover:scale-[1.06]"
                 />
               </div>
@@ -295,6 +297,8 @@ function WhyInsaKma() {
                   src={IMG.remmyLineup}
                   alt="INSA REMMY kokosov supstrat u svih osam veličina pakovanja"
                   loading="lazy"
+                  width={1200}
+                  height={900}
                   className="w-full aspect-[16/10] object-cover transition-transform duration-[1400ms] group-hover:scale-[1.06]"
                 />
               </div>

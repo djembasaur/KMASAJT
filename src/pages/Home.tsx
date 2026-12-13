@@ -124,6 +124,10 @@ function Hero() {
               <img
                 src={IMG.hero}
                 alt="Ubrane maline u profesionalnom zasadu INSA KMA Fields"
+                loading="eager"
+                fetchPriority="high"
+                width={1200}
+                height={960}
                 className="w-full h-full object-cover animate-kenburns"
               />
               <div
@@ -186,13 +190,13 @@ function DutchNursery() {
         </Reveal>
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
           <figure className="col-span-2 relative overflow-hidden bg-pine-800">
-            <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" className="w-full aspect-[16/8] object-cover" loading="lazy" />
+            <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="w-full aspect-[16/8] object-cover" />
           </figure>
           <figure className="relative overflow-hidden bg-pine-800">
-            <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" className="w-full aspect-[4/3] object-cover" loading="lazy" />
+            <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="w-full aspect-[4/3] object-cover" />
           </figure>
           <figure className="relative overflow-hidden bg-pine-800">
-            <img src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" className="w-full aspect-[4/3] object-cover" loading="lazy" />
+            <img src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="w-full aspect-[4/3] object-cover" />
           </figure>
         </div>
       </div>
@@ -303,6 +307,8 @@ function Quality() {
               src={IMG.sadnice}
               alt="Mlade sertifikovane sadnice maline u proizvodnji"
               loading="lazy"
+              width={900}
+              height={1200}
               className="w-full aspect-[16/11] object-cover transition-transform duration-[1400ms] hover:scale-[1.05]"
             />
             <figcaption className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-pine-950/70 to-transparent px-4 pt-8 pb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-cream/85">

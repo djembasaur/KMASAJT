@@ -26,6 +26,8 @@ function HealthStatus() {
               src={IMG.sadnice}
               alt="Mlade sertifikovane sadnice maline u proizvodnji"
               loading="lazy"
+              width={900}
+              height={1200}
               className="w-full aspect-[16/11] object-cover transition-transform duration-[1400ms] hover:scale-[1.05]"
             />
           </figure>

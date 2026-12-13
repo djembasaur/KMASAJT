@@ -31,19 +31,21 @@ export default function ThankYou() {
             <h1 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.8rem,4vw,2.6rem)] leading-[1.08]">Hvala na upitu — vaš zahtev je uspešno primljen!</h1>
             <p className="mt-4 text-[16.5px] leading-relaxed text-ink/75 max-w-xl mx-auto">Naš stručni tim će vas kontaktirati u najkraćem roku kako bismo razmenili detalje o sadnicama, supstratu i subvencijama.</p>
           </Reveal>
-          <Reveal delay={140}>
+          <Reveal delay={140} className="mt-12 pt-10 border-t border-black/10">
             <Kicker light>Confirmation</Kicker>
             <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.8rem,4vw,2.6rem)] leading-[1.08]">Thank you for your inquiry — your request has been successfully received!</h2>
             <p className="mt-4 text-[16.5px] leading-relaxed text-ink/75 max-w-xl mx-auto">Our expert team will contact you shortly to discuss seedlings, substrate, and grant details.</p>
           </Reveal>
           <Reveal delay={180} className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href={CONTACT.phoneHref} className="group w-full sm:w-auto flex items-center justify-center gap-3 bg-rasp-600 text-cream font-semibold px-6 py-4 text-[15px] rounded-xl hover:bg-rasp-700 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_10px_30px_-14px_rgba(180,50,80,0.5)]">
+            <a href={CONTACT.phoneHref} className="group w-full sm:w-auto flex flex-col items-center justify-center gap-1 bg-rasp-600 text-cream font-semibold px-6 py-4 text-[15px] rounded-xl hover:bg-rasp-700 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_10px_30px_-14px_rgba(180,50,80,0.5)]">
               <Icons.phone className="w-5 h-5 shrink-0" />
-              <span>Kontaktirajte nas / Contact us: 064 8648 522</span>
+              <span className="text-[15px] leading-tight">Contact us (via phone)</span>
+              <span className="text-[12px] opacity-80">064 8648 522</span>
             </a>
-            <a href={`mailto:${CONTACT.email}`} className="group w-full sm:w-auto flex items-center justify-center gap-3 bg-pine-900 text-honey-300 font-semibold px-6 py-4 text-[15px] rounded-xl hover:bg-pine-950 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_10px_30px_-14px_rgba(12,26,18,0.5)]">
+            <a href={`mailto:${CONTACT.email}`} className="group w-full sm:w-auto flex flex-col items-center justify-center gap-1 bg-pine-900 text-honey-300 font-semibold px-6 py-4 text-[15px] rounded-xl hover:bg-pine-950 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_10px_30px_-14px_rgba(12,26,18,0.5)]">
               <Icons.mail className="w-5 h-5 shrink-0" />
-              <span>Pošaljite email / Send email: sandra.capin@insakma.com</span>
+              <span className="text-[15px] leading-tight">Contact us (via email)</span>
+              <span className="text-[12px] opacity-80">sandra.capin@insakma.com</span>
             </a>
           </Reveal>
           <Reveal delay={220} className="mt-10">

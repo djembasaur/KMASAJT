@@ -11,7 +11,7 @@
     (function () {
       var canonical = document.createElement("link");
       canonical.rel = "canonical";
-      canonical.href = window.location.origin + (window.location.pathname.endsWith("/") ? window.location.pathname : window.location.pathname + "/");
+      canonical.href = "https://www.insakma.com" + (window.location.pathname.endsWith("/") ? window.location.pathname : window.location.pathname + "/");
       document.head.appendChild(canonical);
       document.documentElement.dataset.prerenderReady = "true";
     })();

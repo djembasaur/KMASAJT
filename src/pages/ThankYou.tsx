@@ -39,11 +39,11 @@ export default function ThankYou() {
           <Reveal delay={180} className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href={CONTACT.phoneHref} className="group w-full sm:w-auto flex items-center justify-center gap-3 bg-rasp-600 text-cream font-semibold px-6 py-4 text-[15px] rounded-xl hover:bg-rasp-700 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_10px_30px_-14px_rgba(180,50,80,0.5)]">
               <Icons.phone className="w-5 h-5 shrink-0" />
-              <span>Pozovite Sandru / Call Sandra: 064 8648 522</span>
+              <span>Kontaktirajte nas / Contact us: 064 8648 522</span>
             </a>
             <a href={`mailto:${CONTACT.email}`} className="group w-full sm:w-auto flex items-center justify-center gap-3 bg-pine-900 text-honey-300 font-semibold px-6 py-4 text-[15px] rounded-xl hover:bg-pine-950 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_10px_30px_-14px_rgba(12,26,18,0.5)]">
               <Icons.mail className="w-5 h-5 shrink-0" />
-              <span>Email Sandri / Email Sandra: sandra.capin@insakma.com</span>
+              <span>Pošaljite email / Send email: sandra.capin@insakma.com</span>
             </a>
           </Reveal>
           <Reveal delay={220} className="mt-10">

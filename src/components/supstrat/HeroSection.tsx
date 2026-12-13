@@ -7,7 +7,7 @@ import PageHero from "../PageHero";
 import { CTA, Icons } from "../../lib/ui";
 import { heroImages } from "../../assets/substrate";
 
-export function HeroSection() {
+export function HeroSection({children}: React.PropsWithChildren) {
   return (
     <PageHero
       kicker="Profesionalni kokosov supstrat"
@@ -27,6 +27,7 @@ export function HeroSection() {
       ]}
     >
       <div className="flex flex-wrap items-center gap-4">
+        {children}
         <CTA id="cta-supstrat-hero" href="#upit" size="lg">
           Zatražite ponudu za vašu kulturu
         </CTA>

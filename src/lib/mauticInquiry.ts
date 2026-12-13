@@ -1,12 +1,12 @@
 const origin = "https://app.insakma.rs";
-const formName = "formazaupit";
 
-export function submitToMautic(data: FormData, thankYou: string): Promise<void> {
+export function submitToMautic(data: FormData, returnPath: string, formId: 1 | 2 = 1): Promise<void> {
+  const formName = formId === 1 ? "formazaupit" : "formazakviz";
   data.delete("_honey");
-  data.set("mauticform[formId]", "1");
+  data.set("mauticform[formId]", String(formId));
   data.set("mauticform[formName]", formName);
   data.set("mauticform[messenger]", "1");
-  data.set("mauticform[return]", new URL(thankYou, location.origin).href);
+  data.set("mauticform[return]", new URL(returnPath, location.origin).href);
   data.set("mauticform[submit]", "1");
 
   const frame = document.createElement("iframe");
@@ -14,7 +14,7 @@ export function submitToMautic(data: FormData, thankYou: string): Promise<void> 
   frame.hidden = true;
   const request = document.createElement("form");
   request.method = "POST";
-  request.action = origin + "/form/submit?formId=1";
+  request.action = origin + "/form/submit?formId=" + formId;
   request.target = frame.name;
   request.enctype = "multipart/form-data";
   request.hidden = true;

@@ -8,7 +8,7 @@ import { SUBSTRATE_PACKAGES } from "../../data/substratePackages";
 import { cropNameMap, CultureSlug } from "../../data/cultureData";
 import { packageImages } from "../../assets/substrate";
 
-export function PackagesTable() {
+export function PackagesTable({children}: React.PropsWithChildren) {
   return (
     <section className="bg-paper border-y border-pine-800/10 py-20 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -23,6 +23,7 @@ export function PackagesTable() {
           </p>
         </Reveal>
 
+        <div className="mb-8 text-center">{children}</div>
         <div className="overflow-x-auto">
           <Reveal variant="rv-scale" delay={100}>
             <table className="w-full min-w-[900px] text-left border-collapse bg-white border border-pine-800/12 rounded-xl overflow-hidden">

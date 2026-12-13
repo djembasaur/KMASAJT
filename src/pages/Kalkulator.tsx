@@ -1,9 +1,9 @@
-import { submitInquiry } from "../lib/submitInquiry";
 import { CONTACT, IMG } from "../data";
 import { Icons, Kicker, Reveal } from "../lib/ui";
 import PageHero from "../components/PageHero";
 import { Link } from "../lib/router";
 import React, { useEffect, useState } from "react";
+import { MauticInquiryForm } from "../components/MauticInquiryForm";
 
 type CultureKey = "malina" | "jagoda" | "kupina" | "borovnica" | "povrce";
 
@@ -78,11 +78,6 @@ export default function Kalkulator() {
   const [bagSize, setBagSize] = useState(20);
   const [plantsPerBag, setPlantsPerBag] = useState(2);
   const [density, setDensity] = useState(5);
-  const [stage, setStage] = useState<"cta" | "form" | "sent">("cta");
-  const [form, setForm] = useState({ name: "", phone: "", email: "" });
-  const [errors, setErrors] = useState<Partial<Record<keyof typeof form, string>>>({});
-  const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
   const culture = CULTURES.find((c) => c.key === cultureKey)!;
   useEffect(() => {
     setDensity(culture.densityDefault);
@@ -95,31 +90,7 @@ export default function Kalkulator() {
   const plants = Math.ceil(areaM2 * density);
   const bags = plants > 0 ? Math.ceil(plants / plantsPerBag) : 0;
   const liters = bags * bagSize;
-  const set = (k: keyof typeof form) => (ev: React.ChangeEvent<HTMLInputElement>) => {
-    setForm({ ...form, [k]: ev.target.value });
-    if (errors[k]) setErrors({ ...errors, [k]: undefined });
-  };
-  const validate = () => {
-    const e: Partial<Record<keyof typeof form, string>> = {};
-    if (form.name.trim().length < 2) e.name = "Unesite ime i prezime.";
-    if (!/^[\d][\d\s/\-]{5,}$/.test(form.phone.trim())) e.phone = "Unesite ispravan broj telefona (npr. 064 123 4567).";
-    if (form.email.trim() && !/^[\w\-._%+]+@[\w\-._%]+\.[\w]{2,}$/.test(form.email.trim())) e.email = "Email adresa nije ispravna.";
-    return e;
-  };
-  const handleSubmit = async (ev: React.FormEvent) => {
-    ev.preventDefault();
-    const e = validate();
-    setErrors(e);
-    if (Object.keys(e).length) return;
-    if (busy) return;
-    setBusy(true);
-    setFailed(false);
-    try {
-      await submitInquiry({ ...form, interest: "Kalkulator — sadnice i supstrata", message });
-      setStage("sent");
-      ((window as any).dataLayer ||= []).push({ event: "lead", cta_id: "cta-kalkulator-form", lead_interest: "Kalkulator" });
-    } catch { setFailed(true); } finally { setBusy(false); }
-  };
+  
   const message = [
     `Poračun iz kalkulatora (insakma.com/kalkulator)`,
     `Kultura: ${english ? culture.labelEn : culture.labelSr}`,
@@ -265,35 +236,19 @@ export default function Kalkulator() {
       <section id="kalkulator-upit" className="py-16 lg:py-20 border-y border-pine-800/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-start">
           <div>
-            <h2 className="font-display font-black text-pine-900 text-[clamp(2rem,4vw,2.8rem)] leading-[1.05]">{stage === "cta" ? T("cta") : english ? "Your calculation, ready to send" : "Vaš proračun, spreman za slanje"}</h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-ink/75 max-w-lg">{stage === "cta" ? english ? "Send Sandra the calculated quantities of seedlings and INSA REMMY substrate and request an official offer for spring / autumn 2027." : "Pošaljite Sandri izračunate količine sadnica i INSA REMMY supstrata i zatražite zvaničnu ponudu za proleće / jesen 2027." : english ? "The form below is pre-filled with your calculation. Sandra will contact you at 064 8648 522 or sandra.capin@insakma.com." : "Ispod je forma popunjen podacima iz vašeg proračuna. Sandra ćete se javiti na 064 8648 522 ili sandra.capin@insakma.com."}</p>
+            <h2 className="font-display font-black text-pine-900 text-[clamp(2rem,4vw,2.8rem)] leading-[1.05]">{T("cta")}</h2>
+            <p className="mt-4 text-[15px] leading-relaxed text-ink/75 max-w-lg">{english ? "The form below is pre-filled with your calculation. Sandra will contact you at 064 8648 522 or sandra.capin@insakma.com." : "Ispod je forma popunjen podacima iz vašeg proračuna. Sandra ćete se javiti na 064 8648 522 ili sandra.capin@insakma.com."}</p>
             <div className="mt-8 space-y-3">
               <div className="flex items-start gap-3"><Icons.phone className="w-5 h-5 text-rasp-600 shrink-0 mt-0.5" /><div><p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">{T("phoneBlock")}</p><a href={CONTACT.phoneHref} className="font-display font-bold text-pine-900">{CONTACT.phone}</a></div></div>
               <div className="flex items-start gap-3"><Icons.mail className="w-5 h-5 text-rasp-600 shrink-0 mt-0.5" /><div><p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">{T("emailBlock")}</p><a href={`mailto:${CONTACT.email}`} className="font-display font-bold text-pine-900 break-all">{CONTACT.email}</a></div></div>
             </div>
           </div>
-          <div className="bg-white border border-pine-800/15 p-6 sm:p-8 shadow-[0_36px_70px_-44px_rgba(12,26,18,0.5)]">
-            {stage === "cta" ? (
-              <button id="cta-kalkulator" onClick={() => setStage("form")} className="w-full btn btn-rasp px-7 py-4 text-base flex items-center justify-center gap-2 cursor-pointer">{T("cta")}<Icons.arrow className="w-4 h-4" /></button>
-            ) : stage === "sent" ? (
-              <div className="bg-white border border-moss-500/40 p-8 sm:p-10 text-center shadow-[0_30px_60px_-38px_rgba(12,26,18,0.4)]">
-                <span className="mx-auto flex w-16 h-16 items-center justify-center bg-moss-500/15 text-moss-500"><Icons.check className="w-8 h-8" /></span>
-                <h3 className="mt-6 font-display font-black text-pine-900 text-[26px] tracking-tight">{T("sent")}</h3>
-                <button onClick={() => { setStage("cta"); setForm({ name: "", phone: "", email: "" }); setErrors({}); setFailed(false); }} className="btn btn-ghost px-5 py-3 mt-7 cursor-pointer">{T("newInquiry")}</button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate>
-                <input name="_honey" type="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-                <div className="mb-4"><label htmlFor="name" className="block text-[13.5px] font-semibold text-pine-900 mb-1.5">{T("name")} <span className="text-rasp-600">*</span></label><input id="name" type="text" value={form.name} onChange={set("name")} placeholder="npr. Marko Marković" className={`field ${errors.name ? "err" : ""}`} />{errors.name && <p className="mt-1.5 text-[12.5px] text-rasp-600 font-medium">{errors.name}</p>}</div>
-                <div className="mb-4"><label htmlFor="phone" className="block text-[13.5px] font-semibold text-pine-900 mb-1.5">{T("phone")} <span className="text-rasp-600">*</span></label><input id="phone" type="tel" value={form.phone} onChange={set("phone")} placeholder="npr. 064 123 4567" className={`field ${errors.phone ? "err" : ""}`} />{errors.phone && <p className="mt-1.5 text-[12.5px] text-rasp-600 font-medium">{errors.phone}</p>}</div>
-                <div className="mb-4"><label htmlFor="email" className="block text-[13.5px] font-semibold text-pine-900 mb-1.5">{T("email")}</label><input id="email" type="email" value={form.email} onChange={set("email")} placeholder="vasa.adresa@primer.rs" className={`field ${errors.email ? "err" : ""}`} />{errors.email && <p className="mt-1.5 text-[12.5px] text-rasp-600 font-medium">{errors.email}</p>}</div>
-                <div className="mb-4"><label htmlFor="message" className="block text-[13.5px] font-semibold text-pine-900 mb-1.5">{T("messageLabel")}</label><textarea id="message" rows={4} readOnly value={message} className="field resize-y" /></div>
-                <button disabled={busy} aria-busy={busy} type="submit" className="btn btn-rasp w-full px-6 py-4 text-base mt-6 cursor-pointer">{busy ? T("sending") : T("send")}<Icons.arrow className="btn-arrow w-4 h-4" /></button>
-                {busy && <p role="status" className="mt-3 text-[13px] text-ink/60">{T("sending")}</p>}
-                {failed && <p role="alert" className="mt-3 text-[13px] text-rasp-600 font-medium">{english ? "Sending failed. Please try again or call us." : "Slanje poruke nije potvrđeno. Pokušajte ponovo ili nam pozovite."}</p>}
-              </form>
-            )}
-          </div>
+          <MauticInquiryForm
+            defaultInterest="Kalkulator — sadnice i supstrata"
+            defaultMessage={message}
+            formTitle={{ sr: "Pošalji upit Sandri", en: "Send inquiry to Sandra" }}
+            submitLabel={{ sr: "Pošalji upit", en: "Send inquiry" }}
+          />
         </div>
       </section>
       <section className="bg-paper border-y border-pine-800/10">
@@ -311,3 +266,4 @@ export default function Kalkulator() {
     </>
   );
 }
+

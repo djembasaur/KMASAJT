@@ -3,6 +3,7 @@
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
+import { cultureIcons, cultureBags } from '../assets/substrate';
 
 export const BERRY_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
   borovnica: {
@@ -11,8 +12,8 @@ export const BERRY_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
     nameAcc: 'borovnicu',
     group: 'Bobičasto voće',
     icon: 'berry',
-    iconImage: '/src/assets/substrate/icons/borovnica.webp',
-    bagImage: '/src/assets/substrate/bags/borovnica.webp',
+    iconImage: cultureIcons.borovnica,
+    bagImage: cultureBags.borovnica,
     mixTypes: ['Prosper', 'Prosper+'],
     mixDescription: 'Prosper mešavina daje zdrav i stabilan medijum za rast borovnica (dugoročna kultura). Prosper+ za veću provetrenost. UV-otporne vreće za dužinu ciklusa. Ispran i dodatno ispran kokos.',
     mixDescriptionEn: 'Prosper mix provides healthy, stable medium for blueberry growth (perennial crop). Prosper+ for higher aeration. UV-resistant bags for full cycle duration. Washed and double-washed coir.',
@@ -33,8 +34,8 @@ export const BERRY_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
     nameAcc: 'jagodu',
     group: 'Bobičasto voće',
     icon: 'berry',
-    iconImage: '/src/assets/substrate/icons/jagoda.webp',
-    bagImage: '/src/assets/substrate/bags/jagoda.webp',
+    iconImage: cultureIcons.jagoda,
+    bagImage: cultureBags.jagoda,
     mixTypes: ['Activ', 'Activ+'],
     mixDescription: 'Dve mešavine za berbu jagoda tokom cele godine. Activ za povećano zadržavanje vode, Activ+ za veću provetrenost. Rupice za kapaljke, mešavine i dimenzije po dogovoru. Ispran i dodatno ispran kokos.',
     mixDescriptionEn: 'Two mixes for year-round strawberry harvest. Activ for increased water retention, Activ+ for higher aeration. Drip holes, mixes and dimensions by agreement. Washed and double-washed coir.',

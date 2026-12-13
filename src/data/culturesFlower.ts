@@ -3,6 +3,7 @@
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
+import { cultureIcons, cultureBags } from '../assets/substrate';
 
 export const FLOWER_CULTURES: Partial<Record<CultureSlug, CultureData>> = {
   ruza: {
@@ -11,8 +12,8 @@ export const FLOWER_CULTURES: Partial<Record<CultureSlug, CultureData>> = {
     nameAcc: 'ružu',
     group: 'Cveće',
     icon: 'flower',
-    iconImage: '/src/assets/substrate/icons/ruze.webp',
-    bagImage: '/src/assets/substrate/bags/ruze.webp',
+    iconImage: cultureIcons.ruza,
+    bagImage: cultureBags.ruza,
     mixTypes: ['Blossom', 'Blossom+'],
     mixDescription: 'Blossom mešavina za biljke u cvatu — povećana provetrenost, bolja drenaža, jači koren. Blossom+ za veću provetrenost. Ispran i dodatno ispran kokos. Nema korova oko leja.',
     mixDescriptionEn: 'Blossom mix for flowering plants — increased aeration, better drainage, stronger roots. Blossom+ for higher aeration. Washed and double-washed coir. No weeds around cuttings.',

@@ -3,6 +3,7 @@
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
+import { cultureIcons, cultureBags } from '../assets/substrate';
 
 export const VEG_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
   paradajz: {
@@ -11,8 +12,8 @@ export const VEG_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
     nameAcc: 'paradajz',
     group: 'Povrće',
     icon: 'sun',
-    iconImage: '/src/assets/substrate/icons/paradajz.webp',
-    bagImage: '/src/assets/substrate/bags/paradajz.webp',
+    iconImage: cultureIcons.paradajz,
+    bagImage: cultureBags.paradajz,
     mixTypes: ['Activ', 'Activ+'],
     mixDescription: 'Širok izbor mešavina: kokosova prašina (pith), čipsovi i sečena vlakna u prilagodljivom odnosu. Niska EC vrednost pogodna baš za paradajz. Formati pakovanja po dogovoru.',
     mixDescriptionEn: 'Wide range of mixes: coir pith, chips and cut fibers in adjustable ratio. Low EC value suitable for tomato. Packaging formats by agreement.',
@@ -33,8 +34,8 @@ export const VEG_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
     nameAcc: 'krastavac',
     group: 'Povrće',
     icon: 'drop',
-    iconImage: '/src/assets/substrate/icons/krastavac.webp',
-    bagImage: '/src/assets/substrate/bags/krastavac.webp',
+    iconImage: cultureIcons.krastavac,
+    bagImage: cultureBags.krastavac,
     mixTypes: ['Activ', 'Activ+'],
     mixDescription: 'Mešavine prilagodljive klimi i sistemu gajenja — za salatne i kornišon sorte. Kombinacija prašine, čipsova i vlakana. Niska EC, različiti nivoi zadržavanja vode i provetrenosti.',
     mixDescriptionEn: 'Mixes adaptable to climate and growing system — for slicing and pickling varieties. Combination of pith, chips and fibers. Low EC, various water retention and aeration levels.',

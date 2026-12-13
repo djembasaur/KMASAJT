@@ -3,6 +3,7 @@
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
+import { cultureIcons, cultureBags } from '../assets/substrate';
 
 export const BERRY_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
   malina: {
@@ -11,8 +12,8 @@ export const BERRY_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
     nameAcc: 'malinu',
     group: 'Bobičasto voće',
     icon: 'berry',
-    iconImage: '/src/assets/substrate/icons/malina.webp',
-    bagImage: '/src/assets/substrate/bags/malina.webp',
+    iconImage: cultureIcons.malina,
+    bagImage: cultureBags.malina,
     mixTypes: ['Activ', 'Activ+'],
     mixDescription: 'Activ mešavina sa povećanim kapacitetom zadržavanja vode i nižom provetrenošću, posebno pogodna za berbu malina. Activ+ mešavina za proizvođače kojima je potrebna veća provetrenost. Nudimo ispran i dodatno ispran kokos.',
     mixDescriptionEn: 'Activ mix with increased water retention and lower aeration, especially suitable for raspberry harvest. Activ+ mix for producers needing higher aeration. We offer washed and double-washed coir.',
@@ -33,8 +34,8 @@ export const BERRY_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
     nameAcc: 'kupinu',
     group: 'Bobičasto voće',
     icon: 'berry',
-    iconImage: '/src/assets/substrate/icons/kupina.webp',
-    bagImage: '/src/assets/substrate/bags/kupina.webp',
+    iconImage: cultureIcons.kupina,
+    bagImage: cultureBags.kupina,
     mixTypes: ['Activ+'],
     mixDescription: 'Activ+ mešavina sa većom provetrenošću i nižom sposobnošću zadržavanja vode. Idealna drenaža i zadržavanje vlage za stabilan koren i krupne, sočne plodove. Ispran i dodatno ispran kokos.',
     mixDescriptionEn: 'Activ+ mix with higher aeration and lower water retention. Ideal drainage and moisture retention for stable roots and large, juicy fruits. Washed and double-washed coir.',

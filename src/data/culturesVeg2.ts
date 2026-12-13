@@ -3,6 +3,7 @@
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
+import { cultureIcons, cultureBags } from '../assets/substrate';
 
 export const VEG_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
   paprika: {
@@ -11,8 +12,8 @@ export const VEG_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
     nameAcc: 'papriku',
     group: 'Povrće',
     icon: 'sun',
-    iconImage: '/src/assets/substrate/icons/paprika.webp',
-    bagImage: '/src/assets/substrate/bags/paprika.webp',
+    iconImage: cultureIcons.paprika,
+    bagImage: cultureBags.paprika,
     mixTypes: ['Activ', 'Activ+'],
     mixDescription: 'Paprika bolje uspeva u drobljenim čipsovima i prašini. Mešavine prilagodljivog sastava. Bez korova i bolesti zahvaljujući ispranim sirovinama. Niska EC.',
     mixDescriptionEn: 'Pepper performs better in crushed chips and pith. Mixes with adjustable composition. Weed and disease free thanks to washed raw materials. Low EC.',
@@ -33,8 +34,8 @@ export const VEG_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
     nameAcc: 'plavi patlidžan',
     group: 'Povrće',
     icon: 'leaf',
-    iconImage: '/src/assets/substrate/icons/patlidzan.webp',
-    bagImage: '/src/assets/substrate/bags/patlidzan.webp',
+    iconImage: cultureIcons['plavi-patlidzan'],
+    bagImage: cultureBags['plavi-patlidzan'],
     mixTypes: ['Activ', 'Activ+'],
     mixDescription: 'Kokosova prašina zadržava visoku provetrenost čak i kod punog zasićenja vodom. Mešavine po vašim potrebama — prašina, čipsovi, vlakna. Niska EC.',
     mixDescriptionEn: 'Coir pith maintains high aeration even at full water saturation. Mixes to your needs — pith, chips, fibers. Low EC.',

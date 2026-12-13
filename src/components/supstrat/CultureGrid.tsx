@@ -1,12 +1,16 @@
 /* ─────────────────────────────────────────────────────────────
    INSA REMMY — 3×3 mreža kultura (Sekcija 1)
-   Svaka pločica: w-full flex flex-col items-center justify-between p-6 min-h-[280px] rounded-2xl
+   Kontejner: grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full
+   Kartica: block w-full bg-[#FBF9F5] border border-[#2D5A27]/30 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all
+   Okvir slike: border border-[#2D5A27]/20 rounded-xl p-4 mb-4 flex items-center justify-center h-48 bg-white/60
+   Slika: max-h-40 w-auto object-contain
+   Naziv: text-lg font-bold tracking-wide text-[#1B3B18] uppercase
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";
 import { Link, type Route } from "../../lib/router";
 import { Icons, Reveal } from "../../lib/ui";
-import { cropOrder, cropGroups, cropNameMap, ALL_CULTURES } from "../../data/cultureData";
+import { cropOrder, cropGroups, ALL_CULTURES } from "../../data/cultureData";
 import { cultureIcons } from "../../assets/substrate";
 
 export function CultureGrid() {
@@ -23,7 +27,7 @@ export function CultureGrid() {
           </p>
         </Reveal>
 
-        <div className="grid grid-cols-3 gap-4 sm:gap-6" role="list" aria-label="Kulture za supstrat">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full" role="list" aria-label="Kulture za supstrat">
           {cropOrder.map((slug, i) => {
             const culture = ALL_CULTURES[slug];
             if (!culture) return null;
@@ -31,38 +35,29 @@ export function CultureGrid() {
               <Reveal key={slug} delay={i * 60} variant="rv-scale">
                 <Link
                   to={`/supstrat/${slug}` as Route}
-                  className="group w-full flex flex-col items-center justify-between p-6 min-h-[280px] rounded-2xl bg-cream border-2 border-pine-800/12 hover:border-moss-500/40 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-rasp-500 focus:ring-offset-2"
+                  className="block w-full bg-[#FBF9F5] border border-[#2D5A27]/30 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-rasp-500 focus:ring-offset-2"
                   role="listitem"
                 >
-                  {/* Botanički okvir — tanak, ne preklapa tekst */}
-                  <div className="relative w-full flex items-center justify-center mb-4" aria-hidden="true">
-                    {/* Tanki botanički okvir u pozadini */}
-                    <div className="absolute inset-0 border border-moss-500/20 rounded-xl pointer-events-none" />
-                    <div className="absolute inset-0 bg-gradient-to-br from-paper via-cream to-paper rounded-xl pointer-events-none" />
-                    
-                    {/* Slika kulture — krupna, unutar okvira */}
+                  {/* Okvir za sliku */}
+                  <div className="border border-[#2D5A27]/20 rounded-xl p-4 mb-4 flex items-center justify-center h-48 bg-white/60">
                     <img
                       src={cultureIcons[slug]}
                       alt={`${culture.name} — ikonica kulture`}
                       loading="lazy"
-                      width={176}
-                      height={176}
-                      className="relative w-44 h-44 object-contain mx-auto transition-transform duration-500 group-hover:scale-105"
+                      className="max-h-40 w-auto object-contain"
                     />
                   </div>
 
-                  {/* Naziv kulture + kategorija + strelica — jasno odvojeno ispod slike */}
-                  <div className="w-full text-center">
-                    <p className="font-display font-black text-[22px] sm:text-[24px] lg:text-[26px] text-pine-900 tracking-tight">
-                      {culture.name}
-                    </p>
-                    <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-moss-500/70 mt-1">
-                      {cropGroups[slug]}
-                    </p>
-                    <div className="mt-4 flex items-center justify-center gap-1.5">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-moss-500/80">Pogledajte</span>
-                      <Icons.arrow className="w-5 h-5 text-moss-500 group-hover:translate-x-1 transition-transform" />
-                    </div>
+                  {/* Naziv kulture + kategorija — jasno odvojeno ispod slike */}
+                  <h3 className="text-lg font-bold tracking-wide text-[#1B3B18] uppercase mb-1">
+                    {culture.name}
+                  </h3>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-moss-500/70">
+                    {cropGroups[slug]}
+                  </p>
+                  <div className="mt-4 flex items-center justify-center gap-1.5">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-moss-500/80">Pogledajte</span>
+                    <Icons.arrow className="w-5 h-5 text-moss-500 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </Link>
               </Reveal>

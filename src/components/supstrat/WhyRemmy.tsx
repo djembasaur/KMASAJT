@@ -12,10 +12,10 @@ export function WhyRemmy() {
       <Reveal className="text-center max-w-3xl mx-auto mb-12">
         <Kicker>Zašto INSA REMMY</Kicker>
         <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-          Supstrat koji <em className="italic text-rasp-600">radi sa vama, ne protiv vas</em>
+          Supstrat koji <em className="italic text-rasp-600">odgovara vašem načinu gajenja</em>
         </h2>
         <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-xl mx-auto">
-          Niste vi koji se prilagođavate supstratu — supstrat se prilagođava vašoj proizvodnji.
+          Mešavinu i pakovanje biramo prema kulturi, uslovima gajenja i načinu navodnjavanja.
         </p>
       </Reveal>
 

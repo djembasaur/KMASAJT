@@ -12,13 +12,13 @@ export function HeroSection({children}: React.PropsWithChildren) {
     <PageHero
       kicker="Profesionalni kokosov supstrat"
       title={<>INSA REMMY — Kokosov supstrat za <em className="italic text-rasp-600">voće i povrće</em></>}
-      text="100% kokos, bez treseta, 2× ispran i puferisan — stabilan pH 5.5–6.5 i EC &lt; 0.2 mS/cm od prvog dana. Devet formata pakovanja, prilagođeno klimi Srbije: podnosi visoke letnje temperature i sušne periode."
+      text="INSA REMMY je dvaput ispran i puferisan kokosov supstrat sa sertifikatom RHP. Garantovane vrednosti su EC &lt; 0.2 mS/cm i pH 5.5–6.5. Dostupan je u devet pakovanja."
       img={heroImages.supstrate}
-      alt="INSA REMMY kokosov supstrat — hero slika"
+      alt="Kokosov supstrat INSA REMMY"
       width={1200}
       height={800}
       loading="eager"
-      note="pH 5.5–6.5 · EC &lt; 0.2 mS/cm · 3–4 godine vek trajanja"
+      note="pH 5.5–6.5 · EC &lt; 0.2 mS/cm · vek trajanja 3–4 godine"
       chips={[
         { icon: <Icons.leaf className="w-4 h-4 text-moss-500" />, label: "100% kokos, bez treseta" },
         { icon: <Icons.flask className="w-4 h-4 text-moss-500" />, label: "2× ispran i puferisan" },

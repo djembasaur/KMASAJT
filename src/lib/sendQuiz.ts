@@ -1,21 +1,24 @@
-import { questions, recommendation } from "../data/quizData";
+import { quiz } from "../data/quizData";
+import { english } from "../i18n/language";
 import { submitToMautic } from "./mauticInquiry";
 
-export function sendQuiz(contact: FormData, answers: number[]) {
-  const read = (key: string) => String(contact.get(key) ?? "").trim();
-  const [first, ...last] = read("name").split(/\s+/);
-  const product = recommendation(answers);
-  const message = [
-    `INSA REMMY — ${product.title}, ${product.size}, ${product.mix}`,
-    read("website") && "Sajt: " + read("website"),
-    ...questions.map((q, i) => q.title + " " + q.answers[answers[i]]),
-  ].filter(Boolean).join("\n");
-
+export function sendQuiz(contact: FormData, answers?: number[]) {
   const data = new FormData();
-  data.set("mauticform[ime]", first || "-");
-  data.set("mauticform[prezime]", last.join(" ") || "-");
-  data.set("mauticform[telefon]", read("phone"));
-  data.set("mauticform[email]", read("email"));
+  for (const key of ["ime","prezime","telefon","email"]) {
+    data.set("mauticform["+key+"]",String(contact.get(key) ?? "").trim());
+  }
+  const result = answers && quiz(answers);
+  const product = result?.product;
+  if (answers && !product) throw new Error("Incomplete quiz");
+  const message = [
+    product ? "Kviz za supstrat — završen" : "Kviz za supstrat — započet",
+    "Oznaka kviza — " + contact.get("attempt"),
+    "Jezik — " + (english ? "EN" : "SR"),
+    "Pristanak za savete i ponude imejlom — " + (contact.has("marketing") ? "DA" : "NE"),
+    product && "Kultura — " + result?.crop,
+    product && result?.responses?.slice(1).join(" · "),
+    product && ["INSA REMMY",product.name,product.volume,product.mix,product.id].join(" · "),
+  ].filter(Boolean).join("\n");
   data.set("mauticform[zainteresovan]", "Kokosov Supstrat");
   data.set("mauticform[poruka__your_message]", message);
   return submitToMautic(data, location.pathname, 2);

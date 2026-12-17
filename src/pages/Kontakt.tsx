@@ -47,7 +47,7 @@ function InfoColumn() {
           </span>
           <span className="min-w-0">
             <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-moss-500">
-              Email
+              E-pošta
             </span>
             <span className="font-semibold text-[15.5px] text-pine-900 break-all group-hover:text-rasp-600 transition-colors">
               {CONTACT.email}
@@ -180,7 +180,7 @@ export default function Kontakt() {
       <section className="bg-pine-900 dark-rows text-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
           <p className="font-display font-bold text-[19px] sm:text-[21px]">
-            Sezona <span className="text-honey-300">proleće / jesen 2027.</span> se planira sada.
+            Otvorene su rezervacije za <span className="text-honey-300">proleće i jesen 2027.</span>
           </p>
           <div className="flex flex-wrap gap-4">
             <CTA id="cta-kontakt-final" href="/sadnice">

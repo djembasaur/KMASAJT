@@ -31,12 +31,12 @@ const TITLES: Record<Route, string> = {
   "/": "INSA KMA Fields — Sertifikovane sadnice maline i kokosov supstrat",
   "/supstrat": "Kokosov supstrat za voće i povrće | INSA REMMY",
   "/sadnice": "INSA KMA Fields — Sadnice maline (Enrosadira, Ofelia)",
-  "/subvencije": "Subvencije za sadni materijal do 70% | INSA KMA Fields",
+  "/subvencije": "Subvencije za malinu — nacionalne mere i IPARD | INSA KMA",
   "/o-nama": "INSA KMA Fields — O nama, partner u proizvodnji",
   "/baza-znanja": "INSA KMA Fields — Baza znanja: sadnice, supstrat, subvencije",
   "/kontakt": "INSA KMA Fields — Kontakt, zatražite ponudu",
   "/kalkulator": "Kalkulator sadnica i kokosovog supstrat | INSA KMA Fields",
-  "/thankyou": "INSA KMA Fields — Hvala na upitu / Thank you for your inquiry",
+  "/thankyou": "INSA KMA Fields — Hvala na upitu",
 } as Record<Route, string>;
 
 const DESCRIPTIONS: Record<Route, string> = {
@@ -44,15 +44,25 @@ const DESCRIPTIONS: Record<Route, string> = {
   "/": "EU-sertifikovane sadnice maline (Enrosadira, Ofelia) iz Holandije i kokosov supstrat za klimu Srbije. Subvencije 40–70%, dostava Srbijom.",
   "/supstrat": "INSA REMMY kokosov supstrat za voće i povrće. Ispran i puferisan kokos bez treseta, u pakovanjima od 1,5 do 80 litara. Pogledajte preporuke po kulturama.",
   "/sadnice": "EU-sertifikovane sadnice maline Enrosadira i Ofelia iz rasadnika Holandije — dokumentovano poreklo i ograničene godišnje rezervacije.",
-  "/subvencije": "Subvencije od 40 do 70% za kupovinu sertifikovanog sadnog materijala — ko ima pravo, koliko iznosi i kako se prijaviti preko eAgrar. Vodič za nosioce RPG statusa.",
+  "/subvencije": "Uporedite nacionalne podsticaje i IPARD III za novi malinjak. Proverite gustinu sadnje, rokove i dokumentaciju za sadnice i supstrat.",
   "/o-nama": "INSA KMA Fields — partner u proizvodnji maline: uvoz sertifikovanih sadnica i kokosovog supstrata uz stručnu podršku od planiranja zasada do berbe i subvencija.",
   "/baza-znanja": "Praktični vodič za proizvođače maline: gustina sadnje, fertirigacija, izbor supstrata i postupak za subvencije 40–70% za sertifikovan sadni materijal.",
   "/kontakt": "Zatražite ponudu za sadnice maline i kokosov supstrat — pozovite 064 8648 522 ili pišite na sandra.capin@insakma.com. Dostava širom Srbije, stručna podrška.",
-  "/kalkulator": "Izračunajte koliko sertifikovanih sadnica i INSA REMMY kokosovog supstrata treba za vaš zad — RHP sertifikat, pH 5.5–6.5, EC < 0.2 mS/cm, holandsko poreklo sadnica i agronomska podrška. Subvencije 40–70%.",
+  "/kalkulator": "Izračunajte koliko sertifikovanih sadnica i INSA REMMY kokosovog supstrata treba za vaš zasad — RHP sertifikat, pH 5.5–6.5, EC < 0.2 mS/cm, holandsko poreklo sadnica i agronomska podrška. Subvencije 40–70%.",
   "/thankyou": "Vaš upit je primljen. Naš tim će vas kontaktirati u najkraćem roku. Kontakt: 064 8648 522 / sandra.capin@insakma.com. Pratite nas na YouTube, Instagram i Facebook.",
 } as Record<Route, string>;
 
 const SEARCH_COPY: Partial<Record<Route, [string, string, string, string]>> = {
+  "/supstrat": [
+    "Kokosov supstrat za voće, povrće i cveće | INSA REMMY",
+    "Izaberite kulturu i uporedite otvorene i horizontalne vreće, blokove i kocke za rasad po sastavu, dimenzijama i zapremini.",
+    "Coir for fruit, vegetables and flowers | INSA REMMY",
+    "Choose your crop and compare open-top bags, horizontal grow bags, coir blocks and starter cubes by composition, dimensions and volume.",
+  ],
+  "/supstrat/ruza": [
+    "Kokosov supstrat za cveće | INSA REMMY", "Blokovi kokosovog treseta za saksije i kocke za ožiljavanje reznica cveća.",
+    "Coir for flowers | INSA REMMY", "Compare coir blocks for pots and starter cubes for flower cuttings.",
+  ],
   "/sadnice": [
     "Sadnice maline Enrosadira i Ofelia | INSA KMA Fields",
     "Uporedite sorte maline Enrosadira i Ofelia. Pogledajte poreklo sertifikovanih sadnica, način rezervacije i kontakt za proveru dostupnosti.",
@@ -60,10 +70,10 @@ const SEARCH_COPY: Partial<Record<Route, [string, string, string, string]>> = {
     "Compare Enrosadira and Ofelia raspberry plants, learn about their certified nursery origin and contact INSA KMA Fields to check availability.",
   ],
   "/subvencije": [
-    "Subvencije za sadnice maline: uslovi i dokumentacija | INSA KMA",
-    "Planirate novi zasad maline? Pregledajte uslove za podsticaje, potrebnu dokumentaciju i pitanja koja treba proveriti u javnom pozivu.",
+    "Subvencije za malinu — nacionalne mere i IPARD | INSA KMA",
+    "Uporedite nacionalne podsticaje i IPARD III za novi malinjak. Proverite gustinu sadnje, rokove i dokumentaciju za sadnice i supstrat.",
     "Raspberry planting grants in Serbia | INSA KMA Fields",
-    "Planning a raspberry plantation in Serbia? Review eligibility, supporting documents and the details to check in the applicable public call.",
+    "Compare national grants and IPARD III for new raspberry plots in Serbia. Check planting density, deadlines and documents for plants and substrate.",
   ],
 };
 const PAGES: Record<Route, React.ComponentType> = {

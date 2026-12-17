@@ -47,7 +47,7 @@ function ArticleCard({ a, i }: { a: Article; i: number }) {
           </h2>
           <p className="mt-3 text-[14.5px] leading-relaxed text-ink/70">{a.excerpt}</p>
           <span className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-moss-500">
-            {open ? "Zatvori tekst" : "Pročitaj ceo tekst"}
+            {open ? "Zatvorite tekst" : "Pročitajte ceo tekst"}
             <span
               className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`}
             >
@@ -104,9 +104,7 @@ export default function BazaZnanja() {
               Znanje koje se meri <em className="italic text-rasp-600">u rodu</em>
             </h1>
             <p className="mt-6 max-w-2xl text-[16.5px] leading-relaxed text-ink/75">
-              Kratki, praktični tekstovi o sadnicama, supstratu, fertirigaciji i
-              subvencijama — isto ono što govorimo proizvođačima uživo, samo zapisano.
-              {""} Nema prodaje u tekstu; ima razloga da odlučite informisano.
+              Praktični saveti o izboru sadnica i supstrata, fertirigaciji i prijavi za subvencije.
             </p>
           </Reveal>
           <Reveal delay={150} className="mt-9 flex flex-wrap gap-2">
@@ -145,8 +143,7 @@ export default function BazaZnanja() {
                 Imate konkretno pitanje za <em className="italic text-honey-300">vaš zasad?</em>
               </h2>
               <p className="mt-3 text-[15px] text-sage-200/85 max-w-xl">
-                Svaki zasad je drugačiji — pošaljite nam kulturu, površinu i lokaciju, pa
-                odgovaramo konkretno, ne uopšteno.
+                Navedite koju kulturu gajite, površinu i lokaciju zasada kako bismo vam dali konkretnu preporuku.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">

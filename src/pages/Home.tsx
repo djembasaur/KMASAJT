@@ -74,7 +74,7 @@ function Hero() {
 
           <Reveal delay={380}>
             <p className="mt-6 max-w-xl text-[16.5px] leading-relaxed text-ink/75">
-              EU-sertifikovane sadnice iz vodećih rasadnika Holandije, premium
+              EU-sertifikovane sadnice iz vodećih rasadnika Holandije, kvalitetan
               kokosov supstrat prilagođen klimi Srbije i stručna podrška — od planiranja
               do fertirigacije.
             </p>
@@ -183,7 +183,7 @@ function DutchNursery() {
           <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
             Sadnice iz Holandije — kvalitet od samog početka
           </h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-ink/75">Naše sadnice malina uvozimo isključivo iz vrhunskih rasadnika u Holandiji – svetskog lidera u poljoprivrednim inovacijama. Primenom najsavremenijih tehnologija uzgoja i najstrožih fitosanitarnih standarda, naši holandski partneri proizvode sertifikovani, bezvirusni sadni materijal neprevaziđene genetske čistoće i visokog potencijala rodnosti. Uz naše sadnice, ulažete u najviši standard kvaliteta na svetu i dobijate sadni materijal prve klase.</p>
+          <p className="mt-5 text-[16px] leading-relaxed text-ink/75">Sadnice maline uvozimo isključivo iz rasadnika u Holandiji. Naši partneri kontrolišu zdravstveno stanje i sortnu čistoću sadnog materijala. Uz svaku isporuku dobijate sertifikate i dokumentaciju o poreklu sadnica.</p>
           <Link to="/sadnice" className="group mt-6 inline-flex items-center gap-2.5 font-semibold text-rasp-600 hover:text-rasp-500 transition-colors">
             Saznajte više o sadnicama
             <Icons.arrow className="w-4.5 h-4.5 transition-transform duration-300 group-hover:translate-x-1.5" />
@@ -503,7 +503,7 @@ function Subsidies() {
           <ul className="space-y-3.5">
             {[
               ["Pravo na subvencije", "za sve nosioce RPG-a za sertifikovan sadni materijal."],
-              ["Dokumentacija obezbeđena", "sertifikati i papirologija idu uz sadnice."],
+              ["Dokumentacija obezbeđena", "sertifikati i prateća dokumentacija idu uz sadnice."],
               ["Pomoć pri pripremi i realizaciji", "zahteva za subvencije."],
               ["Brza i pouzdana saradnja", "uz savet prilagođen vašem gazdinstvu."],
             ].map(([b, r], i) => (
@@ -707,7 +707,7 @@ export function FinalCTA({ idPrefix }: { idPrefix: string }) {
             >
               <Icons.mail className="w-5 h-5 text-honey-300 shrink-0" />
               <span className="min-w-0">
-                <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-sage-300">Email</span>
+                <span className="block font-mono text-[10.5px] uppercase tracking-[0.18em] text-sage-300">E-pošta</span>
                 <span className="font-semibold text-[15.5px] break-all">{CONTACT.email}</span>
               </span>
             </a>

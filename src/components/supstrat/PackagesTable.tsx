@@ -1,86 +1,80 @@
-/* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Tabela pakovanja (Sekcija 4) — BEZ CENA!
-   ───────────────────────────────────────────────────────────── */
+import React, { useState } from "react";
+import { SUBSTRATE_PACKAGES, type SubstratePackage } from "../../data/substratePackages";
+import { text as t } from "../../data/quizData";
+import { english } from "../../i18n/language";
 
-import React from "react";
-import { Reveal, Kicker, CTA } from "../../lib/ui";
-import { SUBSTRATE_PACKAGES } from "../../data/substratePackages";
-import { cropNameMap, CultureSlug } from "../../data/cultureData";
-import { packageImages } from "../../assets/substrate";
+const formats = {
+  "open-top": t("Otvorene vreće", "Open-top bags"),
+  "grow-bag": t("Horizontalne vreće", "Horizontal bags"),
+  block: t("Blokovi", "Blocks"),
+  "starter-cube": t("Kocke za rasad", "Starter cubes"),
+};
 
-export function PackagesTable({children}: React.PropsWithChildren) {
-  return (
-    <section className="bg-paper border-y border-pine-800/10 py-20 lg:py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <Reveal className="text-center max-w-3xl mx-auto mb-12">
-          <Kicker>Sva pakovanja</Kicker>
-          <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-            Pregled svih formata <em className="italic text-rasp-600">INSA REMMY supstrata</em>
-          </h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-xl mx-auto">
-            Tehničke specifikacije svih 9 proizvoda — dimenzije, litraža, pH/EC, sastav i pakovanje.
-            <strong className="text-rasp-600">Bez prikaza cena.</strong>
-          </p>
-        </Reveal>
+const titles: Record<string,string> = {
+  "open-top-7.5-9.4": t("Otvorena vreća · 7,5 ili 9,4 L","Open-top bag · 7.5 or 9.4 L"),
+  "open-top-10": t("Otvorena vreća · 10 L","Open-top bag · 10 L"),
+  "open-top-22.5": t("Otvorena vreća · 22,5 L","Open-top bag · 22.5 L"),
+  "grow-bag-12": t("Horizontalna vreća · 12 L","Horizontal bag · 12 L"),
+  "block-treset-5kg": t("Kokosov treset · 5 kg","Coir pith · 5 kg"),
+  "block-cips-5kg": t("Kokosov čips · 5 kg","Coir chips · 5 kg"),
+  "block-vlakna-5kg": t("Kokosova vlakna · 5 kg","Coir fibre · 5 kg"),
+  "block-treset-cips-7l": t("Blok treseta i čipsa · 7 L","Pith and chip block · 7 L"),
+  "starter-cube-1l": t("Kocka za rasad · 1 L","Starter cube · 1 L"),
+};
 
-        <div className="mb-8 text-center">{children}</div>
-        <div className="overflow-x-auto">
-          <Reveal variant="rv-scale" delay={100}>
-            <table className="w-full min-w-[900px] text-left border-collapse bg-white border border-pine-800/12 rounded-xl overflow-hidden">
-              <thead>
-                <tr className="bg-pine-900 text-cream">
-                  <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300 w-32">Slika</th>
-                  <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Naziv i tip</th>
-                  <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Dimenzije (d×š×v)</th>
-                  <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Zapremina</th>
-                  <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">pH / EC</th>
-                  <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Sastav mešavine</th>
-                  <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Pakovanje</th>
-                  <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Kulture</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-pine-800/10">
-                {SUBSTRATE_PACKAGES.map((pkg, i) => (
-                  <tr key={pkg.id} className={i % 2 === 0 ? "bg-sage-100/30" : ""}>
-                    <td className="py-3 px-4">
-                      <img
-                        src={packageImages[pkg.id] || pkg.image}
-                        alt={pkg.name}
-                        loading="lazy"
-                        width={80}
-                        height={60}
-                        className="w-20 h-15 object-cover rounded-lg"
-                      />
-                    </td>
-                    <td className="py-3 px-4">
-                      <p className="font-display font-bold text-[14px] text-pine-900">{pkg.name}</p>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-moss-500 mt-0.5">
-                        {pkg.type === 'open-top' ? 'Open Top Bag' : pkg.type === 'grow-bag' ? 'Grow Bag (Lay-flat)' : pkg.type === 'block' ? 'Blok' : 'Starter Kocka'}
-                      </p>
-                    </td>
-                    <td className="py-3 px-4 font-mono text-[13px] text-pine-900">{pkg.dimensions}</td>
-                    <td className="py-3 px-4 font-mono text-[13px] text-moss-500">{pkg.volumeLiters}</td>
-                    <td className="py-3 px-4 font-mono text-[13px] text-pine-900">
-                      pH {pkg.ph} / EC {pkg.ec}
-                    </td>
-                    <td className="py-3 px-4 text-[13.5px] text-ink/80">{pkg.composition}</td>
-                    <td className="py-3 px-4 font-mono text-[12.5px] text-ink/70">{pkg.perPalletOrBox}</td>
-                    <td className="py-3 px-4 text-[12.5px] text-ink/70">
-                      {(pkg.cultures as CultureSlug[]).map(c => cropNameMap[c] || c.toUpperCase()).join(", ")}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Reveal>
+function mix(item: SubstratePackage) {
+  if (item.composition.includes("50%")) return t("50% kokosov treset · 50% kokosov čips","50% coir pith · 50% coir chips");
+  if (item.id === "block-vlakna-5kg") return t("100% kokosova vlakna","100% coir fibre");
+  if (item.id === "block-cips-5kg") return t("100% kokosov čips","100% coir chips");
+  return t("100% kokosov treset","100% coir pith");
+}
+
+export function PackagesTable({items, choose}: {
+  items?: SubstratePackage[];
+  choose?: (title: string) => void;
+}) {
+  const [filter, setFilter] = useState("");
+  const [volume, setVolume] = useState("");
+  const available = (items ?? SUBSTRATE_PACKAGES).filter(p => !filter || p.type === filter);
+  const bags = available.filter(p => p.type === "open-top").flatMap(p =>
+    (p.id === "open-top-7.5-9.4" ? ["7.5", "9.4"] : [p.volumeLiters.replace(/[± L]/g, "").replace(",", ".")])
+      .map(value => ({item: p, value, label: (english ? value : value.replace(".", ",")) + " L"})));
+  const current = bags.find(b => b.value === volume) ?? bags[0];
+  const shown = available.filter(p => p.type !== "open-top" || p === current?.item);
+  const title = (item: SubstratePackage) => item.type === "open-top"
+    ? t("Otvorena vreća · ", "Open-top bag · ") + current.label : titles[item.id];
+  return <section id="pakovanja" className="max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-16 scroll-mt-24">
+    <h2 className="font-display font-black tracking-tight text-pine-950 text-[clamp(1.75rem,3vw,2.6rem)]">
+      {items ? t("Pakovanja za vašu kulturu","Products for your crop") : t("Pakovanja kokosovog supstrata","Coir products")}
+    </h2>
+    {!items && <div className="flex flex-wrap gap-2 mt-5">
+      {Object.entries({"": t("Sve","All"), ...formats}).map(([id,name]) =>
+        <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}
+          className={"rounded-full border border-pine-800/20 px-4 py-2 text-sm font-bold "+(filter === id ? "bg-pine-900 text-white" : "bg-white hover:bg-sage-100")}>{name}</button>)}
+    </div>}
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+      {shown.map(item => <article key={item.type === "open-top" ? item.type : item.id} className="bg-white border border-pine-800/15 rounded-xl overflow-hidden flex flex-col">
+        <img src={item.image} alt={title(item)} loading="lazy" className="h-48 w-full object-contain p-3" />
+        <div className="p-5 border-t border-pine-800/10 flex flex-col flex-1">
+          <h3 className="font-display font-bold text-xl text-pine-950">{title(item)}</h3>
+          {item.type === "open-top" && bags.length > 1 && <fieldset className="mt-3">
+            <legend className="text-sm mb-2">{t("Izaberite zapreminu", "Choose volume")}</legend>
+            <div className="flex flex-wrap gap-2">{bags.map(b => <button key={b.value} type="button"
+              aria-pressed={current === b} onClick={() => setVolume(b.value)}
+              className={"rounded-lg px-3 py-2 text-sm border border-pine-800/20 " + (current === b ? "bg-pine-900 text-white" : "bg-white")}>{b.label}</button>)}</div>
+          </fieldset>}
+          <p className="mt-2 text-sm">{mix(item)}</p>
+          {item.volumeLiters.includes("hidrirano") && <p className="font-bold text-moss-600 mt-2">{item.volumeLiters.replace("hidrirano",t("posle natapanja","after hydration"))}</p>}
+          <details className="my-4 text-sm">
+            <summary className="cursor-pointer font-bold text-pine-900 py-2">{t("Dimenzije, obrada, pH i EC","Dimensions, treatment, pH and EC")}</summary>
+            <p>{item.id === "open-top-7.5-9.4" ? (current.value === "7.5" ? "25 × 15 × 20 cm" : "25 × 15 × 25 cm") : (english ? item.dimensions.replace(",",".") : item.dimensions).replace(/×/g," × ")}</p>
+            <p className="my-1">{item.buffered ? t("Dvaput ispran i puferisan supstrat","Double-washed and buffered coir") : t("Neisprana vlakna bez puferisanja","Unwashed, unbuffered fibre")}</p>
+            <p>pH {english ? item.ph : item.ph.replace(/\./g,",")} · EC {item.washed === "unwashed" ? t("nije naveden","unspecified") : english ? item.ec : item.ec.replace(".",",")}</p>
+          </details>
+          <a href="#upit" onClick={() => choose?.(title(item))} className="mt-auto font-bold text-rasp-600 hover:underline">
+            {t("Zatražite ponudu","Request a quote")} →</a>
         </div>
-
-        <Reveal delay={300} className="mt-10 text-center">
-          <CTA id="cta-supstrat-packages" href="#upit" variant="btn-pine">
-            Zatražite specifikaciju pakovanja za vašu kulturu
-          </CTA>
-        </Reveal>
-      </div>
-    </section>
-  );
+      </article>)}
+    </div>
+  </section>;
 }

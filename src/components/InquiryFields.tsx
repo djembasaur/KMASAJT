@@ -1,3 +1,4 @@
+import { INTERESTS } from "../data/interests";
 import React from "react";
 import { english } from "../i18n/language";
 
@@ -12,8 +13,8 @@ const interests = [
 const fields = [
   ["ime", "Ime", "First name", "text", "given-name", "Marko"],
   ["prezime", "Prezime", "Last name", "text", "family-name", "Marković"],
-  ["telefon", "Telefon", "Phone", "tel", "tel", "+381 64 123 4567"],
-  ["email", "Email", "Email", "email", "email", "ime@example.com"],
+  ["telefon", "Telefon", "Phone", "tel", "tel", "064 8648 522"],
+  ["email", "E-pošta", "Email", "email", "email", "ime@example.com"],
 ];
 
 export const phonePattern = String.raw`\+?(?:[ \(\)\-\/]*[0-9]){6,15}[ \(\)]*`;
@@ -32,12 +33,12 @@ export function InquiryFields({interest, message}: {interest: string; message: s
         </label>
       ))}
       <label className={label + " sm:col-span-2"}>
-        {english ? "Pick product or service" : "Izaberite proizvod ili uslugu"} {required}
+        {english ? "Choose a product or service" : "Izaberite proizvod ili uslugu"} {required}
         <select name="mauticform[zainteresovan]" defaultValue={interest}
           className="field mt-1.5 cursor-pointer font-normal" required>
           <option value="">{english ? "Select…" : "Izaberite…"}</option>
-          {interests.map(([value, en]) => (
-            <option key={value} value={value}>{english ? en : value}</option>
+          {interests.map(([value, en], i) => (
+            <option key={value} value={value}>{english ? en : INTERESTS[i]}</option>
           ))}
         </select>
       </label>

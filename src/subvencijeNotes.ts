@@ -2,14 +2,9 @@
    Subvencije — primer, napomene (iz _subvencije_izvor/)
    ───────────────────────────────────────────────────────────── */
 
-export const SUBSIDY_CALC_EXAMPLE = {
-  sr: "Primer obračuna osnovice. Na 20 ari posađeno je 2.000 sadnica jednorodne sorte, što je 10.000 sadnica po hektaru. Ako je cena 250 RSD bez PDV-a, a tržišni limit 210 RSD, osnovica za sadnice je 420.000 RSD (2.000 × 210), pod uslovom da su sve uključene sadnice prihvatljive. Iznos isplate dobija se primenom propisanog procenta na utvrđenu osnovicu.",
-  en: "Calculation example. On 20 ares, 2,000 single-cropping seedlings were planted, i.e. 10,000 per hectare. If the price is 250 RSD without VAT and the market limit is 210 RSD, the basis for seedlings is 420,000 RSD (2,000 × 210), provided all included seedlings are acceptable. The payout is obtained by applying the prescribed percentage to the determined basis."
-};
-
 export const DOMACE_SORTE_NOTE = {
-  sr: "Za sadnice maline domaćih sorti (Gradina, Krupna dvorodna) i kupine (Čačanska bestrna), upisane u Registar sorti, podsticaj za nabavku sadnica uvećava se za dodatnih 100.000 dinara po hektaru podignutog zasada. Uvozne sorte koje nudi INSA KMA Fields (Enrosadira®, Ofelia®) nisu domaće/odomaćene sorte, pa ovaj dodatni podsticaj po pravilu ne važi za njih — osnovni podsticaj od 40–70% i dalje važi.",
-  en: "For domestic raspberry varieties (Gradina, Krupna dvorodna) and blackberry (Čačanska bestrna) listed in the Variety Register, the seedling purchase incentive increases by an additional 100,000 RSD per hectare planted. Imported varieties offered by INSA KMA Fields (Enrosadira®, Ofelia®) are not domestic/domesticated varieties, so this additional incentive generally does not apply to them — the base 40–70% incentive still applies."
+  sr: "Za sadnice maline domaćih sorti (Gradina, Krupna dvorodna) i kupine (Čačanska bestrna), upisane u Registar sorti, podsticaj za nabavku sadnica uvećava se za dodatnih 100.000 dinara po hektaru podignutog zasada. Uvozne sorte koje nudi INSA KMA Fields (Enrosadira®, Ofelia®) nisu domaće/odomaćene sorte, pa ovaj dodatni podsticaj po pravilu ne važi za njih.",
+  en: "For domestic raspberry varieties (Gradina, Krupna dvorodna) and blackberry (Čačanska bestrna) listed in the Variety Register, the seedling purchase incentive increases by an additional 100,000 RSD per hectare planted. Imported varieties offered by INSA KMA Fields (Enrosadira®, Ofelia®) are not domestic/domesticated varieties, so this additional incentive generally does not apply to them."
 };
 
 export const NON_ELIGIBLE_COSTS = {

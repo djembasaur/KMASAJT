@@ -1,3 +1,4 @@
+import { english } from "../i18n/language";
 /* ─────────────────────────────────────────────────────────────
    INSA KMA Fields — Konstante
    ───────────────────────────────────────────────────────────── */
@@ -57,10 +58,10 @@ export type NavItem = NavLinkItem | NavDropdownItem;
 export type DropdownItem = NavLinkItem;
 
 export const TICKER = [
-  "Rezervacije za sezonu proleće / jesen 2027. su otvorene",
+  "Otvorene su rezervacije za proleće i jesen 2027.",
   "EU-sertifikovane sadnice iz Holandije",
   "Dostava širom Srbije",
-  "Subvencije 40–70% za sertifikovan sadni materijal",
+  english ? "Raspberry grants and IPARD III" : "Podsticaji za malinu i IPARD III",
   "Enrosadira® · Ofelia®",
   "Kokosov supstrat: pH 5.5–6.5 · EC < 0.2 mS/cm",
 ];
@@ -69,7 +70,7 @@ export const STATS = [
   { prefix: "40–", value: 70, suffix: "%", label: "Subvencije za sertifikovan sadni materijal" },
   { prefix: "3–", value: 4, suffix: " god.", label: "Vek kokosovog supstrata (naspram 1–2 g. treseta)" },
   { prefix: "", value: 100, suffix: "%", label: "Kokosov supstrat — bez treseta, ispran i puferisan" },
-  { prefix: "", value: 8, suffix: "", label: "Veličina vreća supstrata, od 1.5 L do 80 L" },
+  { prefix: "", value: 9, suffix: "", label: "Broj pakovanja, od 1 do 80 L" },
 ];
 
 export const INTERESTS = [

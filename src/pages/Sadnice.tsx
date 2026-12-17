@@ -1,3 +1,4 @@
+import { english } from "../i18n/language";
 import React, { useState } from "react";
 import { CONTACT, IMG, SADNICE_FAQ, VARIETIES } from "../data";
 import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
@@ -54,10 +55,10 @@ function HealthStatus() {
           {
             icon: Icons.doc,
             t: "Dokumentacija za subvencije",
-            d: "Sertifikati i papirologija idu uz sadnice — spremno za zahtev za subvencije od 40–70%.",
+            d: "Sertifikati i prateća dokumentacija idu uz sadnice — spremno za zahtev za subvencije od 40–70%.",
           },
         ].map((f, i) => (
-          <Reveal key={i} variant="rv-right" delay={i * 90}>
+          <Reveal key={i} delay={i * 90}>
             <div className="group flex gap-5 bg-white border border-pine-800/12 p-6 transition-all duration-300 hover:border-rasp-500/40 hover:shadow-[0_20px_44px_-28px_rgba(12,26,18,0.45)]">
               <span className="w-12 h-12 shrink-0 bg-pine-900 text-honey-300 flex items-center justify-center transition-colors duration-300 group-hover:bg-rasp-600 group-hover:text-cream">
                 <f.icon className="w-6 h-6" />
@@ -161,7 +162,7 @@ function Reservation() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
       <Reveal className="max-w-2xl">
-        <Kicker>Rezervacije 2027</Kicker>
+        <Kicker>Rezervacije za proleće i jesen 2027.</Kicker>
         <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
           Kako funkcioniše rezervacija
         </h2>
@@ -189,36 +190,40 @@ function Reservation() {
 }
 
 function Density() {
+  const t = (sr: string, en: string) => english ? en : sr;
   return (
-    <section className="bg-honey-400 relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.14]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(65deg, transparent 0 26px, var(--color-pine-950) 26px 27px)",
-        }}
-        aria-hidden="true"
-      />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-18 grid lg:grid-cols-[auto_1fr_auto] gap-10 items-center">
-        <Reveal variant="rv-left">
-          <p className="font-display font-black text-pine-950 text-[clamp(3.2rem,8vw,5.6rem)] leading-none tracking-tight">
-            4–6
-          </p>
-          <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-pine-900 mt-2">
-            biljaka / m²
-          </p>
-        </Reveal>
-        <Reveal delay={120}>
-          <h2 className="font-display font-bold text-pine-950 text-[clamp(1.4rem,2.6vw,2rem)] leading-snug max-w-xl">
-            Gustina sadnje se ne pogađa — izvodi se iz sorte, sistema gajenja i vaših
-            uslova. Zajedno određujemo optimalnu meru za vaš zasad.
-          </h2>
-        </Reveal>
-        <Reveal variant="rv-right" delay={200}>
-          <CTA id="cta-sadnice-gustina" href="#upit" variant="btn-pine">
-            Dogovorite planiranje
-          </CTA>
-        </Reveal>
+    <section className="bg-cream border-y border-pine-800/10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-20">
+        <Kicker>{t("Malina u supstratu", "Raspberries in coir")}</Kicker>
+        <h2 className="mt-4 font-display font-black text-pine-950 text-[clamp(1.8rem,3.6vw,3rem)] leading-tight">
+          {t("Šta odabrati za sadnju u vrećama?", "Choosing a grow bag and coir blend")}
+        </h2>
+        <p className="mt-5 max-w-3xl leading-relaxed">
+          {t("Ako malinu sadite u otvorene vreće, pre poručivanja proverite koliko često možete da zalivate i kako će višak vode oticati. REMMY za malinu opisuje dve mešavine kokosovog supstrata.", "Before ordering open-top bags for raspberries, check how often you can irrigate and how excess water will drain. REMMY describes two coir blends for raspberries.")}
+        </p>
+        <div className="grid sm:grid-cols-2 gap-4 my-7">
+          {[
+            ["Active", t("Veće zadržavanje vode", "Greater water retention"), t("Ova mešavina zadržava više vode između dva zalivanja. Posle oticanja viška vode u supstratu ostaje manje prostora za vazduh.", "This blend retains more water between irrigations. After excess water drains, less pore space is available for air.")],
+            ["Active Plus", t("Više vazduha oko korena", "More air around the roots"), t("Posle zalivanja u ovoj mešavini ostaje više pora ispunjenih vazduhom. Razmotrite je ako vam je važna veća provetrenost u zoni korena.", "More pores remain filled with air after irrigation. Consider this blend if your growing system requires greater root-zone aeration.")],
+          ].map(([name, title, body]) => (
+            <article key={name} className="bg-white border border-pine-800/15 p-6">
+              <p className="font-bold text-moss-600">REMMY {name}</p>
+              <h3 className="mt-2 font-display text-xl font-bold text-pine-950">{title}</h3>
+              <p className="mt-3 leading-relaxed">{body}</p>
+            </article>
+          ))}
+        </div>
+        <p className="max-w-3xl leading-relaxed">
+          {t("Pripremite podatke o broju sadnica po vreći i rasporedu kapaljki. Proizvođač može da prilagodi dimenzije vreće i otvore za kapaljke i odvod vode. Kod nas proverite koje su izvedbe dostupne za vaš termin sadnje.", "Tell us the number of plants per bag and the dripper layout. The manufacturer can customise bag dimensions, dripper openings and drainage holes. Ask which options are available for your planting date.")}
+        </p>
+        <div className="mt-6 flex flex-wrap gap-5 items-center">
+          <Link to="/supstrat/malina" className="font-bold text-rasp-600 underline underline-offset-4">{t("Pogledajte pakovanja za malinu", "View raspberry substrate options")}</Link>
+        </div>
+        <div className="mt-10 bg-honey-100 p-6 sm:p-8">
+          <h3 className="font-display font-bold text-xl text-pine-950">{t("Kako da izračunate gustinu sadnje?", "How do you calculate planting density?")}</h3>
+          <p className="mt-3 mb-5 max-w-3xl leading-relaxed">{t("Podelite broj sadnica površinom zasada u kvadratnim metrima. Na primer, ako na 1.000 m² rasporedite 1.500 vreća sa po jednom sadnicom, gustina je 1,5 biljaka po m². Za savet o razmaku pošaljite nam sortu, dužinu redova i razmak između njih.", "Divide the plant count by the planting area in square metres. For example, 1,500 bags with one plant each on 1,000 m² give 1.5 plants per m². For spacing advice, tell us the variety, row length and distance between rows.")}</p>
+          <CTA id="cta-sadnice-gustina" href="#upit" variant="btn-pine">{t("Pitajte nas za razmak sadnje", "Ask about plant spacing")}</CTA>
+        </div>
       </div>
     </section>
   );
@@ -266,7 +271,7 @@ function Faq() {
         </div>
         <Reveal delay={150} className="mt-8 text-center">
           <p className="text-[15px] text-ink/70">
-            Sezona 2027 se planira sada — pošaljite upit na{" "}
+            Planirate sadnju u proleće ili jesen 2027? Pošaljite upit na{" "}
             <a href={`mailto:${CONTACT.email}`} className="font-semibold text-rasp-600 hover:underline break-all">
               {CONTACT.email}
             </a>
@@ -326,7 +331,7 @@ export default function Sadnice() {
         text="Originalne, EU-sertifikovane sadnice iz vodećih rasadnika — matični materijal vrhunskog kvaliteta, sa dokumentovanim poreklom i visokim zdravstvenim statusom. Dve remontantne sorte za intenzivnu proizvodnju."
         img={IMG.nursery}
         alt="Sertifikovane sadnice maline"
-        note="Sezona proleće / jesen 2027."
+        note="Sadnja u proleće i jesen 2027."
         chips={[
           { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: "EU sertifikat" },
           { icon: <Icons.globe className="w-4 h-4 text-moss-500" />, label: "Holandija" },

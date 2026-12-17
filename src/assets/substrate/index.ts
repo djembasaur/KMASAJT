@@ -29,15 +29,15 @@ import ruzaBag from "./bags/ruze.webp";
 export { malinaBag, kupinaBag, borovnicaBag, jagodaBag, paradajzBag, krastavacBag, paprikaBag, patlidzanBag, ruzaBag };
 
 // Pakovanja
-import openTop7594 from "./packages/open-top-7.5-9.4.webp";
-import openTop10 from "./packages/open-top-10.webp";
-import openTop225 from "./packages/open-top-22.5.webp";
-import growBag12 from "./packages/grow-bag-12.webp";
-import blockTreset5kg from "./packages/block-treset-5kg.webp";
-import blockCips5kg from "./packages/block-cips-5kg.webp";
-import blockVlakna5kg from "./packages/block-vlakna-5kg.webp";
-import blockTresetCips7l from "./packages/block-treset-cips-7l.webp";
-import starterCube1l from "./packages/starter-cube-1l.webp";
+import openTop7594 from "./catalog/otvorena-mesavina.webp";
+import openTop10 from "./catalog/otvorena-mesavina.webp";
+import openTop225 from "./catalog/otvorena-mesavina.webp";
+import growBag12 from "./catalog/horizontalna-mesavina.webp";
+import blockTreset5kg from "./catalog/05-treset-5kg.webp";
+import blockCips5kg from "./catalog/06-cips-5kg.webp";
+import blockVlakna5kg from "./catalog/07-vlakna-5kg.webp";
+import blockTresetCips7l from "./catalog/08-mesavina-7L.webp";
+import starterCube1l from "./catalog/09-rasad-1L.webp";
 
 export { openTop7594, openTop10, openTop225, growBag12, blockTreset5kg, blockCips5kg, blockVlakna5kg, blockTresetCips7l, starterCube1l };
 

@@ -39,7 +39,7 @@ export const ARTICLES: Article[] = [
     mins: 4,
     excerpt: "Stabilan pH 5.5–6.5 i EC < 0.2 mS/cm znače precizniju i predvidljiviju fertirigaciju — bez iznenađenja u startu.",
     body: [
-      "Sirova kokosova vlakna mogu nositi viškove soli iz procesa proizvodnje. Dvostruko inspiranje uklanja te viškove, a puferovanje stabilizuje pH vrednost u opsegu 5.5–6.5 koje malina traži.",
+      "U kokosovim vlaknima posle prerade mogu ostati soli. Dvostrukim ispiranjem uklanja se višak soli, a puferisanjem se održava stabilna pH vrednost u rasponu 5,5–6,5.",
       "EC < 0.2 mS/cm na startu znači da vi kontrolišete ishranu od prve kapi — program fertirigacije se gradi na poznatoj osnovi, a ne na nepoznanici. Rezultat je kontrolisana ishrana: manje stresa za mladu biljku, ujednačeniji rast i lakše vođenje proizvodnje.",
       "Kod supstrata nepoznatog porekla, prva merenja često pokazuju odstupanja koja se ispravljaju nedeljama — vreme koje mladi zasad nema.",
     ],
@@ -62,7 +62,7 @@ export const ARTICLES: Article[] = [
     excerpt: "Svi nosioci registrovanog poljoprivrednog gazdinstva (RPG) imaju pravo na subvencije za sertifikovan sadni materijal.",
     body: [
       "Država podstiče podizanje zasada iz proverenog materijala — povraćaj ide od 40 do 70% investicije u sertifikovane sadnice. Uslov je registrovano poljoprivredno gazdinstvo (RPG).",
-      "Dokumentacija je obezbeđena: sertifikati i papirologija idu uz sadnice, bez dodatnog usklađivanja. Pomažemo i pri pripremi i realizaciji zahteva, tako da subvencija bude deo kalkulacije, a ne naknadna nepoznanica.",
+      "Dokumentacija je obezbeđena: sertifikati i prateća dokumentacija idu uz sadnice, bez dodatnog usklađivanja. Pomažemo i pri pripremi i realizaciji zahteva, tako da subvencija bude deo kalkulacije, a ne naknadna nepoznanica.",
       "Savet: subvencije se planiraju unapred, kao i sam sadni materijal koji se rezerviše jednom godišnje u ograničenim količinama. Proverite svoje pravo na vreme — pre nego što rezervišete termin sadnje.",
     ],
   },
@@ -73,7 +73,7 @@ export const ARTICLES: Article[] = [
     excerpt: "Dve sorte razvijene i selekcionisane za profesionalnu proizvodnju — gde se prinos, klasa i ujednačenost mere unapred.",
     body: [
       "Enrosadira® je stabilna i pouzdana: krupan, čvrst plod, visok procenat prve klase i produžena sezona berbe. Odlično se slaže sa kokosovim supstratom, što je čini prvim izborom za intenzivne sisteme.",
-      "Ofelia® je rana i rodna sorta izvanrednog kvaliteta, sa ujednačenim razvojem izdanaka koje olakšava planiranje berbe u kontrolisanim uslovima. Kombinacijom sorti pokrivate sezonu i različite tržišne kanale.",
+      "Ofelia® je rana i rodna sorta izvanrednog kvaliteta, sa ujednačenim razvojem izdanaka koji olakšava planiranje berbe u kontrolisanim uslovima. Kombinacijom sorti pokrivate sezonu i različite tržišne kanale.",
     ],
   },
   {

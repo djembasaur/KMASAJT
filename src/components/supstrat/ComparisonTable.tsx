@@ -10,9 +10,9 @@ export function ComparisonTable() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
       <Reveal className="text-center max-w-3xl mx-auto mb-12">
-        <Kicker>Uporedba</Kicker>
+        <Kicker>Poređenje</Kicker>
         <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-          Kokos kontra treset — <em className="italic text-rasp-600">brojevi ne lažu</em>
+          Kokos i treset — <em className="italic text-rasp-600">ključne razlike</em>
         </h2>
       </Reveal>
 
@@ -41,7 +41,7 @@ export function ComparisonTable() {
 
       <Reveal delay={180} className="mt-10 text-center">
         <p className="text-[15px] leading-relaxed text-ink/70 max-w-2xl mx-auto">
-          Vek trajanja 3–4 godine znači manje zamene, manje prekida u proizvodnji i predvidljivije troškove
+          Vek trajanja 3–4 godine znači ređe zamene, manje prekida u proizvodnji i predvidljivije troškove
           po kvadratnom metru zasada.
         </p>
       </Reveal>

@@ -143,7 +143,7 @@ export function Header({ route }: { route: Route }) {
           </Link>
 
           <a hrefLang={english ? "sr" : "en"} lang={english ? "sr" : "en"}
-            aria-label={english ? "Pređi na srpski" : "Switch to English"}
+            aria-label={english ? "Switch to Serbian" : "Pređite na engleski"}
             href={(english ? location.pathname.replace(/^\/en/, "") || "/" : "/en" + location.pathname) + location.search + location.hash}
             className="shrink-0 px-2 py-2 font-semibold text-pine-900 underline">{english ? "SR" : "EN"}</a>
           <nav className="hidden xl:flex items-center gap-0.5" aria-label="Glavna navigacija">
@@ -315,7 +315,7 @@ export function Footer() {
         <div>
           <Logo light />
           <p className="mt-5 text-[15px] leading-relaxed text-sage-300 max-w-sm">
-            Uvozne, EU-sertifikovane sadnice maline iz Holandije i premium
+            Uvozne, EU-sertifikovane sadnice maline iz Holandije i kvalitetan
             kokosov supstrat prilagođen klimi Srbije — uz stručnu podršku od
             planiranja do fertirigacije.
           </p>
@@ -324,7 +324,7 @@ export function Footer() {
               <span className="absolute inline-flex w-full h-full bg-honey-300 animate-pulse-dot" />
               <span className="relative inline-flex w-2 h-2 bg-honey-400" />
             </span>
-            Rezervacije proleće / jesen 2027. otvorene
+            Otvorene su rezervacije za proleće i jesen 2027.
           </p>
         </div>
 
@@ -371,12 +371,12 @@ export function Footer() {
             </li>
             <li>
               <Link to="/supstrat" className="text-sage-300 hover:text-honey-300 transition-colors">
-                Kokosov supstrat 1.5–80 L
+                Kokosov supstrat 1–80 L
               </Link>
             </li>
             <li>
               <Link to="/subvencije" className="text-sage-300 hover:text-honey-300 transition-colors">
-                Subvencije 40–70%
+                {english ? "Grants and IPARD" : "Subvencije i IPARD"}
               </Link>
             </li>
             <li>

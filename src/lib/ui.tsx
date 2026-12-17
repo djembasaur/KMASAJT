@@ -425,7 +425,7 @@ export function LogoMark({ className = "w-9 h-9" }: IP) {
   return (
     <img
       src={`${BASE}logo-leaf.png`}
-      alt="INSA KMA Fields logo"
+      alt="Logotip INSA KMA Fields"
       className={`${className} object-contain`}
       style={{ backgroundColor: "transparent" }}
     />

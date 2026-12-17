@@ -1,48 +1,25 @@
-/* ─────────────────────────────────────────────────────────────
-   INSA REMMY — CTA forma za kulturu
-   ───────────────────────────────────────────────────────────── */
-
 import React from "react";
 import { MauticInquiryForm } from "../MauticInquiryForm";
-import { translate } from "../../i18n/language";
-import { CTA, Icons, Kicker, Reveal } from "../../lib/ui";
+import { text as t } from "../../data/quizData";
+import { CONTACT } from "../../data/constants";
+import { Link } from "../../lib/router";
 
-interface CropCTAProps {
-  slug: string;
-  culture: any;
-}
-
-export function CropCTA({ slug, culture }: CropCTAProps) {
-  return (
-    <section className="bg-paper border-y border-pine-800/10 py-16 lg:py-20">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-        <Reveal>
-          <Kicker className="justify-center">Zatražite ponudu</Kicker>
-          <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.8rem,3.2vw,2.5rem)]">
-            Spremni za {culture.nameAcc.toLowerCase()}?
-          </h2>
-          <p className="mt-4 text-[16px] leading-relaxed text-ink/75">
-            Unesite površinu, lokaciju i sistem gajenja — vratimo vam se sa konkretnom kalkulacijom pakovanja
-            i preporukom mešovine za {culture.nameAcc.toLowerCase()}.
-          </p>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <CTA id={`cta-crop-${slug}-main`} href="#upit" variant="btn-pine" size="lg">
-              Zatražite ponudu za {culture.nameAcc}
-            </CTA>
-            <a href="tel:+381648648522" className="btn btn-ghost px-6 py-4 text-base">
-              <Icons.phone className="w-4.5 h-4.5 text-moss-500" />
-              064 8648 522
-            </a>
-          </div>
-          <p className="mt-6 text-[13.5px] text-ink/60">
-            Kontakt: <strong>Sandra Ćapin</strong> — 064 8648 522 / sandra.capin@insakma.com
-          </p>
-        </Reveal>
-        <div id="upit" className="mt-8 text-left scroll-mt-28">
-          <MauticInquiryForm defaultInterest="Kokosov Supstrat"
-            defaultMessage={translate("Kokosov supstrat za " + culture.nameAcc.toLowerCase())} />
-        </div>
+export function CropCTA({crop, product}: {crop?: string; product: string}) {
+  const message = [
+    crop && t("Kultura — ", "Crop — ") + crop,
+    product && t("Pakovanje — ", "Product — ") + product,
+  ].filter(Boolean).join("\n");
+  return <section id="upit" className="scroll-mt-24 bg-sage-100">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div>
+        <h2 className="font-display font-black text-3xl text-pine-950">{t("Zatražite ponudu za supstrat","Request a coir quote")}</h2>
+        <p className="my-5 max-w-md leading-relaxed">{t("Navedite mesto isporuke, termin sadnje i broj biljaka. Ako još birate pakovanje, opišite kako planirate da sadite i zalivate.", "Include the delivery location, planting date and number of plants. If you need help choosing a product, describe how you plan to plant and irrigate.")}</p>
+        <p className="mb-5 text-sm leading-relaxed">{t("Za sertifikat ili tehnički list u poruci navedite naziv i zapreminu pakovanja. Za već isporučen supstrat dodajte broj partije sa deklaracije.", "For a certificate or technical sheet, include the product name and pack volume. For delivered coir, add the batch number from the label.")}</p>
+        <a className="font-bold text-xl text-pine-900" href={CONTACT.phoneHref}>{CONTACT.person} · {CONTACT.phone}</a>
+        <a className="block mt-2" href={"mailto:"+CONTACT.email}>{CONTACT.email}</a>
+        <Link to="/kalkulator" className="inline-block mt-7 text-rasp-600 font-bold underline">{t("Izračunajte broj vreća", "Calculate how many bags you need")} →</Link>
       </div>
-    </section>
-  );
+      <MauticInquiryForm defaultInterest="Kokosov Supstrat" defaultMessage={message} />
+    </div>
+  </section>;
 }

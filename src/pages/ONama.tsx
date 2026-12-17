@@ -38,7 +38,7 @@ function Story() {
               zaslužuje bolji start: sadni materijal čije se poreklo ne prepričava, već{" "}
               <strong className="text-pine-900">dokumentuje</strong>. Uvozimo isključivo
               EU-sertifikovane sadnice iz vodećih rasadnika Holandije i
-              premium kokosov supstrat prilagođen klimi Srbije.
+              kvalitetan kokosov supstrat prilagođen klimi Srbije.
             </p>
             <p>
               Radimo planski i pošteno: sadni materijal se prodaje i rezerviše{" "}
@@ -134,7 +134,7 @@ function Principles() {
     {
       icon: Icons.doc,
       t: "Transparentna dokumentacija",
-      d: "Sertifikati i papirologija uz svaku isporuku, spremni i za zahtev za subvencije.",
+      d: "Sertifikati i prateća dokumentacija uz svaku isporuku, spremni i za zahtev za subvencije.",
     },
     {
       icon: Icons.root,
@@ -260,7 +260,7 @@ export default function ONama() {
             Partner u proizvodnji, <em className="italic text-rasp-600">a ne samo dobavljač</em>
           </>
         }
-        text="INSA KMA Fields spaja uvoz EU-sertifikovanih sadnica maline iz Holandije, premium kokosov supstrat prilagođen klimi Srbije i stručnu podršku — od planiranja zasada do fertirigacije."
+        text="INSA KMA Fields spaja uvoz EU-sertifikovanih sadnica maline iz Holandije, kvalitetan kokosov supstrat prilagođen klimi Srbije i stručnu podršku — od planiranja zasada do fertirigacije."
         img={IMG.handberry}
         alt="Plod maline u ruci proizvođača"
         note="Kvalitet koji se vidi i meri"

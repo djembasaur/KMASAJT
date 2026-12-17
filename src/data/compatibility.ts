@@ -35,17 +35,17 @@ const cropIconMap: Record<string, "berry" | "drop" | "leaf" | "sun" | "flower"> 
 const cropMetaDescription: Record<string, string> = {
   malina: "INSA REMMY kokosov supstrat za malinu — Activ i Activ+ mešavine za hidrataciju korena i navodnjavanje, za proizvodnju tokom cele godine.",
   kupina: "INSA REMMY supstrat za kupinu — Activ+ mešavina sa izuzetnom drenažom i zadržavanjem vlage, za stabilan koren i krupne, sočne plodove.",
-  borovnica: "INSA REMMY supstrat za borovnicu — Prosper i Prosper+ mešavine i UV-otporne vreće za dugoročnu proizvodnju, ispran i dodatno ispran kokos.",
-  jagoda: "INSA REMMY supstrat za jagodu — ispran i dodatno ispran kokos, Activ i Activ+ mešavine za berbu tokom cele godine i vrhunski kvalitet ploda.",
+  borovnica: "INSA REMMY supstrat za borovnicu — Prosper i Prosper+ mešavine i UV-otporne vreće za dugoročnu proizvodnju, dvaput ispran kokos.",
+  jagoda: "INSA REMMY supstrat za jagodu — dvaput ispran kokos, Activ i Activ+ mešavine za berbu tokom cele godine i vrhunski kvalitet ploda.",
   paradajz: "INSA REMMY kokosov supstrat za paradajz — isprane sirovine, mešavine kokosove prašine, čipsova i vlakana, niska EC. Format po dogovoru.",
   krastavac: "INSA REMMY supstrat za sve vrste krastavaca — salatne i kornišone. Kokosova mešavina prilagodljiva klimi i sistemu gajenja, niska EC vrednost.",
   paprika: "INSA REMMY kokosov supstrat za papriku — isprane sirovine bez korova i bolesti, mešavine prilagodljivog sastava i niske EC vrednosti.",
   "plavi-patlidzan": "INSA REMMY supstrat za plavi patlidžan — kokosova prašina zadržava provetrenost i pri punom zasićenju vodom. Mešavine po vašim potrebama.",
-  ruza: "INSA REMMY supstrat za ružu — Blossom i Blossom+ mešavine za povećanu provetrenost, bolju drenazu i razvoj korena, za veći prinos pupoljaka.",
+  ruza: "Kokosov supstrat za cveće u saksijama i ožiljavanje reznica.",
 };
 
 const cropExtraCta: Record<string, { text: string; to: string; label: string } | undefined> = {
-  malina: { text: "Sadite maline? Pogledajte i naše premium sadnice iz Holandije.", to: "/sadnice", label: "Sadnice maline" },
+  malina: { text: "Sadite maline? Pogledajte i naše kvalitetne sadnice iz Holandije.", to: "/sadnice", label: "Sadnice maline" },
 };
 
 const cropExtraNote: Record<string, string | undefined> = {

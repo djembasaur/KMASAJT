@@ -16,7 +16,7 @@ function localize(factory: typeof reactJsx): typeof reactJsx {
       if (typeof localized[name] === "string") localized[name] = translate(localized[name]);
     }
     if (type === "a" && typeof localized.href === "string" &&
-        /^\/(?!\/|en(?:\/|$))/.test(localized.href) && !localized.hrefLang)
+        /^\/(?!\/|en(?:\/|$))/.test(localized.href) && !localized.hrefLang && !localized.href.startsWith("/dokumenta/"))
       localized.href = "/en" + localized.href;
     if (type === "option" && localized.value === undefined && typeof localized.children === "string")
       localized.value = localized.children;

@@ -1,8 +1,10 @@
-﻿import { translate } from "../i18n/language";
+import { english } from "../i18n/language";
 import React, { useEffect, useState } from "react";
 import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
+import { ProgrammeChoice, Deadlines, IpardSteps, t } from "../components/SubsidyGuide";
 import PageHero from "../components/PageHero";
 import { FinalCTA } from "./Home";
+import { openTop10 } from "../assets/substrate";
 import heroImg from "../assets/subvencije/subvencije-hero.webp";
 import sertifikatImg from "../assets/subvencije/subvencije-sertifikat.webp";
 import dokumentacijaImg from "../assets/subvencije/subvencije-dokumentacija.webp";
@@ -15,24 +17,15 @@ import {
 } from "../subvencijeTables";
 import {
   SUBVENCIJE_FAQ,
-  CHECKLIST_STEPS,
   EAGRAR_DOCS,
   APPLICATION_STEPS,
   ELIGIBILITY,
-  SUBSIDY_STATUS,
-  SUBSIDY_SPECIAL_RULE_2026,
-  SPECIAL_RULE_TABLE,
-  QUICK_GUIDE,
-  SUBSIDY_CALC_EXAMPLE,
   DOMACE_SORTE_NOTE,
   NON_ELIGIBLE_COSTS,
-  TRANSITIONAL_2026,
-  DISCLAIMER,
-  PRODUCER_NOTE,
-  OTHER_PROGRAMMES,
-  CONTACT_INFO,
 } from "../subvencijeData";
 import { CONTACT } from "../data";
+
+const lang = english ? "en" : "sr";
 
 const iconMap: Record<string, (p: { className?: string }) => React.ReactElement> = {
   shield: Icons.shield,
@@ -44,67 +37,45 @@ const iconMap: Record<string, (p: { className?: string }) => React.ReactElement>
   berry: Icons.berry,
 };
 
-/* â”€â”€ Ponovljen poziv na akciju odmah posle uvoda â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-function IntroCTA() {
-  return (
-    <section className="bg-honey-400 relative overflow-hidden">
-      <div className="absolute inset-0 opacity-[0.14]" style={{ backgroundImage: "repeating-linear-gradient(65deg, transparent 0 26px, var(--color-pine-950) 26px 27px)" }} aria-hidden="true" />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-10 lg:py-12 flex flex-col lg:flex-row lg:items-center gap-6 justify-between">
-        <Reveal variant="rv-left" className="max-w-2xl">
-          <p className="font-display font-bold text-pine-950 text-[19px] sm:text-[21px] leading-snug">Ostavite podatke i ostvarite besplatne konsultacije sa naÅ¡im timom eksperata</p>
-          <p className="mt-2 text-[14.5px] text-pine-900/80 leading-relaxed">Pre nego Å¡to preÄ‘ete na proceduru, proverite sa nama da li vaÅ¡ zasad ispunjava uslove â€” i kako da uz to poruÄite taÄno ono Å¡to je pokriveno subvencijom.</p>
-        </Reveal>
-        <Reveal variant="rv-right" delay={120} className="shrink-0">
-          <CTA id="cta-subvencije-intro" href="#subvencije-formular" variant="btn-pine">ZakaÅ¾ite besplatne konsultacije</CTA>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* â”€â”€ Kalkulator osnovice â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function SubsidyCalc() {
-  const e = /^\/en(?:\/|$)/.test(location.pathname);
+  const e = english;
   const [a, setA] = useState("20");
-  const [p, setP] = useState("1500");
-  const [pr, setPr] = useState("250");
+  const [p, setP] = useState("2000");
   const [s, setS] = useState<"p" | "d" | "s">("p");
   const [r, setR] = useState("");
   const [err, setErr] = useState("");
   const tr = (k: string) => {
     const m: Record<string, { sr: string; en: string }> = {
-      t: { sr: "Kalkulator osnovice subvencije", en: "Subsidy basis calculator" },
-      k: { sr: "IzraÄunajte prihvatljivu osnovicu", en: "Calculate acceptable subsidy basis" },
-      ar: { sr: "PovrÅ¡ina (ari)", en: "Area (ares)" },
+      t: { sr: "Kalkulator gustine sadnje", en: "Planting density calculator" },
+      k: { sr: "Proverite broj sadnica", en: "Check your plant count" },
+      ar: { sr: "Površina (ari)", en: "Area (ares)" },
       sys: { sr: "Sistem gajenja", en: "Growing system" },
-      p: { sr: "Saksije / vreÄ‡e sa supstratom", en: "Pots / bags with substrate" },
-      d: { sr: "Dvorodne (EnrosadiraÂ®, OfeliaÂ®)", en: "Remontant (EnrosadiraÂ®, OfeliaÂ®)" },
+      p: { sr: "Saksije / vreće sa supstratom", en: "Pots / bags with substrate" },
+      d: { sr: "Dvorodne sorte u zemlji (Enrosadira®, Ofelia®)", en: "In-ground remontant varieties (Enrosadira®, Ofelia®)" },
       s: { sr: "Jednorodne sorte", en: "Single-cropping" },
       pl: { sr: "Broj sadnica", en: "Number of seedlings" },
-      pr: { sr: "Cena bez PDV-a (RSD)", en: "Price without VAT (RSD)" },
-      c: { sr: "IzraÄunaj", en: "Calculate" },
-      h: { sr: "PovraÄ‡aj 40â€“70%", en: "Return 40â€“70%" },
+      c: { sr: "Proverite", en: "Check" },
     };
     return e ? m[k].en : m[k].sr;
   };
   const n = (v: number) => v.toLocaleString(e ? "en-US" : "sr-RS");
-  const tp: Record<string, [number, number]> = { d: [6500, 240], s: [10000, 210], p: [10000, 500] };
+  const minimum = { d: 6500, s: 10000, p: 10000 };
+  useEffect(() => {
+    setR("");
+    setErr("");
+  }, [a, p, s]);
   const calc = () => {
-    const ar = parseFloat(a);
-    const pl = parseInt(p, 10);
-    const prc = parseFloat(pr);
-    const [dn, cap] = tp[s];
+    const ar = Number(a.replace(",", "."));
+    const pl = Number(p);
+    const dn = minimum[s];
     setErr("");
     setR("");
-    if (!ar || ar < 10 || ar > 500) { setErr(e ? "Area 10â€“500 ares." : "PovrÅ¡ina 10â€“500 ari."); return; }
-    if (!pl || pl < 1) { setErr(e ? "Valid seedlings count." : "Ispravan broj sadnica."); return; }
-    if (!prc || prc < 0) { setErr(e ? "Valid price." : "Ispravna cena."); return; }
-    const mn = Math.ceil((ar * dn) / 100);
-    const mx = Math.floor((ar * 25000) / 100);
-    if (pl < mn || pl > mx) { setErr(`${e ? "Density out of range" : "Gustina izvan raspona"}: ${mn}â€“${mx} ${e ? "seedlings" : "sadnica"}.`); return; }
-    const u = Math.min(prc, cap);
-    const basis = pl * u;
-    setR(`${n(pl)} Ã— ${n(u)} = ${n(basis)} RSD bez PDV-a Â· povraÄ‡aj ${n(Math.round(basis * 0.4))}â€“${n(Math.round(basis * 0.7))} RSD (40â€“70%).`);
+    if (!/^\d+(?:[.,]\d{1,4})?$/.test(a) || !ar || ar < 10 || ar > 500) { setErr(e ? "Enter an area between 10 and 500 ares." : "Unesite površinu od 10 do 500 ari."); return; }
+    if (!Number.isInteger(pl) || pl < 1) { setErr(e ? "Enter a positive whole number of plants." : "Unesite broj sadnica kao pozitivan ceo broj."); return; }
+    const mn = Math.ceil((Math.round(ar * 10000) * dn) / 1000000);
+    const mx = Math.floor(Math.round(ar * 10000) / 40);
+    if (pl < mn || pl > mx) { setErr(`${e ? "Required plant count" : "Potreban broj sadnica"}: ${n(mn)}–${n(mx)} ${e ? "seedlings" : "sadnica"}.`); return; }
+    setR(e ? `Your planting density is within the national programme range of ${n(mn)}–${n(mx)} plants for this area.` : `Broj sadnica je u predviđenom rasponu za ovu površinu (od ${n(mn)} do ${n(mx)}).`);
   };
   return (
     <section className="bg-paper border-y border-pine-800/10 py-20 lg:py-24">
@@ -112,13 +83,13 @@ function SubsidyCalc() {
         <Reveal className="max-w-4xl">
           <Kicker>{tr("k")}</Kicker>
           <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">{tr("t")}</h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-xl">Unesite povrÅ¡inu, sistem gajenja, broj sadnica i cenu bez PDV-a. Kalkulator proverava gustinu i prikazuje prihvatljivu osnovicu.</p>
+          <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-xl">{t("Unesite površinu novog zasada u arima i broj sadnica. Provera se odnosi samo na gustinu sadnje za nacionalnu meru.", "Enter the new planting area in ares and the plant count. This checks only the density requirement for national support.")}</p>
         </Reveal>
         <div className="mt-12 bg-white border border-pine-800/15 rounded-xl p-6 sm:p-8 shadow-sm">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="col-span-2 lg:col-span-1">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-moss-500 mb-3">{tr("ar")}</p>
-              <input type="number" step="any" min="10" max="500" value={a} onChange={(ev) => setA(ev.target.value)} placeholder="20" className="field w-full" />
+              <input aria-label={tr("ar")} type="text" inputMode="decimal" value={a} onChange={(ev) => setA(ev.target.value)} placeholder="20" className="field w-full" />
             </div>
             <div className="col-span-2 lg:col-span-1">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-moss-500 mb-3">{tr("sys")}</p>
@@ -130,21 +101,16 @@ function SubsidyCalc() {
             </div>
             <div className="col-span-2 lg:col-span-1">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-moss-500 mb-3">{tr("pl")}</p>
-              <input type="number" min="1" value={p} onChange={(ev) => setP(ev.target.value)} placeholder="1500" className="field w-full" />
-            </div>
-            <div className="col-span-2 lg:col-span-1">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-moss-500 mb-3">{tr("pr")}</p>
-              <input type="number" step="0.01" min="0" value={pr} onChange={(ev) => setPr(ev.target.value)} placeholder="250" className="field w-full" />
+              <input aria-label={tr("pl")} type="number" min="1" value={p} onChange={(ev) => setP(ev.target.value)} placeholder="2000" className="field w-full" />
             </div>
           </div>
           <div className="mt-6 flex items-center gap-3">
             <button onClick={calc} className="btn btn-rasp px-6 py-3 text-base cursor-pointer">{tr("c")}</button>
           </div>
-          {err && <p className="mt-4 text-[14px] text-rasp-600 font-medium">{err}</p>}
+          {err && <p role="alert" className="mt-4 text-[14px] text-rasp-600 font-medium">{err}</p>}
           {r && (
-            <div className="mt-4 bg-honey-50 border border-honey-400/40 rounded-lg p-4">
+            <div role="status" className="mt-4 bg-honey-50 border border-honey-400/40 rounded-lg p-4">
               <p className="text-[14px] leading-relaxed text-pine-900">{r}</p>
-              <p className="mt-2 text-[12.5px] text-pine-900/70">{tr("h")}</p>
             </div>
           )}
         </div>
@@ -154,12 +120,13 @@ function SubsidyCalc() {
 }
 
 function DensityTable() {
+  const count = (value: string) => english ? value.replace(/\./g, ",") : value;
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
       <Reveal className="max-w-2xl">
-        <Kicker>Tabela gustine sadnje i limiti</Kicker>
-        <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">Prihvatljiva gustina i maksimalna cena po sadnici</h2>
-        <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-xl">ObraÄun se radi po propisanoj gustini za svaki sistem gajenja. NajviÅ¡i prihvatljiv trÅ¾iÅ¡ni troÅ¡ak po sadnici bez PDV-a odreÄ‘uje osnovicu za subvenciju.</p>
+        <Kicker>Gustina sadnje</Kicker>
+        <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">Broj sadnica prema sistemu gajenja</h2>
+        <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-xl">Proverite raspon gustine sadnje za svoj sistem gajenja.</p>
       </Reveal>
       <div className="mt-12 overflow-x-auto bg-white border border-pine-800/12 rounded-xl">
         <table className="w-full text-left border-collapse min-w-[640px]">
@@ -168,46 +135,43 @@ function DensityTable() {
               <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">Sistem gajenja</th>
               <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">Po hektaru</th>
               <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">Na 10 ari</th>
-              <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-moss-500">Limit po sadnici</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-pine-800/10">
             {DENSITY_TABLE.map((row, i) => (
               <tr key={i} className={i % 2 === 0 ? "bg-sage-100/30" : ""}>
-                <td className="py-4 px-4 text-[14px] font-medium text-pine-900">{translate(row.system.sr)}</td>
-                <td className="py-4 px-4 text-[14px] text-ink/70">{row.perHa}</td>
-                <td className="py-4 px-4 text-[14px] text-ink/70">{row.per10Ari}</td>
-                <td className="py-4 px-4 text-[14px] font-bold text-rasp-600">{translate(row.limit.sr)}</td>
+                <td className="py-4 px-4 text-[14px] font-medium text-pine-900">{row.system[lang]}</td>
+                <td className="py-4 px-4 text-[14px] text-ink/70">{count(row.perHa)}</td>
+                <td className="py-4 px-4 text-[14px] text-ink/70">{count(row.per10Ari)}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
       <div className="mt-8 bg-pine-900 dark-rows text-cream rounded-xl p-6 sm:p-8">
-        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-honey-300 mb-3">PreraÄun broja sadnica</p>
+        <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-honey-300 mb-3">Broj sadnica pri gustini od 10.000 do 25.000 biljaka po hektaru</p>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-cream/10">
-                <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">PovrÅ¡ina</th>
+                <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Površina</th>
                 <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">U hektarima</th>
-                <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Minimum sadnica</th>
-                <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Maksimum sadnica</th>
+                <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Najmanji broj sadnica</th>
+                <th className="py-3 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Najveći broj sadnica</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-cream/10">
               {SEEDLING_COUNT_TABLE.map((row, i) => (
                 <tr key={i}>
-                  <td className="py-3 px-4 text-[14px] font-medium text-cream">{translate(row.area.sr)}</td>
-                  <td className="py-3 px-4 text-[14px] text-sage-200/80">{translate(row.ha.sr)}</td>
-                  <td className="py-3 px-4 text-[14px] text-sage-200/80">{row.min}</td>
-                  <td className="py-3 px-4 text-[14px] text-sage-200/80">{row.max}</td>
+                  <td className="py-3 px-4 text-[14px] font-medium text-cream">{row.area[lang]}</td>
+                  <td className="py-3 px-4 text-[14px] text-sage-200/80">{row.ha[lang]}</td>
+                  <td className="py-3 px-4 text-[14px] text-sage-200/80">{count(row.min)}</td>
+                  <td className="py-3 px-4 text-[14px] text-sage-200/80">{count(row.max)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-[13px] text-sage-300/70">Raspon se prima za sve tri sistema gajenja; taÄan limit cene po sadnici zavisi od sistema (500 / 240 / 210 RSD bez PDV-a).</p>
       </div>
     </section>
   );
@@ -217,13 +181,12 @@ function Eligibility() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
       <Reveal className="max-w-2xl">
-        <Kicker>Ko ima pravo</Kicker>
+        <Kicker>{t("Nacionalni podsticaji", "National support")}</Kicker>
         <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-          Uslovi za ostvarivanje prava na subvenciju
+          {t("Ko može da prijavi novi malinjak?", "Who can apply for a new raspberry planting?")}
         </h2>
         <p className="mt-5 text-[16px] leading-relaxed text-ink/75">
-          Prema vaÅ¾eÄ‡em pravilniku, pravo na podsticaj proveravaju se i status podnosioca i
-          parametri samog zasada. Evo Å¡ta se konkretno traÅ¾i.
+          Pri oceni zahteva proveravaju se status podnosioca i karakteristike zasada.
         </p>
       </Reveal>
 
@@ -236,8 +199,8 @@ function Eligibility() {
                 <span className="inline-flex items-center justify-center w-11 h-11 bg-pine-900 text-honey-300 transition-colors duration-300 group-hover:bg-rasp-600 group-hover:text-cream">
                   <Ic className="w-5.5 h-5.5" />
                 </span>
-                <h3 className="mt-4 font-display font-bold text-[18px] text-pine-900">{translate(f.title.sr)}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-ink/72">{translate(f.desc.sr)}</p>
+                <h3 className="mt-4 font-display font-bold text-[18px] text-pine-900">{f.title[lang]}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-ink/72">{f.desc[lang]}</p>
               </div>
             </Reveal>
           );
@@ -247,21 +210,20 @@ function Eligibility() {
   );
 }
 
-/* â”€â”€ Sekcija 3 â€” Koliko iznosi subvencija â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Sekcija 3 — Koliko iznosi subvencija ─────────────────── */
 function Amounts() {
   return (
     <section className="bg-paper border-y border-pine-800/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
         <Reveal className="max-w-3xl">
           <Kicker>Koliko iznosi subvencija</Kicker>
-          <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">Procenat od propisanih troÅ¡kova, <em className="italic text-rasp-600">ne od svake cene</em></h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-ink/78">Zavisno od podruÄja gazdinstva i aktuelnog javnog poziva, subvencija za kupovinu sertifikovanog sadnog materijala moÅ¾e iznositi od 40% do 70% od vrednosti prihvatljive investicije (do propisanog maksimuma po sadnici/hektaru). TaÄan procenat za tekuÄ‡u sezonu utvrÄ‘uje se godiÅ¡njom Uredbom Vlade Srbije i objavljuje se uz svaki javni poziv.</p>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink/65">Drugim reÄima: mehanizam nije prost procenat od stvarno fakturisane cene â€” obraÄun ide od propisanih maksimalnih â€žprihvatljivih trÅ¾iÅ¡nih troÅ¡kovaâ€ po sadnici, odnosno hektaru. Ako platite viÅ¡e od tablice, razlika se ne subvencioniÅ¡e.</p>
+          <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">Kako se obračunava <em className="italic text-rasp-600">subvencija?</em></h2>
+          <p className="mt-5 text-[16px] leading-relaxed text-ink/78">{t("Osnovicu čine prihvatljivi troškovi bez PDV-a, do propisanih granica. Procenat za vaše gazdinstvo proverite u uredbi za godinu prijave. Tabela prikazuje najviše moguće iznose. Iznos odobren za vaš zasad može biti manji.", "The calculation uses eligible costs excluding VAT, subject to statutory limits. Check the annual regulation for the rate applicable to your farm. The table shows ceilings. Your approved grant may be lower.")}</p>
         </Reveal>
 
         <Reveal delay={160} className="mt-10">
-          <h3 className="font-display font-bold text-pine-900 text-[19px]">Maksimalni iznosi po korisniku â€” aÅ¾urirano za 2026.</h3>
-          <p className="mt-2 text-[14px] text-ink/60">Izmena pravilnika (121/2025) podiÅ¾e plafone od 1.1.2026 â€” veÄ‡i dozvoljeni iznos znaÄi i veÄ‡i moguÄ‡i podsticaj.</p>
+          <h3 className="font-display font-bold text-pine-900 text-[19px]">Maksimalni iznosi po korisniku — ažurirano za 2026.</h3>
+          <p className="mt-2 text-[14px] text-ink/60">Izmena pravilnika (121/2025) predviđa više maksimalne iznose podsticaja od 1. januara 2026. godine.</p>
           <div className="mt-5 overflow-x-auto bg-white border border-pine-800/12">
             <table className="w-full text-left border-collapse min-w-[560px]">
               <thead>
@@ -274,9 +236,9 @@ function Amounts() {
               <tbody className="divide-y divide-pine-800/10">
                 {MAX_AMOUNTS.map((r, i) => (
                   <tr key={i} className={i === MAX_AMOUNTS.length - 1 ? "border-t-2 border-pine-800/25" : ""}>
-                    <td className={`py-3 px-4 text-[14px] ${i === MAX_AMOUNTS.length - 1 ? "font-bold text-pine-900" : "font-medium text-pine-900"}`}>{translate(r.label.sr)}</td>
-                    <td className="py-3 px-4 text-[13.5px] text-ink/65">{translate(r.desc.sr)}</td>
-                    <td className="py-3 px-4 text-[14px] font-bold text-moss-500">{translate(r.value.sr)}</td>
+                    <td className={`py-3 px-4 text-[14px] ${i === MAX_AMOUNTS.length - 1 ? "font-bold text-pine-900" : "font-medium text-pine-900"}`}>{r.label[lang]}</td>
+                    <td className="py-3 px-4 text-[13.5px] text-ink/65">{r.desc[lang]}</td>
+                    <td className="py-3 px-4 text-[14px] font-bold text-moss-500">{r.value[lang]}</td>
                   </tr>
                 ))}
               </tbody>
@@ -285,31 +247,30 @@ function Amounts() {
         </Reveal>
 
         <Reveal delay={200} className="mt-10 bg-white border border-pine-800/12 p-6 sm:p-7 max-w-3xl">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">DomaÄ‡e/odomaÄ‡ene sorte</p>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-ink/75">{translate(DOMACE_SORTE_NOTE.sr)}</p>
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">Domaće/odomaćene sorte</p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-ink/75">{DOMACE_SORTE_NOTE[lang]}</p>
         </Reveal>
 
         <Reveal delay={240} className="mt-8 bg-sage-100 border border-moss-500/25 p-6 sm:p-7 max-w-3xl">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">Nepriljubljivi troÅ¡kovi</p>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-ink/75">{translate(NON_ELIGIBLE_COSTS.sr)}</p>
+          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">Neprihvatljivi troškovi</p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-ink/75">{NON_ELIGIBLE_COSTS[lang]}</p>
         </Reveal>
       </div>
     </section>
   );
 }
 
-/* â”€â”€ Sekcija 4 â€” Kako se prijaviti â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Sekcija 4 — Kako se prijaviti ─────────────────────────── */
 function Steps() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
       <Reveal className="max-w-2xl">
         <Kicker>Postupak</Kicker>
         <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-          Kako se prijaviti â€” korak po korak
+          Kako se prijaviti — korak po korak
         </h2>
         <p className="mt-5 text-[16px] leading-relaxed text-ink/75">
-          Kompletna dokumentacija se prilaÅ¾e elektronski, kroz softversko reÅ¡enje eAgrar â€” bez
-          slanja papira poÅ¡tom.
+          Dokumentaciju prilažete elektronski preko portala eAgrar.
         </p>
       </Reveal>
 
@@ -319,47 +280,22 @@ function Steps() {
             <div className="grid sm:grid-cols-[70px_1fr] gap-4 sm:gap-8 py-6">
               <p className="font-display font-black text-[36px] leading-none text-sage-300">{s.no}</p>
               <div>
-                <h3 className="font-display font-bold text-[18.5px] text-pine-900">{translate(s.title.sr)}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-ink/72 max-w-2xl">{translate(s.text.sr)}</p>
+                <h3 className="font-display font-bold text-[18.5px] text-pine-900">{s.title[lang]}</h3>
+                <p className="mt-2 text-[14.5px] leading-relaxed text-ink/72 max-w-2xl">{s.text[lang]}</p>
               </div>
             </div>
           </Reveal>
         ))}
       </div>
 
-      <Reveal delay={120} className="mt-10 grid lg:grid-cols-2 gap-6">
-        <div className="bg-honey-100 border border-honey-400/40 p-6 sm:p-7">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-[#8a5e12]">
-            2026 â€” prelazna odredba
-          </p>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-pine-900">
-            Za 2026. godinu, izmena pravilnika dozvoljava prijavu i za investicije u potpunosti
-            realizovane od 1. januara 2024. do 31. decembra 2025, kao i za nove zasade podignute
-            u 4. kvartalu 2024. ili 1./2. kvartalu 2025 (odnosno u 3. kvartalu 2025. za jagodu).
-            Ko je veÄ‡ kupio i zasadio, ne mora da Äeka novu sadnju.
-          </p>
-        </div>
-        <div className="bg-sage-100 border border-moss-500/25 p-6 sm:p-7">
-          <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-moss-500">
-            Potrebna dokumentacija
-          </p>
-          <ul className="mt-3 space-y-2">
-            {EAGRAR_DOCS.map((d, i) => (
-              <li key={i} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-pine-900/85">
-                <span className="mt-1 w-1.5 h-1.5 shrink-0 bg-moss-500 rotate-45" />
-                {translate(d.doc.sr)}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </Reveal>
+      <Deadlines />
 
       <Reveal delay={160} className="mt-8">
         <p className="text-[14.5px] leading-relaxed text-ink/65 max-w-3xl">
-          INSA KMA Fields ne sprovodi proceduru umesto klijenta niti garantuje odobrenje â€”
-          pomaÅ¾emo sa savetima i dokumentacijom vezanom za kupovinu sadnica i supstrata
+          INSA KMA Fields ne sprovodi proceduru umesto klijenta niti garantuje odobrenje —
+          pomažemo sa savetima i dokumentacijom vezanom za kupovinu sadnica i supstrata
           (fakture, specifikacije, sertifikat supstrata) i usmeravamo vas ka pravim koracima.
-          Odluku o odobravanju uvek donosi Uprava za agrarna plaÄ‡anja, na osnovu administrativne
+          Odluku o odobravanju uvek donosi Uprava za agrarna plaćanja, na osnovu administrativne
           i terenske provere.
         </p>
       </Reveal>
@@ -367,7 +303,7 @@ function Steps() {
   );
 }
 
-/* â”€â”€ Sekcija 5 â€” ZaÅ¡to INSA REMMY / INSA KMA Fields â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Sekcija 5 — Zašto INSA REMMY / INSA KMA Fields ────────── */
 function WhyInsaKma() {
   return (
     <section className="bg-pine-950 dark-rows text-cream relative overflow-hidden">
@@ -378,15 +314,12 @@ function WhyInsaKma() {
       />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
         <Reveal className="max-w-2xl">
-          <Kicker light>ZaÅ¡to naÅ¡e sadnice i supstrat ispunjavaju uslov</Kicker>
+          <Kicker light>Zašto naše sadnice i supstrat ispunjavaju uslov</Kicker>
           <h2 className="mt-4 font-display font-black tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-            Subvencija je razlog zaÅ¡to ste ovde â€” <em className="italic text-honey-300">proizvod je razlog zaÅ¡to ostajete</em>
+            Izbor sadnica <em className="italic text-honey-300">i supstrata</em>
           </h2>
           <p className="mt-5 text-[16px] leading-relaxed text-sage-200/90">
-            Subvencija vaÅ¾i iskljuÄivo za sertifikovan sadni materijal. Sadnice malina koje INSA
-            KMA Fields uvozi iz Holandije su vrhunske, dokumentovane sorte
-            (EnrosadiraÂ®, OfeliaÂ®), a INSA REMMY kokosov supstrat je prihvatljiv
-            troÅ¡ak u okviru pripreme zemljiÅ¡ta.
+            Iz Holandije uvozimo sertifikovane sadnice maline sorti Enrosadira® i Ofelia®. Pre nabavke supstrata INSA REMMY proverite da li javni poziv obuhvata troškove pripreme zemljišta za vaš sistem gajenja.
           </p>
         </Reveal>
 
@@ -404,13 +337,12 @@ function WhyInsaKma() {
                 />
               </div>
               <div className="p-6 sm:p-7 flex flex-col flex-1">
-                <h3 className="font-display font-bold text-[21px]">Sadnice malina</h3>
+                <h3 className="font-display font-bold text-[21px]">Sadnice maline</h3>
                 <p className="mt-2.5 text-[14.5px] leading-relaxed text-sage-200/85 flex-1">
-                  EU-sertifikovane, dokumentovanog porekla â€” spremne za zahtev za subvenciju bez
-                  dodatnog usklaÄ‘ivanja dokumentacije.
+                  Uz sadnice dobijate sertifikate i dokumentaciju o poreklu za prijavu na javni poziv.
                 </p>
                 <CTA id="cta-subvencije-sadnice" href="/sadnice" variant="btn-pine" className="mt-6 self-start">
-                  Pogledajte sadnice malina
+                  Pogledajte sadnice maline
                 </CTA>
               </div>
             </div>
@@ -419,8 +351,8 @@ function WhyInsaKma() {
             <div className="group relative overflow-hidden bg-pine-900/50 border border-cream/12 h-full flex flex-col transition-all duration-400 hover:border-honey-300/50 hover:bg-pine-900">
               <div className="relative overflow-hidden bg-pine-800">
                 <img
-                  src={dokumentacijaImg}
-                  alt="Sertifikat supstrata INSA REMMY za subvenciju"
+                  src={openTop10}
+                  alt={t("Otvorena vreća kokosovog supstrata za malinu, 10 L", "Open-top 10 L coir bag for raspberries")}
                   loading="lazy"
                   width={900}
                   height={675}
@@ -430,8 +362,8 @@ function WhyInsaKma() {
               <div className="p-6 sm:p-7 flex flex-col flex-1">
                 <h3 className="font-display font-bold text-[21px]">Kokosov supstrat</h3>
                 <p className="mt-2.5 text-[14.5px] leading-relaxed text-sage-200/85 flex-1">
-                  Nabavka supstrata sa sertifikatom je prihvatljiv troÅ¡ak pripreme zemljiÅ¡ta za
-                  zasade u saksijama/vreÄ‡ama.
+                  Nabavka supstrata sa sertifikatom je prihvatljiv trošak pripreme zemljišta za
+                  zasade u saksijama/vrećama.
                 </p>
                 <CTA id="cta-subvencije-supstrat" href="/supstrat" variant="btn-pine" className="mt-6 self-start">
                   Pogledajte kokosov supstrat
@@ -445,7 +377,7 @@ function WhyInsaKma() {
   );
 }
 
-/* â”€â”€ Sekcija 6 â€” FAQ (+ FAQPage schema) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Sekcija 6 — FAQ (+ FAQPage schema) ────────────────────── */
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   const faqSchema = {
@@ -453,8 +385,8 @@ function Faq() {
     "@type": "FAQPage",
     mainEntity: SUBVENCIJE_FAQ.map((f) => ({
       "@type": "Question",
-      name: translate(f.q.sr),
-      acceptedAnswer: { "@type": "Answer", text: translate(f.a.sr) },
+      name: f.q[lang],
+      acceptedAnswer: { "@type": "Answer", text: f.a[lang] },
     })),
   };
   return (
@@ -467,7 +399,7 @@ function Faq() {
         <Reveal>
           <Kicker>Pitanja i odgovori</Kicker>
           <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,2.8rem)]">
-            Pre nego Å¡to poÅ¡aljete zahtev
+            Pre nego što pošaljete zahtev
           </h2>
         </Reveal>
         <div className="mt-10 divide-y divide-pine-800/12 border-y border-pine-800/12">
@@ -479,7 +411,7 @@ function Faq() {
                 aria-expanded={open === i}
               >
                 <span className="font-display font-bold text-[17px] sm:text-[18.5px] text-pine-900 group-hover:text-rasp-600 transition-colors">
-                  {translate(f.q.sr)}
+                  {f.q[lang]}
                 </span>
                 <span
                   className={`w-8 h-8 shrink-0 border flex items-center justify-center transition-all duration-300 ${
@@ -493,7 +425,7 @@ function Faq() {
               </button>
               <div className={`acc-body ${open === i ? "open" : ""}`}>
                 <div>
-                  <p className="pb-6 pr-10 text-[15px] leading-relaxed text-ink/75">{translate(f.a.sr)}</p>
+                  <p className="pb-6 pr-10 text-[15px] leading-relaxed text-ink/75">{f.a[lang]}</p>
                 </div>
               </div>
             </Reveal>
@@ -504,58 +436,33 @@ function Faq() {
   );
 }
 
-/* â”€â”€ PovezujuÄ‡i pasus pre formulara â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-function Bridge() {
-  const [stage, setStage] = useState("");
-  const [result, setResult] = useState("");
-  const nextSteps: Record<string, string> = {
-    plan: "ZapiÅ¡ite povrÅ¡inu parcele, sortu i planirani termin sadnje. Zatim proverite uslove aktuelnog javnog poziva.",
-    order: "ZatraÅ¾ite od dobavljaÄa spisak dokumenata koji prate sadnice i uporedite ga sa zahtevima javnog poziva.",
-    planted: "Prikupite dokumentaciju o nabavci i sadnji, pa proverite rok i naÄin prijave u aktuelnom javnom pozivu.",
-  };
-  return <section className="max-w-4xl mx-auto px-4 py-16">
-    <h2 className="font-display font-bold text-3xl text-pine-900">Koji je vaÅ¡ sledeÄ‡i korak?</h2>
-    <form className="mt-5" onSubmit={e => { e.preventDefault(); setResult(stage); }}>
-      <label htmlFor="faza">U kojoj ste fazi podizanja zasada?</label>
-      <select id="faza" className="field my-3" required value={stage} onChange={e => { setStage(e.target.value); setResult(""); }}>
-        <option value="">Izaberite fazu</option><option value="plan">Planiram zasad</option><option value="order">Pripremam nabavku sadnica</option><option value="planted">Sadnice su posaÄ‘ene</option>
-      </select>
-      <button className="btn btn-pine px-5 py-3">PrikaÅ¾ite sledeÄ‡i korak</button>
-    </form>
-    {result && <div role="status" className="mt-6 border-l-2 border-moss-500 pl-4"><p>{nextSteps[result]}</p><p className="mt-3 text-sm">Za viÅ¡e informacija kontaktirajte nas putem telefona <a className="underline" href={CONTACT.phoneHref}>{CONTACT.phone}</a>.</p></div>}
-  </section>;
-}
-
-
-
 function Formular() {
   return (
-    <section id="subvencije-formular" className="scroll-mt-28 max-w-7xl mx-auto px-4 sm:px-6 pb-20 lg:pb-24">
-      <div className="grid lg:grid-cols-[1.1fr_1fr] gap-12 items-start">
+    <section id="subvencije-formular" className="scroll-mt-28 max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:pb-24">
+      <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-12 items-start">
         <Reveal>
           <Kicker>Besplatne konsultacije</Kicker>
           <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-            Ostavite podatke i ostvarite besplatne konsultacije sa naÅ¡im timom eksperata
+            Ostavite podatke za besplatne konsultacije
           </h2>
           <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-lg">
-            Javljamo vam se liÄno â€” proveravamo uslove za vaÅ¡ zasad, predlaÅ¾emo sertifikovan
-            sadni materijal koji taÄno odgovara subvenciji i vodimo vas kroz dalje korake.
+            {t("Navedite opštinu, površinu u arima, način gajenja i mesec sadnje. Ako ste sadnice već kupili kod nas, dodajte datum ili broj računa da bismo lakše pronašli dokumenta za vašu isporuku.", "Include the municipality, area in ares, growing system and planting month. If you already bought plants from us, add the invoice date or number so we can locate the documents for your delivery.")}
           </p>
           <div className="mt-7 flex items-center gap-4">
             <span className="w-12 h-12 shrink-0 bg-rasp-600 text-cream font-display font-bold flex items-center justify-center text-[15px]">
               {CONTACT.initials}
             </span>
             <div>
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-moss-500">VaÅ¡ kontakt</p>
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-moss-500">Vaš kontakt</p>
               <p className="font-display font-bold text-[17px] text-pine-900">{CONTACT.person}</p>
             </div>
           </div>
         </Reveal>
-        <Reveal variant="rv-right" delay={140}>
+        <Reveal className="min-w-0" delay={140}>
           <MauticInquiryForm
             defaultInterest="Subvencije i Dokumentacija"
-            formTitle={{ sr: "Forma za konsultacije", en: "Consultation form" }}
-            submitLabel={{ sr: "Zakažite besplatne konsultacije", en: "Book free consultation" }}
+            formTitle={{ sr: "Obrazac za zakazivanje konsultacija", en: "Consultation form" }}
+            submitLabel={{ sr: "Zakažite besplatne konsultacije", en: "Book a free consultation" }}
           />
         </Reveal>
       </div>
@@ -563,17 +470,14 @@ function Formular() {
   );
 }
 
-/* â”€â”€ Sekcija 8 â€” Napomena za proizvoÄ‘aÄe sadnog materijala â”€â”€â”€ */
+/* ── Sekcija 8 — Napomena za proizvođače sadnog materijala ─── */
 function ProducersNote() {
   return (
     <div className="bg-paper border-t border-pine-800/10">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <Reveal>
           <p className="text-[13.5px] leading-relaxed text-ink/55">
-            Napomena: postoji i poseban pravilnik za proizvoÄ‘aÄe/rasadnike sertifikovanog
-            sadnog materijala, sa isplatom po komadu sadnice, a ne po proceduri opisanoj
-            iznad. Ovo je relevantno samo ako sami proizvodite sadni materijal, ne za tipiÄnog
-            kupca-poljoprivrednika â€” to je odvojen mehanizam podrÅ¡ke.
+            Za rasadnike i druge proizvođače sertifikovanog sadnog materijala važi poseban pravilnik. Podsticaj se obračunava po proizvedenoj sadnici.
           </p>
         </Reveal>
       </div>
@@ -581,7 +485,7 @@ function ProducersNote() {
   );
 }
 
-/* â”€â”€ Sekcija â€” Kontrolna lista i PDF â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Sekcija — Kontrolna lista i PDF ──────────────────── */
 function Documentation() {
   return (
     <section className="bg-paper border-y border-pine-800/10 py-20 lg:py-24">
@@ -590,12 +494,10 @@ function Documentation() {
           <Reveal className="max-w-2xl">
             <Kicker>Kontrolna lista dokumenata</Kicker>
             <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-              Å ta je potrebno za prijavu
+              {t("Dokumenta za nacionalni podsticaj", "National application documents")}
             </h2>
             <p className="mt-5 text-[16px] leading-relaxed text-ink/75 max-w-xl">
-              Sve dokumente priloÅ¾ite elektronski kroz eAgrar portal. INSA KMA Fields vam
-              obezbeÄ‘uje EU fitosanitarni sertifikat i dokumentaciju o poreklu, kao i
-              sertifikat supstrata INSA REMMY.
+              {t("U pozivu proverite šta prilažete uz zahtev, a šta čuvate za kontrolu. Ako kupujete uvozne sadnice od dobavljača u Srbiji, dokumenta za direktan uvoz ne pribavljate sami.", "Check which documents to submit and which to retain for inspection. When buying imported plants from a Serbian supplier, you do not need to obtain direct import documents yourself.")}
             </p>
             <div className="mt-10 space-y-3">
               {EAGRAR_DOCS.map((doc, i) => (
@@ -603,34 +505,34 @@ function Documentation() {
                   <span className="mt-0.5 w-5 h-5 shrink-0 bg-rasp-600/10 text-rasp-600 flex items-center justify-center rounded-sm">
                     <Icons.check className="w-3 h-3" />
                   </span>
-                  {translate(doc.doc.sr)}
+                  <div><strong>{doc.doc[lang]}</strong><p className="mt-1">{doc.when[lang]}</p></div>
                 </div>
               ))}
             </div>
           </Reveal>
-          <Reveal variant="rv-right" delay={120} className="relative">
+          <Reveal delay={120} className="relative min-w-0">
             <div className="relative overflow-hidden bg-pine-800 rounded-xl aspect-[4/3]">
               <img
                 src={dokumentacijaImg}
-                alt="Dokumentacija za subvenciju â€” raÄuni, sertifikati, otpremnice"
+                alt="Dokumentacija za subvenciju — računi, sertifikati, otpremnice"
                 loading="lazy"
                 width={900}
                 height={675}
                 className="w-full h-full object-cover transition-transform duration-[1400ms] group-hover:scale-[1.06]"
               />
             </div>
-            <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+            <div className="mt-6 flex flex-wrap flex-col sm:flex-row gap-3 justify-center">
               <a
                 href="/dokumenta/kontrolna-lista-subvencije-malina.pdf"
                 target="_blank"
                 rel="noreferrer"
-                className="btn btn-pine px-6 py-3 text-base cursor-pointer flex items-center justify-center gap-2 sm:w-auto w-full sm:w-auto"
+                className="btn btn-pine px-6 py-3 text-base cursor-pointer flex items-center justify-center gap-2 w-full sm:w-auto !whitespace-normal text-center"
               >
                 <Icons.doc className="w-4 h-4" />
-                Preuzmite PDF kontrolnu listu
+                {t("Preuzmite kontrolnu listu (PDF)", "Download checklist (PDF in Serbian)")}
               </a>
               <CTA id="cta-dokumentacija-kontakt" href="/kontakt" variant="btn-ghost" className="w-full sm:w-auto">
-                ZatraÅ¾ite listu putem e-poÅ¡te
+                Zatražite listu putem e-pošte
               </CTA>
             </div>
           </Reveal>
@@ -640,26 +542,24 @@ function Documentation() {
   );
 }
 
-/* â”€â”€ Sekcija â€” Rezultat ulaganja â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+/* ── Sekcija — Rezultat ulaganja ──────────────────────── */
 function ResultSection() {
   return (
     <section className="bg-pine-900 dark-rows text-cream py-20 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <Reveal className="max-w-2xl">
-          <Kicker light>Å ta dobijate sa subvencijom</Kicker>
+          <Kicker light>Šta dobijate sa subvencijom</Kicker>
           <h2 className="mt-4 font-display font-black tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-            Zdravasad i prinos veÄ‡ u prvoj sezoni
+            Planiranje novog malinjaka
           </h2>
           <p className="mt-5 text-[16px] leading-relaxed text-sage-200/90 max-w-xl">
-            Sertifikovane sadnice maline sa EU dokumentacijom, upisane u Registar sorti,
-            zajedno sa INSA REMMY supstratom â€” cela investicija je podrÅ¾ana subvencijom
-            od 40 do 70%, a zasada nega se najmanje 7 godina.
+            Uz sertifikovane sadnice maline iz Holandije i supstrat INSA REMMY dobijate dokumentaciju o poreklu i kvalitetu. Pre kupovine proverite koje troškove obuhvata javni poziv.
           </p>
         </Reveal>
         <div className="mt-12 relative overflow-hidden bg-pine-800 rounded-xl aspect-[4/3]">
           <img
             src={rezultatImg}
-            alt="Rezultat ulaganja â€” zdrav malinjak i plodovi"
+            alt="Rezultat ulaganja — zdrav malinjak i plodovi"
             loading="lazy"
             width={900}
             height={600}
@@ -675,27 +575,18 @@ export default function Subvencije() {
   return (
     <>
       <PageHero
-        kicker="Do 70% povraÄ‡aja investicije"
-        title={
-          <>
-            Subvencije za sadni materijal â€” <em className="italic text-rasp-600">vodiÄ za poljoprivrednike</em>
-          </>
-        }
-        text="Nosioci registrovanog poljoprivrednog gazdinstva (RPG) imaju pravo na drÅ¾avnu subvenciju za kupovinu sertifikovanog sadnog materijala â€” ukljuÄujuÄ‡i malinu u saksijama/vreÄ‡ama sa supstratom. INSA KMA Fields prodaje taÄno ono Å¡to je pokriveno subvencijom i pomaÅ¾e vam kroz ceo proces."
+        kicker={t("Nacionalne mere i IPARD III", "National programmes and IPARD III")}
+        title={t("Subvencije za sadnice maline i supstrat", "Grants for raspberry plants and substrate in Serbia")}
+        text={t("Planirate novi malinjak ili ste već kupili sadnice? Proverite koji program odgovara vašem zasadu, kada možete da kupite sadnice i koja dokumenta treba da sačuvate.", "Planning a raspberry plot or already bought plants? Check which programme fits your project, when to buy and which documents to keep.")}
         img={heroImg}
         alt="Sertifikovane sadnice maline spremne za sadnju uz subvenciju"
         width={1400}
         height={900}
         loading="eager"
-        note="RPG status Â· sve elektronski, kroz eAgrar"
-        chips={[
-          { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: "Za nosioce RPG statusa" },
-          { icon: <Icons.doc className="w-4 h-4 text-moss-500" />, label: "Prijava preko eAgrar" },
-          { icon: <Icons.berry className="w-4 h-4 text-moss-500" />, label: "Malina, borovnica, jagoda" },
-        ]}
+        note={t("Uslove i rokove proverite u zvaničnom pozivu.", "Check the official call for conditions and deadlines.")}
       >
-        <CTA id="cta-subvencije-hero" href="#subvencije-formular" size="lg">
-          ZakaÅ¾ite besplatne konsultacije
+        <CTA id="cta-subvencije-hero" href="#izbor-mere" size="lg">
+          {t("Odakle da počnem?", "Where should I start?")}
         </CTA>
         <a href={CONTACT.phoneHref} className="btn btn-ghost px-6 py-4 text-base">
           <Icons.phone className="w-4.5 h-4.5 text-moss-500" />
@@ -703,17 +594,19 @@ export default function Subvencije() {
         </a>
       </PageHero>
 
-      <IntroCTA />
-      <SubsidyCalc />
-      <Eligibility />
-      <DensityTable />
-      <Amounts />
-      <Steps />
-      <Documentation />
+      <ProgrammeChoice />
+      <div id="nacionalne" className="scroll-mt-28">
+        <Eligibility />
+        <SubsidyCalc />
+        <DensityTable />
+        <Amounts />
+        <Steps />
+        <Documentation />
+      </div>
+      <IpardSteps />
       <WhyInsaKma />
       <ResultSection />
       <Faq />
-      <Bridge />
       <Formular />
       <ProducersNote />
       <FinalCTA idPrefix="subvencije" />

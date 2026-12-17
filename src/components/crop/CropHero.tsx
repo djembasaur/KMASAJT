@@ -16,7 +16,7 @@ export function CropHero({ slug, culture }: CropHeroProps) {
   return (
     <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-2 lg:pt-16 text-center">
       <Reveal>
-        <nav aria-label="Breadcrumb" className="text-sm text-pine-800">
+        <nav aria-label="Putanja stranice" className="text-sm text-pine-800">
           <Link to="/supstrat">INSA REMMY</Link>
           <span className="mx-2">/</span>
           <span className="text-rasp-600">{culture.name}</span>

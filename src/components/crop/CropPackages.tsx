@@ -17,12 +17,12 @@ export function CropPackages({ slug, culture, packages }: CropPackagesProps) {
     <section className="bg-paper border-y border-pine-800/10 py-16 lg:py-20">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <Reveal className="text-center mb-10">
-          <Kicker className="justify-center">Pakovanja za {culture.name}</Kicker>
+          <Kicker className="justify-center">Pakovanja za {culture.nameAcc}</Kicker>
           <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.6rem,3vw,2.2rem)]">
             Specifična pakovanja i dimenzije
           </h2>
           <p className="mt-4 text-[15.5px] leading-relaxed text-ink/75 max-w-xl mx-auto">
-            Samo pakovanja koja se preporučuju za {culture.nameAcc.toLowerCase()} — sa slikama i tehničkim podacima.
+            Preporučena pakovanja za {culture.nameAcc.toLowerCase()} — sa slikama i tehničkim podacima.
           </p>
         </Reveal>
 
@@ -42,7 +42,7 @@ export function CropPackages({ slug, culture, packages }: CropPackagesProps) {
                 <div className="absolute inset-0 bg-gradient-to-t from-pine-950/80 via-transparent to-transparent" aria-hidden="true" />
                 <div className="absolute bottom-3 left-3 right-3 text-cream">
                   <span className="inline-flex items-center gap-1.5 bg-rasp-600/90 px-2.5 py-1 rounded text-[10px] font-mono uppercase tracking-[0.1em]">
-                    {pkg.type === 'open-top' ? 'Open Top' : pkg.type === 'grow-bag' ? 'Grow Bag' : pkg.type === 'block' ? 'Blok' : 'Starter'}
+                    {pkg.type === 'open-top' ? 'Otvorena vreća' : pkg.type === 'grow-bag' ? 'Horizontalna vreća' : pkg.type === 'block' ? 'Blok' : 'Kocka za rasad'}
                   </span>
                 </div>
               </div>

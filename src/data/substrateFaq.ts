@@ -1,11 +1,16 @@
-/* ─────────────────────────────────────────────────────────────
-   INSA KMA Fields — FAQ supstrat
-   ───────────────────────────────────────────────────────────── */
+import { text as t } from "./quizData";
 
 export const SUBSTRAT_FAQ = [
-  { q: "Da li je supstrat spreman za upotrebu odmah?", a: "Da. Supstrat je 2× ispran i puferisan, sa stabilnim pH 5.5–6.5 i EC < 0.2 mS/cm — nema dodatne pripreme ni ispiranja pre sadnje. Biljka od prvog dana dobija stabilnu, kontrolisanu sredinu." },
-  { q: "Koliko dugo traje vreća kokosovog supstrata?", a: "Vek kokosovog supstrata u proizvodnji je 3–4 godine, naspram 1–2 godine kod treseta. Vlaknasta struktura ostaje stabilna kroz sezone, što znači manje zamene i predvidljivije troškove." },
-  { q: "Koje veličine vreća su dostupne?", a: "Na raspolaganju je devet veličina vreća, od 1.5 L do 80 L. Uz ponudu šaljemo kompletnu specifikaciju dimenzija, pa lako birate format prema sistemu gajenja — saksije, kontejneri ili vreće za redove." },
-  { q: "Da li supstrat podnosi leto u Srbiji?", a: "Da, supstrat je prilagođen klimi Srbije: podnosi visoke letnje temperature i sušne periode, uz zadržavanje stabilne vlažnosti i strukture — zato je izbor za plasteničku i protivgradnu zaštitu." },
-  { q: "Kako se odvija isporuka?", a: "Dostava je moguća širom Srbije. Količinu, format vreća i termin isporuke dogovaramo uz ponudu — pošaljite upit i vraćamo se sa konkretnom kalkulacijom za vaš zasad." },
+  {
+    q: t("Šta označavaju pH i EC?", "What do pH and EC mean?"),
+    a: t("pH pokazuje kiselost, a električna provodljivost (EC) daje uvid u količinu rastvorenih soli. Vrednosti na kartici odnose se na supstrat pre upotrebe. Hranljivi rastvor prilagodite kulturi i fazi razvoja.", "pH indicates acidity and electrical conductivity (EC) reflects dissolved salt levels. The values on the product cards refer to the unused coir. Adjust the nutrient solution to the crop and growth stage."),
+  },
+  {
+    q: t("Mogu li da biram raspored otvora na vreći?", "Can I specify hole placement?"),
+    a: t("REMMY može da prilagodi otvore za drenažu i kapaljke. Pošaljite dimenzije, broj biljaka po vreći i razmak između kapaljki kako bismo proverili dostupnost i rok isporuke.", "REMMY can adapt drainage and dripper openings. Send the dimensions, plants per bag and dripper spacing so we can check availability and delivery times."),
+  },
+  {
+    q: t("Kako se dogovara isporuka?", "How do I arrange delivery?"),
+    a: t("Dostavljamo širom Srbije. U upitu navedite pakovanje, količinu, mesto i željeni termin isporuke. Dostupnost potvrđujemo uz ponudu.", "We deliver across Serbia. Include the product, quantity, destination and preferred date in your enquiry. We confirm availability with the quote."),
+  },
 ];

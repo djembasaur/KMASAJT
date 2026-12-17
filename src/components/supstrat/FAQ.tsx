@@ -12,7 +12,7 @@ export function FAQ() {
       <Reveal className="text-center max-w-3xl mx-auto mb-12">
         <Kicker>Često postavljana pitanja</Kicker>
         <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,2.8rem)]">
-          Nešto nejasno? Evo odgovora.
+          Šta treba znati o supstratu?
         </h2>
       </Reveal>
 

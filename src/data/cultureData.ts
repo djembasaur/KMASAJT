@@ -24,7 +24,7 @@ export type CultureGroup = 'Bobičasto voće' | 'Povrće' | 'Cveće';
 
 export type CultureIcon = 'berry' | 'drop' | 'leaf' | 'sun' | 'flower';
 
-export type CultureMixType = 'Activ' | 'Activ+' | 'Prosper' | 'Prosper+' | 'Blossom' | 'Blossom+';
+export type CultureMixType = 'Active' | 'Active Plus' | 'Prosper' | 'Prosper Plus' | 'Blossom' | 'Blossom+';
 
 export interface CultureData {
   slug: CultureSlug;
@@ -119,5 +119,5 @@ export const cropNameMap: Record<CultureSlug, string> = {
   krastavac: "KRASTAVAC",
   paprika: "PAPRIKA",
   "plavi-patlidzan": "PLAVI PATLIDŽAN",
-  ruza: "RUŽA",
+  ruza: "CVEĆE",
 };

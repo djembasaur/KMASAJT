@@ -1,38 +1,48 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import { phonePattern } from "./InquiryFields";
-import { text } from "../data/quizData";
+import { text as t } from "../data/quizData";
+import { sendQuiz } from "../lib/sendQuiz";
 
 export function QuizContact({start}: {start: (data: FormData) => void}) {
-  return (
-    <form onSubmit={event => {
-      event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      if (!data.get("_honey")) start(data);
-    }}>
-      <p className="text-sm text-pine-800 mb-5">
-        {text("Unesite kontakt podatke i odgovorite na četiri pitanja. Preporuku ćete videti odmah, a odgovore ćemo dobiti zajedno sa vašim kontaktom.",
-          "Enter your details and answer four questions for an instant recommendation. Our team will receive your answers and contact details.")}
-      </p>
-      <input hidden name="_honey" autoComplete="off" tabIndex={-1} />
-      <div className="grid sm:grid-cols-2 gap-4 font-semibold text-sm">
-        <label>{text("Ime i prezime", "Full name")}
-          <input className="field mt-1 font-normal" type="text" name="name" autoComplete="name" />
-        </label>
-        <label>{text("Sajt", "Website")}
-          <input className="field mt-1 font-normal" type="text" name="website" autoComplete="url" />
-        </label>
-        <label>{text("Broj telefona", "Phone")} *
-          <input className="field mt-1 font-normal" type="tel" name="phone" autoComplete="tel"
-            pattern={phonePattern} title={text("Unesite 6–15 cifara", "Enter 6–15 digits")} required />
-        </label>
-        <label>{text("Email adresa", "Email address")} *
-          <input className="field mt-1 font-normal" type="email" name="email" autoComplete="email"
-            pattern=".+@.+[.].+" required />
-        </label>
+  const [busy,setBusy] = useState(false);
+  const [error,setError] = useState(false);
+  const attempt = useRef("");
+  return <form onSubmit={async event=>{
+    event.preventDefault();
+    if (busy) return;
+    const data = new FormData(event.currentTarget);
+    if (data.get("_honey")) return;
+    attempt.current ||= crypto.randomUUID();
+    data.set("attempt",attempt.current);
+    setBusy(true);
+    setError(false);
+    try {
+      await sendQuiz(data);
+      start(data);
+    } catch { setError(true); }
+    finally { setBusy(false); }
+  }}>
+    <p className="text-sm mb-4">{t("Unesite podatke i odgovorite na dva ili tri pitanja. Preporuku ćete odmah videti na ekranu.","Enter your details and answer two or three questions. Your recommendation will appear on screen.")}</p>
+    <input hidden name="_honey" autoComplete="off" tabIndex={-1} />
+    <fieldset disabled={busy}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 font-semibold text-sm">
+        {[
+          ["ime",t("Ime","First name"),"text","given-name"],
+          ["prezime",t("Prezime","Last name"),"text","family-name"],
+          ["email",t("Imejl adresa","Email address"),"email","email"],
+          ["telefon",t("Telefon","Phone"),"tel","tel"],
+        ].map(([name,label,type,auto])=><label key={name}>{label} *
+          <input className="field mt-1 font-normal" name={name} type={type} autoComplete={auto} required
+            pattern={type==="tel"?phonePattern:type==="email"?".+@.+[.].+":".*\\S.*"} />
+        </label>)}
       </div>
-      <button type="submit" className="btn btn-rasp w-full py-4 mt-6">
-        {text("Započni kviz", "Start quiz")} →
-      </button>
-    </form>
-  );
+      <p className="mt-4 text-sm">{t("Kada započnete kviz, INSA KMA Fields čuva vaše kontakt podatke. Po završetku čuvamo i odgovore i preporuku.","INSA KMA Fields saves your contact details when you start. We also save your answers and recommendation when you finish.")}</p>
+      <label className="mt-4 flex items-start gap-3 text-sm">
+        <input type="checkbox" name="marketing" className="mt-0.5 size-5 shrink-0 accent-pine-900"/>
+        {t("Želim da mi INSA KMA Fields šalje savete i ponude imejlom (nije obavezno).","I would like gardening advice and offers from INSA KMA Fields by email (optional).")}
+      </label>
+      {error && <p role="alert" className="mt-3 text-rasp-600">{t("Prijava nije potvrđena. Proverite podatke i pokušajte ponovo.","Sign-up was not confirmed. Check your details and try again.")}</p>}
+      <button type="submit" className="btn btn-rasp w-full py-4 mt-5">{busy?t("Prijava je u toku…","Signing up…"):t("Započnite kviz","Start quiz")} →</button>
+    </fieldset>
+  </form>;
 }

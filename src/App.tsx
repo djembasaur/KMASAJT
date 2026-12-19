@@ -1,3 +1,4 @@
+import Intervjui, { InterviewClips } from "./pages/Intervjui";
 import Sertifikati from "./pages/Sertifikati";
 import { english, translate } from "./i18n/language";
 import React, { useEffect, useRef } from "react";
@@ -54,6 +55,10 @@ const DESCRIPTIONS: Record<Route, string> = {
 } as Record<Route, string>;
 
 const SEARCH_COPY: Partial<Record<Route, [string, string, string, string]>> = {
+  "/intervjui": [
+    "Intervjui | INSA KMA Fields na TV B92", "Sandra Ćapin u emisiji Plodno i rodno o uzgoju maline u Mačvanskom Prnjavoru, izboru sadnica i kokosovom supstratu.",
+    "Interviews | INSA KMA Fields on B92 TV", "Sandra Ćapin discusses raspberry production in Mačvanski Prnjavor, planting material and growing in coir on B92 TV.",
+  ],
   "/sertifikati-i-licence": [
     "Sertifikati i licence | INSA KMA Fields", "Šta znači sertifikovana sadnica iz Holandije i kako proveriti poreklo sadnica maline i oznake kokosovog supstrata REMMY.",
     "Certificates and licences | INSA KMA Fields", "Learn how to check Dutch raspberry plant certification, trace a batch and understand REMMY coir quality marks.",
@@ -89,6 +94,7 @@ const PAGES: Record<Route, React.ComponentType> = {
   "/subvencije": Subvencije,
   "/o-nama": ONama,
   "/sertifikati-i-licence": Sertifikati,
+  "/intervjui": Intervjui,
   "/baza-znanja": BazaZnanja,
   "/kontakt": Kontakt,
   "/kalkulator": Kalkulator,
@@ -173,6 +179,7 @@ export default function App() {
       <Header route={route} />
       <main key={route} className="flex-1 animate-fade-page">
         <Page />
+        <InterviewClips route={route} />
       </main>
       <Footer />
       <FloatCTA route={route} />

@@ -29,6 +29,7 @@ export type Route =
   | "/subvencije"
   | "/o-nama"
   | "/sertifikati-i-licence"
+  | "/intervjui"
   | "/baza-znanja"
   | "/kontakt"
   | "/thankyou";
@@ -50,6 +51,7 @@ export const ROUTES: Route[] = [
   "/subvencije",
   "/o-nama",
   "/sertifikati-i-licence",
+  "/intervjui",
   "/baza-znanja",
   "/kontakt",
   "/thankyou",

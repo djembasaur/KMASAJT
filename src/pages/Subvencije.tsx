@@ -6,7 +6,7 @@ import PageHero from "../components/PageHero";
 import { FinalCTA } from "./Home";
 import { openTop10 } from "../assets/substrate";
 import heroImg from "../assets/subvencije/subvencije-hero.webp";
-import sertifikatImg from "../assets/subvencije/subvencije-sertifikat.webp";
+import sadnicaImg from "../assets/subvencije/sadnica-koren.jpg";
 import dokumentacijaImg from "../assets/subvencije/subvencije-dokumentacija.webp";
 import rezultatImg from "../assets/subvencije/subvencije-rezultat.webp";
 import { MauticInquiryForm } from "../components/MauticInquiryForm";
@@ -328,12 +328,12 @@ function WhyInsaKma() {
             <div className="group relative overflow-hidden bg-pine-900/50 border border-cream/12 h-full flex flex-col transition-all duration-400 hover:border-honey-300/50 hover:bg-pine-900">
               <div className="relative overflow-hidden bg-pine-800">
                 <img
-                  src={sertifikatImg}
-                  alt="Sertifikovane sadnice maline INSA KMA Fields"
+                  src={sadnicaImg}
+                  alt={t("Sadnica maline sa razgranatim korenom", "Raspberry plant with a well-developed root system")}
                   loading="lazy"
-                  width={900}
-                  height={1200}
-                  className="w-full aspect-[16/10] object-cover transition-transform duration-[1400ms] group-hover:scale-[1.06]"
+                  width={1080}
+                  height={1529}
+                  className="w-full h-auto aspect-square object-contain bg-white"
                 />
               </div>
               <div className="p-6 sm:p-7 flex flex-col flex-1">

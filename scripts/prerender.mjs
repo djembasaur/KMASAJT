@@ -31,6 +31,7 @@ const ROUTES = [
   "/subvencije",
   "/o-nama",
   "/sertifikati-i-licence",
+  "/intervjui",
   "/baza-znanja",
   "/kontakt",
   "/thankyou",

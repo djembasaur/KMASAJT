@@ -26,5 +26,25 @@
 
     mt('send', 'pageview');
   </script>
+  <script>
+    (function () {
+      if (window.__KMA_PRERENDER__ || window.Tawk_LoadStart) return;
+      window.Tawk_LoadStart = new Date();
+      window.Tawk_API = window.Tawk_API || {};
+      var offset = { position: "br", xOffset: 14, yOffset: 78 };
+      window.Tawk_API.customStyle = {
+        visibility: {
+          desktop: window.innerWidth < 1280 ? offset : { position: "br", xOffset: 20, yOffset: 20 },
+          mobile: offset
+        }
+      };
+      var chat = document.createElement("script");
+      chat.async = true;
+      chat.src = "https://embed.tawk.to/6b261f324a29b143b5fd1686/1ka6ejnsc";
+      chat.charset = "UTF-8";
+      chat.crossOrigin = "anonymous";
+      document.head.appendChild(chat);
+    })();
+  </script>
 </body>
 </html>

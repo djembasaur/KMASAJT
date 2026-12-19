@@ -122,6 +122,7 @@ async function main() {
 
   try {
     const page = await browser.newPage();
+    await page.evaluateOnNewDocument(() => { window.__KMA_PRERENDER__ = true; });
     await page.setRequestInterception(true);
     page.on("request", request => {
       const local = request.url().startsWith(`http://localhost:${PORT}/`) || request.url().startsWith("data:");

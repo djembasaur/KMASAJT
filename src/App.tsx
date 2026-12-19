@@ -1,3 +1,4 @@
+import Sertifikati from "./pages/Sertifikati";
 import { english, translate } from "./i18n/language";
 import React, { useEffect, useRef } from "react";
 import { useRoute, type Route } from "./lib/router";
@@ -53,6 +54,10 @@ const DESCRIPTIONS: Record<Route, string> = {
 } as Record<Route, string>;
 
 const SEARCH_COPY: Partial<Record<Route, [string, string, string, string]>> = {
+  "/sertifikati-i-licence": [
+    "Sertifikati i licence | INSA KMA Fields", "Šta znači sertifikovana sadnica iz Holandije i kako proveriti poreklo sadnica maline i oznake kokosovog supstrata REMMY.",
+    "Certificates and licences | INSA KMA Fields", "Learn how to check Dutch raspberry plant certification, trace a batch and understand REMMY coir quality marks.",
+  ],
   "/supstrat": [
     "Kokosov supstrat za voće, povrće i cveće | INSA REMMY",
     "Izaberite kulturu i uporedite otvorene i horizontalne vreće, blokove i kocke za rasad po sastavu, dimenzijama i zapremini.",
@@ -83,6 +88,7 @@ const PAGES: Record<Route, React.ComponentType> = {
   "/sadnice": Sadnice,
   "/subvencije": Subvencije,
   "/o-nama": ONama,
+  "/sertifikati-i-licence": Sertifikati,
   "/baza-znanja": BazaZnanja,
   "/kontakt": Kontakt,
   "/kalkulator": Kalkulator,

@@ -11,7 +11,7 @@ const formats = {
 };
 
 const titles: Record<string,string> = {
-  "open-top-7.5-9.4": t("Otvorena vreća · 7,5 ili 9,4 L","Open-top bag · 7.5 or 9.4 L"),
+  "open-top-7.5": t("Otvorena vreća · 7,5 L","Open-top bag · 7.5 L"),
   "open-top-10": t("Otvorena vreća · 10 L","Open-top bag · 10 L"),
   "open-top-22.5": t("Otvorena vreća · 22,5 L","Open-top bag · 22.5 L"),
   "grow-bag-12": t("Horizontalna vreća · 12 L","Horizontal bag · 12 L"),
@@ -36,9 +36,10 @@ export function PackagesTable({items, choose}: {
   const [filter, setFilter] = useState("");
   const [volume, setVolume] = useState("");
   const available = (items ?? SUBSTRATE_PACKAGES).filter(p => !filter || p.type === filter);
-  const bags = available.filter(p => p.type === "open-top").flatMap(p =>
-    (p.id === "open-top-7.5-9.4" ? ["7.5", "9.4"] : [p.volumeLiters.replace(/[± L]/g, "").replace(",", ".")])
-      .map(value => ({item: p, value, label: (english ? value : value.replace(".", ",")) + " L"})));
+  const bags = available.filter(p => p.type === "open-top").map(p => {
+    const value = p.volumeLiters.replace(/[± L]/g, "").replace(",", ".");
+    return {item: p, value, label: (english ? value : value.replace(".", ",")) + " L"};
+  });
   const current = bags.find(b => b.value === volume) ?? bags[0];
   const shown = available.filter(p => p.type !== "open-top" || p === current?.item);
   const title = (item: SubstratePackage) => item.type === "open-top"
@@ -67,7 +68,7 @@ export function PackagesTable({items, choose}: {
           {item.volumeLiters.includes("hidrirano") && <p className="font-bold text-moss-600 mt-2">{item.volumeLiters.replace("hidrirano",t("posle natapanja","after hydration"))}</p>}
           <details className="my-4 text-sm">
             <summary className="cursor-pointer font-bold text-pine-900 py-2">{t("Dimenzije, obrada, pH i EC","Dimensions, treatment, pH and EC")}</summary>
-            <p>{item.id === "open-top-7.5-9.4" ? (current.value === "7.5" ? "25 × 15 × 20 cm" : "25 × 15 × 25 cm") : (english ? item.dimensions.replace(",",".") : item.dimensions).replace(/×/g," × ")}</p>
+            <p>{(english ? item.dimensions.replace(",",".") : item.dimensions).replace(/×/g," × ")}</p>
             <p className="my-1">{item.buffered ? t("Dvaput ispran i puferisan supstrat","Double-washed and buffered coir") : t("Neisprana vlakna bez puferisanja","Unwashed, unbuffered fibre")}</p>
             <p>pH {english ? item.ph : item.ph.replace(/\./g,",")} · EC {item.washed === "unwashed" ? t("nije naveden","unspecified") : english ? item.ec : item.ec.replace(".",",")}</p>
           </details>

@@ -48,6 +48,7 @@ export const NAV = [
     { to: "/baza-znanja", label: "Baza znanja" },
     { to: "/kalkulator", label: "Kalkulator sadnica i supstrata" },
     { to: "/o-nama", label: "O nama" },
+    { to: "/sertifikati-i-licence", label: "Sertifikati i licence" },
     { to: "/kontakt", label: "Kontakt" },
   ]},
 ] as const;

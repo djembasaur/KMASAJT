@@ -29,7 +29,7 @@ import ruzaBag from "./bags/ruze.webp";
 export { malinaBag, kupinaBag, borovnicaBag, jagodaBag, paradajzBag, krastavacBag, paprikaBag, patlidzanBag, ruzaBag };
 
 // Pakovanja
-import openTop7594 from "./catalog/otvorena-mesavina.webp";
+import openTop75 from "./catalog/otvorena-mesavina.webp";
 import openTop10 from "./catalog/otvorena-mesavina.webp";
 import openTop225 from "./catalog/otvorena-mesavina.webp";
 import growBag12 from "./catalog/horizontalna-mesavina.webp";
@@ -39,7 +39,7 @@ import blockVlakna5kg from "./catalog/07-vlakna-5kg.webp";
 import blockTresetCips7l from "./catalog/08-mesavina-7L.webp";
 import starterCube1l from "./catalog/09-rasad-1L.webp";
 
-export { openTop7594, openTop10, openTop225, growBag12, blockTreset5kg, blockCips5kg, blockVlakna5kg, blockTresetCips7l, starterCube1l };
+export { openTop75, openTop10, openTop225, growBag12, blockTreset5kg, blockCips5kg, blockVlakna5kg, blockTresetCips7l, starterCube1l };
 
 // Hero
 import supstrateHero from "./hero/supstrate-hero.webp";
@@ -79,7 +79,7 @@ export const cultureBags: Record<string, string> = {
 };
 
 export const packageImages: Record<string, string> = {
-  "open-top-7.5-9.4": openTop7594,
+  "open-top-7.5": openTop75,
   "open-top-10": openTop10,
   "open-top-22.5": openTop225,
   "grow-bag-12": growBag12,

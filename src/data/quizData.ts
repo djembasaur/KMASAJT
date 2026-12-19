@@ -18,7 +18,7 @@ const formats = {
   "starter-cube": t("Pravim rasad ili ožiljavam reznice","Start seedlings or root cuttings"),
 };
 const options: Record<string,string> = {
-  "open-top-7.5-9.4": t("Do 9,4 litra","Up to 9.4 litres"),
+  "open-top-7.5": t("7,5 litara","7.5 litres"),
   "open-top-10": t("10 litara","10 litres"),
   "block-treset-5kg": t("Da supstrat duže zadržava vodu","Retain water for longer"),
   "block-cips-5kg": t("Da višak vode brže otiče","Drain excess water faster"),
@@ -39,7 +39,7 @@ export function quiz(answers: number[]) {
   const selected = choices.length === 1 ? choices[0] : choices[answers[2]];
   const detail = {title:type === "open-top" ? t("Koju zapreminu planirate po vreći?","What volume do you need per bag?") : t("Šta vam je najvažnije?", "What matters most to you?"),answers:choices.map(p=>options[p.id])};
   if (!selected) return {question:detail,crop};
-  const volume = selected.id === "open-top-7.5-9.4" ? t("7,5 ili 9,4 L","7.5 or 9.4 L") : selected.volumeLiters.replace("±","").replace(" hidrirano","").replace(",",english?".":",");
+  const volume = selected.volumeLiters.replace("±","").replace(" hidrirano","").replace(",",english?".":",");
   const name = {
     "open-top": t("Otvorena vreća","Open-top bag"), "grow-bag": t("Horizontalna vreća","Horizontal bag"),
     "starter-cube": t("Kocka za rasad","Starter cube"), block: selected.id.endsWith("5kg") ? t("Blok od 5 kg","5 kg block") : t("Presovani blok","Compressed block"),

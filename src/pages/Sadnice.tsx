@@ -1,3 +1,5 @@
+import NurseryVideo from "../components/NurseryVideo";
+import Ofelia from "../components/Ofelia";
 import { english } from "../i18n/language";
 import React, { useState } from "react";
 import { CONTACT, IMG, SADNICE_FAQ, VARIETIES } from "../data";
@@ -109,6 +111,7 @@ function VarietyDetails() {
                   <p className="mt-3 text-[15px] leading-relaxed text-sage-200/85 max-w-2xl">
                     {v.text}
                   </p>
+                  {v.id === "ofelia" && <a href="#ofelia" className="inline-block mt-4 font-bold text-honey-300 underline underline-offset-4">{english ? "Explore Ofelia SO" : "Upoznajte sortu Ofelia SO"} ↓</a>}
                 </div>
                 <ul className="md:text-right space-y-1.5">
                   {v.traits.map((t, j) => (
@@ -221,7 +224,7 @@ function Density() {
         </div>
         <div className="mt-10 bg-honey-100 p-6 sm:p-8">
           <h3 className="font-display font-bold text-xl text-pine-950">{t("Kako da izračunate gustinu sadnje?", "How do you calculate planting density?")}</h3>
-          <p className="mt-3 mb-5 max-w-3xl leading-relaxed">{t("Podelite broj sadnica površinom zasada u kvadratnim metrima. Na primer, ako na 1.000 m² rasporedite 1.500 vreća sa po jednom sadnicom, gustina je 1,5 biljaka po m². Za savet o razmaku pošaljite nam sortu, dužinu redova i razmak između njih.", "Divide the plant count by the planting area in square metres. For example, 1,500 bags with one plant each on 1,000 m² give 1.5 plants per m². For spacing advice, tell us the variety, row length and distance between rows.")}</p>
+          <p className="mt-3 mb-5 max-w-3xl leading-relaxed">{t("Idealno je 3–5 sadnica po dužnom metru reda. Za gustinu po m² podelite broj sadnica površinom zasada u kvadratnim metrima. Na primer, ako na 1.000 m² rasporedite 1.500 vreća sa po jednom sadnicom, gustina je 1,5 biljaka po m². Za savet o razmaku pošaljite nam sortu, dužinu redova i razmak između njih.", "Aim for 3–5 plants per linear metre of row. For density per m², divide the plant count by the planting area in square metres. For example, 1,500 bags with one plant each on 1,000 m² give 1.5 plants per m². For spacing advice, tell us the variety, row length and distance between rows.")}</p>
           <CTA id="cta-sadnice-gustina" href="#upit" variant="btn-pine">{t("Pitajte nas za razmak sadnje", "Ask about plant spacing")}</CTA>
         </div>
       </div>
@@ -341,14 +344,28 @@ export default function Sadnice() {
         <CTA id="cta-sadnice-hero" href="#upit" size="lg">
           Rezervišite sadnice
         </CTA>
+        <a href="#ofelia" className="btn btn-ghost px-6 py-4 text-base">Ofelia SO ↓</a>
         <a href={CONTACT.phoneHref} className="btn btn-ghost px-6 py-4 text-base">
           <Icons.phone className="w-4.5 h-4.5 text-moss-500" />
           {CONTACT.phone}
         </a>
       </PageHero>
 
+      <section className="bg-pine-950 text-cream" id="video-sadnice">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid lg:grid-cols-[2fr_3fr] gap-8 items-center">
+          <div>
+            <Kicker light>{english ? "Inside the Dutch nursery" : "Iz holandskog rasadnika"}</Kicker>
+            <h2 className="mt-4 font-display font-black text-3xl sm:text-4xl tracking-tight">
+              {english ? "Automated transplanting of raspberry plants" : "Automatizovano presađivanje sadnica maline"}
+            </h2>
+            <p className="mt-4 leading-relaxed text-sage-200">{english ? "Watch how young raspberry plants are transplanted in the nursery before they reach your farm." : "Pogledajte kako se mlade sadnice maline presađuju u rasadniku pre nego što stignu na vaše imanje."}</p>
+          </div>
+          <NurseryVideo />
+        </div>
+      </section>
       <HealthStatus />
       <VarietyDetails />
+      <Ofelia />
       <Reservation />
       <Density />
       <Faq />

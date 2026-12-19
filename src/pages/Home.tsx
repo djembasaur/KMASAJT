@@ -1,3 +1,4 @@
+import NurseryVideo from "../components/NurseryVideo";
 import React from "react";
 import { MauticInquiryForm } from "../components/MauticInquiryForm";
 import {
@@ -190,6 +191,7 @@ function DutchNursery() {
           </Link>
         </Reveal>
         <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="col-span-2"><NurseryVideo /></div>
           <figure className="col-span-2 relative overflow-hidden bg-pine-800">
             <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="w-full aspect-[16/8] object-cover" />
           </figure>

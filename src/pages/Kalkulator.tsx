@@ -23,7 +23,7 @@ const CULTURES: CultureOption[] = [
   { key: "povrce", labelSr: "Paradajz / Paprika / Krastavac", labelEn: "Tomato / Pepper / Cucumber", bagDefault: 10, plantsPerBagDefault: 1 },
 ];
 
-const BAG_SIZES: number[] = [7.5, 9.4, 10, 12, 22.5];
+const BAG_SIZES: number[] = [7.5, 10, 12, 22.5];
 const TUNNEL_M2 = 400;
 
 const L: Record<string, { sr: string; en: string }> = {
@@ -178,11 +178,12 @@ export default function Kalkulator() {
                 <label className="block font-medium">{T("density")}
                   <input type="text" inputMode="decimal" value={densityRaw} onChange={e => setDensity(e.target.value)} aria-label={T("density")} className="field mt-2" />
                 </label>
+                {(cultureKey === "malina" || cultureKey === "kupina") && <p className="mt-2 text-sm">{english ? "Aim for 3–5 plants per linear metre of row. Divide the total plant count by the area in m² for this calculator." : "Idealno je 3–5 sadnica po dužnom metru reda. Za ovaj kalkulator podelite ukupan broj sadnica površinom u m²."}</p>}
                 <p className="mt-2 text-sm">{english ? "Use your planned density. For example, 1,500 plants on 1,000 m² means 1.5 plants/m²." : "Koristite gustinu iz svog plana. Na primer, za 1.500 sadnica na 1.000 m² unesite 1,5."}</p>
               </div>
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-moss-500 mb-3">{T("bag")}</p>
-                <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">{BAG_SIZES.map((size) => {
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">{(cultureKey === "malina" || cultureKey === "kupina" ? [7.5, 10] : BAG_SIZES).map((size) => {
                   const active = bagSize === size;
                   return (<button key={size} onClick={() => setBagSize(size)} aria-pressed={active} className={`flex flex-col items-center gap-2 px-4 py-3 rounded-xl border transition-all duration-300 ${active ? "bg-rasp-600/10 border-rasp-500/60" : "bg-white border-pine-800/15 hover:border-moss-500/50"}`}><span className={`text-[clamp(1.5rem,3vw,2rem)] font-display font-bold ${active ? "text-rasp-600" : "text-pine-900"}`}>{n(size)}</span><span className="text-[11px] font-mono text-moss-500">L</span></button>);
                 })}</div>

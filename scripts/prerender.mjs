@@ -30,6 +30,7 @@ const ROUTES = [
   "/sadnice",
   "/subvencije",
   "/o-nama",
+  "/sertifikati-i-licence",
   "/baza-znanja",
   "/kontakt",
   "/thankyou",

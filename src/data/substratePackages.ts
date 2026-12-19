@@ -5,7 +5,7 @@
    ───────────────────────────────────────────────────────────── */
 
 import {
-  openTop7594,
+  openTop75,
   openTop10,
   openTop225,
   growBag12,
@@ -35,12 +35,12 @@ export type SubstratePackage = {
 
 export const SUBSTRATE_PACKAGES: SubstratePackage[] = [
   {
-    id: 'open-top-7.5-9.4',
-    name: 'Otvorena vreća za maline — 7,5 L / 9,4 L',
+    id: 'open-top-7.5',
+    name: 'Otvorena vreća za maline — 7,5 L',
     type: 'open-top',
-    image: openTop7594,
-    dimensions: '25×15×20 (+5 cm)',
-    volumeLiters: '±7,5 L (±9,4 L)',
+    image: openTop75,
+    dimensions: '25×15×20 cm',
+    volumeLiters: '±7,5 L',
     ph: '5.5–6.5',
     ec: '< 0.2 mS/cm',
     composition: '50% treset / 50% čips',

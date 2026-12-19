@@ -3,9 +3,9 @@ import { SUBSTRATE_CERTS } from "../../data/substrateOrigin";
 import { text as t } from "../../data/quizData";
 
 const explanations = {
-  rhp: t("Standard kvaliteta supstrata. REMMY je u registru RHP za proizvode od kokosa.", "A quality standard for growing media. RHP lists REMMY for coir products."),
-  "mps-ecas": t("Nezavisno sertifikaciono telo koje proverava usklađenost proizvodnje sa zahtevima standarda, uključujući RHP.", "An independent certification body that audits production against standards including RHP."),
-  sa8000: t("Standard za uslove rada, prava zaposlenih i bezbednost na radu u proizvodnom pogonu.", "A standard covering working conditions, workers’ rights and workplace safety at the production site."),
+  rhp: t("RHP prati kvalitet od sirovine do isporuke. Proveravaju se, između ostalog, upijanje vode, sadržaj vazduha, pH i električna provodljivost (EC). REMMY je u registru RHP za proizvode od kokosa.", "RHP covers quality from raw material to delivery, including water uptake, air content, pH and electrical conductivity (EC). RHP lists REMMY for coir products."),
+  "mps-ecas": t("Nezavisno sertifikaciono telo koje proverava usklađenost proizvodnje sa zahtevima standarda, uključujući RHP. Na sertifikatu proverite izdavaoca, pogon i rok važenja.", "An independent certification body that audits production against standards including RHP. Check the issuer, production site and expiry date on the certificate."),
+  sa8000: t("Standard za uslove rada, prava zaposlenih i bezbednost na radu u proizvodnom pogonu. Ova oznaka se odnosi na zaposlene, a kvalitet supstrata se proverava zasebno.", "A standard covering working conditions, workers’ rights and workplace safety at the production site. Substrate quality is assessed separately."),
   omri: t("Oznaka za konkretan proizvod koji je OMRI ocenio za upotrebu u organskoj proizvodnji. Pre kupovine proverite tačan naziv proizvoda i uslove primene.", "Applies to a specific product reviewed by OMRI for organic production. Check the exact product name and conditions of use before ordering."),
 };
 

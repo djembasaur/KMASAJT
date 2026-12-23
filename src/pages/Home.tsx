@@ -210,7 +210,7 @@ function DutchNursery() {
                 <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="block h-full w-full object-cover" />
               </figure>
               <figure className="relative aspect-[4/5] overflow-hidden bg-[#f0f0ed]">
-                <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="block h-full w-full object-contain" />
+                <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="block h-full w-full object-contain" style={{ backgroundColor: "#f0f0ed" }} />
               </figure>
               <figure className="relative aspect-[4/5] overflow-hidden bg-sage-100">
                 <img src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="block h-full w-full object-cover" />

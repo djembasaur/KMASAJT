@@ -33,7 +33,7 @@ export const OFFERS: {
     text: "100% kokosov supstrat bez treseta, 2× ispran i puferisan — sa stabilnim pH i EC od prvog dana.",
     bullets: ["pH 5.5–6.5 · EC < 0.2 mS/cm · bez štetnih soli", "Devet pakovanja, od 1 do 80 L", "Za maline, borovnice, jagode, povrće i cveće"],
     img: IMG.remmyLineup,
-    alt: "INSA REMMY kokosov supstrat u devet veličina",
+    alt: "INSA REMMY ACTIV+ horizontalne i otvorene vreće sa kokosovim supstratom u plasteniku",
   },
   {
     id: "podrska",

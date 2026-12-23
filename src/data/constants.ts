@@ -20,7 +20,7 @@ export const IMG = {
   dutchRaspberryPlant: img("dutch-raspberry-plant.webp"),
   dutchGreenhouseAisle: img("dutch-greenhouse-aisle.webp"),
   coirBags: img("coir-bags.webp"),
-  remmyLineup: img("insa-remmy-in-line.webp"),
+  remmyLineup: img("insa-remmy-in-line.webp?v=20261223"),
   greenhouse: img("greenhouse.webp"),
   plants: img("plants.webp"),
   berries: img("berries.webp"),

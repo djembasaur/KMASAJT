@@ -366,7 +366,7 @@ function Offers() {
                       src={o.img}
                       alt={o.alt}
                       loading="lazy"
-                      className="w-full aspect-[16/11] object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]"
+                      className={`w-full aspect-[16/11] object-cover ${o.id === "supstrat" ? "object-right" : ""} transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]`}
                     />
                     <span className="absolute top-4 left-4 bg-pine-950/85 text-honey-300 font-mono text-[10.5px] uppercase tracking-[0.2em] px-3 py-1.5">
                       {o.tag}

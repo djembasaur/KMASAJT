@@ -6,7 +6,7 @@ import transcript from "../data/b92.json";
 const t = (sr: string, en: string) => english ? en : sr;
 const lang = english ? "en" : "sr";
 // Index 0 is the full programme. Indices 1–10 match the numbered cuts.
-const videos: Record<"sr" | "en", Partial<Record<number, string>>> = {sr: {}, en: {}};
+const videos: Record<"sr" | "en", Partial<Record<number, string>>> = {sr: {0: "HuaWdkrG7V4"}, en: {0: "HuaWdkrG7V4"}};
 const placements: Partial<Record<Route, number[]>> = {
   "/": [1], "/sadnice": [2,3,10], "/supstrat": [4,6,9],
   "/baza-znanja": [5], "/sertifikati-i-licence": [2,7], "/kalkulator": [8],

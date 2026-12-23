@@ -22,6 +22,35 @@ const iconMap: Record<string, (p: { className?: string }) => React.ReactElement>
   berry: Icons.berry,
 };
 
+/* ── Diskretan okvir za fotografije i video na početnoj ───── */
+function MediaFrame({
+  children,
+  className = "",
+  compact = false,
+  side = "right",
+}: {
+  children: React.ReactNode;
+  className?: string;
+  compact?: boolean;
+  side?: "left" | "right";
+}) {
+  const offset = compact
+    ? "-top-1 -right-1 sm:-top-1.5 sm:-right-1.5"
+    : side === "left"
+      ? "-top-2 -left-2 sm:-top-3 sm:-left-3"
+      : "-top-2 -right-2 sm:-top-3 sm:-right-3";
+
+  return (
+    <div className={`relative ${className}`}>
+      <div
+        className={`pointer-events-none absolute h-full w-full border-2 border-rasp-500/40 ${offset}`}
+        aria-hidden="true"
+      />
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
 /* ── Hero ────────────────────────────────────────────────── */
 function Hero() {
   const { ref, inView } = useInView<HTMLDivElement>(0.1);
@@ -136,7 +165,7 @@ function Hero() {
                 className="absolute inset-0 bg-gradient-to-t from-pine-950/45 via-transparent to-transparent"
                 aria-hidden="true"
               />
-              <p className="absolute bottom-4 left-4 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/85">
+              <p className="absolute bottom-20 sm:bottom-16 left-4 right-4 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/85">
                 Dokazan kvalitet · Visok zdravstveni status
               </p>
             </div>
@@ -157,13 +186,13 @@ function Hero() {
               </p>
             </div>
 
-            {/* Lebdeća kartica — spec supstrata */}
-            <div className="absolute -bottom-5 right-4 sm:right-8 bg-cream border border-pine-800/12 px-5 py-3.5 shadow-xl">
+            {/* Lebdeća kartica — poreklo sadnica */}
+            <div className="absolute -bottom-5 right-4 sm:right-8 max-w-[85%] sm:max-w-none bg-cream border border-pine-800/12 px-5 py-3.5 shadow-xl">
               <p className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-moss-500">
-                Kokosov supstrat
+                Sertifikovane sadnice
               </p>
               <p className="mt-1 font-mono text-[13.5px] font-medium text-pine-900">
-                pH 5.5–6.5 · EC &lt; 0.2 mS/cm
+                Holandsko poreklo · EU sertifikat
               </p>
             </div>
           </Reveal>
@@ -190,17 +219,25 @@ function DutchNursery() {
             <Icons.arrow className="w-4.5 h-4.5 transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </Reveal>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="col-span-2"><NurseryVideo /></div>
-          <figure className="col-span-2 relative overflow-hidden bg-pine-800">
-            <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="w-full aspect-[16/8] object-cover" />
-          </figure>
-          <figure className="relative overflow-hidden bg-pine-800">
-            <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="w-full aspect-[4/3] object-cover" />
-          </figure>
-          <figure className="relative overflow-hidden bg-pine-800">
-            <img src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="w-full aspect-[4/3] object-cover" />
-          </figure>
+        <div className="grid grid-cols-2 gap-4 sm:gap-5">
+          <MediaFrame className="col-span-2" compact>
+            <NurseryVideo />
+          </MediaFrame>
+          <MediaFrame className="col-span-2" compact>
+            <figure className="relative overflow-hidden bg-pine-800">
+              <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="block w-full aspect-[16/8] object-cover" />
+            </figure>
+          </MediaFrame>
+          <MediaFrame compact>
+            <figure className="relative overflow-hidden bg-pine-800">
+              <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="block w-full aspect-[4/3] object-cover" />
+            </figure>
+          </MediaFrame>
+          <MediaFrame compact>
+            <figure className="relative overflow-hidden bg-pine-800">
+              <img src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="block w-full aspect-[4/3] object-cover" />
+            </figure>
+          </MediaFrame>
         </div>
       </div>
     </section>
@@ -361,17 +398,19 @@ function Offers() {
                   variant={flip ? "rv-right" : "rv-left"}
                   className={flip ? "lg:order-2" : ""}
                 >
-                  <div className="group relative overflow-hidden bg-pine-800">
-                    <img
-                      src={o.img}
-                      alt={o.alt}
-                      loading="lazy"
-                      className={`w-full aspect-[16/11] object-cover ${o.id === "supstrat" ? "object-right" : ""} transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]`}
-                    />
-                    <span className="absolute top-4 left-4 bg-pine-950/85 text-honey-300 font-mono text-[10.5px] uppercase tracking-[0.2em] px-3 py-1.5">
-                      {o.tag}
-                    </span>
-                  </div>
+                  <MediaFrame side={flip ? "right" : "left"}>
+                    <div className="group relative overflow-hidden bg-pine-800">
+                      <img
+                        src={o.img}
+                        alt={o.alt}
+                        loading="lazy"
+                        className={`block w-full aspect-[16/11] object-cover ${o.id === "supstrat" ? "object-right" : ""} transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]`}
+                      />
+                      <span className="absolute top-4 left-4 bg-pine-950/85 text-honey-300 font-mono text-[10.5px] uppercase tracking-[0.2em] px-3 py-1.5">
+                        {o.tag}
+                      </span>
+                    </div>
+                  </MediaFrame>
                 </Reveal>
                 <Reveal variant={flip ? "rv-left" : "rv-right"} delay={120} className={flip ? "lg:order-1" : ""}>
                   <h3 className="font-display font-bold text-pine-900 text-[clamp(1.45rem,2.4vw,2rem)] tracking-tight">

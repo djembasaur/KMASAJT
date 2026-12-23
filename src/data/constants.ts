@@ -15,7 +15,7 @@ export const IMG = {
   subvencijeDokumentacija: img("subvencije/subvencije-dokumentacija.webp"),
   subvencijeSertifikat: img("subvencije/subvencije-sertifikat.webp"),
   subvencijeRezultat: img("subvencije/subvencije-rezultat.webp"),
-  kalkulatorHero: img("subvencije/kalkulator-hero.webp"),
+  kalkulatorHero: img("insa-remmy-in-line.webp?v=20261223"),
   dutchNursery: img("dutch-nursery.webp"),
   dutchRaspberryPlant: img("dutch-raspberry-plant.webp"),
   dutchGreenhouseAisle: img("dutch-greenhouse-aisle.webp"),

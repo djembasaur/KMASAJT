@@ -41,7 +41,7 @@ export const OFFERS: {
     tag: "Znanje",
     title: "Stručna podrška",
     text: "Ne prodajemo samo robu — stojimo uz vas kroz celu sezonu.",
-    bullets: ["Planiranje proizvodnje i izbor sistema gajenja", "Određivanje gustine sadnje (3–5 sadnica po dužnom metru)", "Izrada programa fertirigacije"],
+    bullets: ["Planiranje proizvodnje i izbor sistema gajenja", "Određivanje gustine sadnje (2–3 sadnice po dužnom metru)", "Izrada programa fertirigacije"],
     img: IMG.greenhouse,
     alt: "Moderna plastenička proizvodnja maline",
   },

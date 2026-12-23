@@ -46,11 +46,11 @@ export const ARTICLES: Article[] = [
   },
   {
     cat: "Zasadi",
-    title: "Gustina sadnje 3–5 sadnica po dužnom metru i izbor sistema gajenja",
+    title: "Gustina sadnje 2–3 sadnice po dužnom metru i izbor sistema gajenja",
     mins: 5,
     excerpt: "Gustina sadnje nije univerzalna brojka — izvodi se iz sorte, sistema gajenja i vaših uslova.",
     body: [
-      "U intenzivnim sistemima najčešće se planira 3–5 sadnica po dužnom metru. Tačan broj zavisi od sorte, načina uzgoja (plastenik, protivgradna zaštita, otvoreno polje) i mehanizacije koju koristite.",
+      "U intenzivnim sistemima najčešće se planira 2–3 sadnice po dužnom metru. Tačan broj zavisi od sorte, načina uzgoja (plastenik, protivgradna zaštita, otvoreno polje) i mehanizacije koju koristite.",
       "Greška u gustini se plaća godinama: previše gusto — slabija provetrenost i sitniji plod; previše retko — neiskorišćen kapacitet prostora i opreme. Zato planiranje zasada počinje od vaših uslova, a ne od šablona.",
       "Uz sadnice i supstrat dobijate konsultacije: zajedno biramo sistem gajenja i određujemo gustinu sadnje, pa zasad od prvog dana radi punim kapacitetom.",
     ],

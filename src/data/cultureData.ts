@@ -71,7 +71,10 @@ export function getAllCultureSlugs(): CultureSlug[] {
 }
 
 export function getCulturePackages(slug: CultureSlug) {
-  return getPackagesForCulture(slug);
+  const packages = getPackagesForCulture(slug);
+  // Keep the established larger open-top format as the first option for blueberries.
+  if (slug === 'borovnica') packages.sort((a,b) => Number(b.id === 'open-top-22.5') - Number(a.id === 'open-top-22.5'));
+  return packages;
 }
 
 export function getCultureMixTypes(slug: CultureSlug): CultureMixType[] {

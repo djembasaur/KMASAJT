@@ -178,7 +178,7 @@ export default function Kalkulator() {
                 <label className="block font-medium">{T("density")}
                   <input type="text" inputMode="decimal" value={densityRaw} onChange={e => setDensity(e.target.value)} aria-label={T("density")} className="field mt-2" />
                 </label>
-                {(cultureKey === "malina" || cultureKey === "kupina") && <p className="mt-2 text-sm">{english ? "Aim for 3–5 plants per linear metre of row. Divide the total plant count by the area in m² for this calculator." : "Idealno je 3–5 sadnica po dužnom metru reda. Za ovaj kalkulator podelite ukupan broj sadnica površinom u m²."}</p>}
+                {(cultureKey === "malina" || cultureKey === "kupina") && <p className="mt-2 text-sm">{english ? "Aim for 2–3 plants per linear metre of row. Multiply the total row length in metres by 2–3 to estimate the plant count, then divide by the area in m² to enter the density in this calculator." : "Idealno je 2–3 sadnice po dužnom metru reda. Ukupnu dužinu redova u metrima pomnožite sa 2–3 za procenu broja sadnica, a zatim taj broj podelite površinom u m² da dobijete gustinu za ovaj kalkulator."}</p>}
                 <p className="mt-2 text-sm">{english ? "Use your planned density. For example, 1,500 plants on 1,000 m² means 1.5 plants/m²." : "Koristite gustinu iz svog plana. Na primer, za 1.500 sadnica na 1.000 m² unesite 1,5."}</p>
               </div>
               <div>

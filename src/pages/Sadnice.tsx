@@ -224,7 +224,7 @@ function Density() {
         </div>
         <div className="mt-10 bg-honey-100 p-6 sm:p-8">
           <h3 className="font-display font-bold text-xl text-pine-950">{t("Kako da izračunate gustinu sadnje?", "How do you calculate planting density?")}</h3>
-          <p className="mt-3 mb-5 max-w-3xl leading-relaxed">{t("Idealno je 3–5 sadnica po dužnom metru reda. Za gustinu po m² podelite broj sadnica površinom zasada u kvadratnim metrima. Na primer, ako na 1.000 m² rasporedite 1.500 vreća sa po jednom sadnicom, gustina je 1,5 biljaka po m². Za savet o razmaku pošaljite nam sortu, dužinu redova i razmak između njih.", "Aim for 3–5 plants per linear metre of row. For density per m², divide the plant count by the planting area in square metres. For example, 1,500 bags with one plant each on 1,000 m² give 1.5 plants per m². For spacing advice, tell us the variety, row length and distance between rows.")}</p>
+          <p className="mt-3 mb-5 max-w-3xl leading-relaxed">{t("Idealno je 2–3 sadnice po dužnom metru reda. Za gustinu po m² podelite broj sadnica površinom zasada u kvadratnim metrima. Na primer, ako na 1.000 m² rasporedite 1.500 vreća sa po jednom sadnicom, gustina je 1,5 biljaka po m². Za savet o razmaku pošaljite nam sortu, dužinu redova i razmak između njih.", "Aim for 2–3 plants per linear metre of row. For density per m², divide the plant count by the planting area in square metres. For example, 1,500 bags with one plant each on 1,000 m² give 1.5 plants per m². For spacing advice, tell us the variety, row length and distance between rows.")}</p>
           <CTA id="cta-sadnice-gustina" href="#upit" variant="btn-pine">{t("Pitajte nas za razmak sadnje", "Ask about plant spacing")}</CTA>
         </div>
       </div>

@@ -22,31 +22,14 @@ const iconMap: Record<string, (p: { className?: string }) => React.ReactElement>
   berry: Icons.berry,
 };
 
-/* ── Diskretan okvir za fotografije i video na početnoj ───── */
-function MediaFrame({
-  children,
-  className = "",
-  compact = false,
-  side = "right",
-}: {
+/* ── Uramljena medijska celina ──────────────────────────── */
+function MediaFrame({ children, className = "" }: {
   children: React.ReactNode;
   className?: string;
-  compact?: boolean;
-  side?: "left" | "right";
 }) {
-  const offset = compact
-    ? "-top-1 -right-1 sm:-top-1.5 sm:-right-1.5"
-    : side === "left"
-      ? "-top-2 -left-2 sm:-top-3 sm:-left-3"
-      : "-top-2 -right-2 sm:-top-3 sm:-right-3";
-
   return (
-    <div className={`relative ${className}`}>
-      <div
-        className={`pointer-events-none absolute h-full w-full border-2 border-rasp-500/40 ${offset}`}
-        aria-hidden="true"
-      />
-      <div className="relative">{children}</div>
+    <div className={`relative border-2 border-pine-800/70 bg-cream p-2 sm:p-3 shadow-[0_16px_36px_-24px_rgba(18,37,26,0.48)] ${className}`}>
+      {children}
     </div>
   );
 }
@@ -219,26 +202,22 @@ function DutchNursery() {
             <Icons.arrow className="w-4.5 h-4.5 transition-transform duration-300 group-hover:translate-x-1.5" />
           </Link>
         </Reveal>
-        <div className="grid grid-cols-2 gap-4 sm:gap-5">
-          <MediaFrame className="col-span-2" compact>
+        <MediaFrame className="home-nursery-gallery">
+          <div className="grid gap-2 sm:gap-2.5">
             <NurseryVideo />
-          </MediaFrame>
-          <MediaFrame className="col-span-2" compact>
-            <figure className="relative overflow-hidden bg-pine-800">
-              <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="block w-full aspect-[16/8] object-cover" />
-            </figure>
-          </MediaFrame>
-          <MediaFrame compact>
-            <figure className="relative overflow-hidden bg-pine-800">
-              <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="block w-full aspect-[4/3] object-cover" />
-            </figure>
-          </MediaFrame>
-          <MediaFrame compact>
-            <figure className="relative overflow-hidden bg-pine-800">
-              <img src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="block w-full aspect-[4/3] object-cover" />
-            </figure>
-          </MediaFrame>
-        </div>
+            <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+              <figure className="relative aspect-[4/5] overflow-hidden bg-sage-100">
+                <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="block h-full w-full object-cover" />
+              </figure>
+              <figure className="relative aspect-[4/5] overflow-hidden bg-[#f0f0ed]">
+                <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="block h-full w-full object-contain" />
+              </figure>
+              <figure className="relative aspect-[4/5] overflow-hidden bg-sage-100">
+                <img src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="block h-full w-full object-cover" />
+              </figure>
+            </div>
+          </div>
+        </MediaFrame>
       </div>
     </section>
   );
@@ -392,19 +371,19 @@ function Offers() {
             return (
               <div
                 key={o.id}
-                className={`grid lg:grid-cols-2 gap-8 lg:gap-14 items-center`}
+                className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center"
               >
                 <Reveal
                   variant={flip ? "rv-right" : "rv-left"}
                   className={flip ? "lg:order-2" : ""}
                 >
-                  <MediaFrame side={flip ? "right" : "left"}>
+                  <MediaFrame className="home-offer-frame">
                     <div className="group relative overflow-hidden bg-pine-800">
                       <img
                         src={o.img}
                         alt={o.alt}
                         loading="lazy"
-                        className={`block w-full aspect-[16/11] object-cover ${o.id === "supstrat" ? "object-right" : ""} transition-transform duration-[1600ms] ease-out group-hover:scale-[1.07]`}
+                        className={`block w-full aspect-[16/11] object-cover ${o.id === "supstrat" ? "object-right" : ""} transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]`}
                       />
                       <span className="absolute top-4 left-4 bg-pine-950/85 text-honey-300 font-mono text-[10.5px] uppercase tracking-[0.2em] px-3 py-1.5">
                         {o.tag}

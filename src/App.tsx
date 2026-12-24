@@ -136,7 +136,16 @@ export default function App() {
     const image = new URL(imagePath, canonical).href;
 
     document.title = title;
-    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonical);
+    let canonicalLink = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement("link");
+      canonicalLink.rel = "canonical";
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.href = canonical;
+    document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]').forEach((link) => {
+      if (link !== canonicalLink) link.remove();
+    });
 
     const localPath = route === "/" ? "/" : route + "/";
     for (const lang of ["sr", "en", "x-default"]) {

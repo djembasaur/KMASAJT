@@ -144,7 +144,9 @@ async function main() {
       );
 
       const expected = new URL(route.endsWith("/") ? route : route + "/", "https://www.insakma.com").href;
-      const canonical = await page.$eval('link[rel="canonical"]', link => link.href);
+      const canonicals = await page.$$eval('link[rel="canonical"]', links => links.map(link => link.href));
+      if (canonicals.length !== 1) throw new Error(`Expected one canonical on ${route}, found ${canonicals.length}`);
+      const canonical = canonicals[0];
       if (canonical !== expected) throw new Error(`Incorrect canonical on ${route}: ${canonical}`);
       const html = await page.content();
 

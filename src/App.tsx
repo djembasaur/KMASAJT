@@ -112,6 +112,20 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.lang = english ? "en" : "sr";
+    // ThankYou must not leave a noindex directive behind when the SPA
+    // navigates to another route. This also keeps prerendered snapshots
+    // from inheriting the thank-you page's robots policy.
+    let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    if (route === "/thankyou") {
+      if (!robots) {
+        robots = document.createElement("meta");
+        robots.name = "robots";
+        document.head.appendChild(robots);
+      }
+      robots.content = "noindex, nofollow";
+    } else {
+      robots?.remove();
+    }
     const copy = SEARCH_COPY[route];
     const title = copy ? copy[english ? 2 : 0] : translate(TITLES[route]);
     const description = copy ? copy[english ? 3 : 1] : translate(DESCRIPTIONS[route]);

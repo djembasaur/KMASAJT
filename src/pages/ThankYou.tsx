@@ -1,21 +1,8 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { CONTACT } from "../data";
 import { Icons, Kicker, Reveal } from "../lib/ui";
 
 export default function ThankYou() {
-  useEffect(() => {
-    let meta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.name = "robots";
-      document.head.appendChild(meta);
-    }
-    meta.content = "noindex, nofollow";
-    return () => {
-      // Optionally remove on unmount, but keep for prerendering
-    };
-  }, []);
-
   return (
     <section className="relative overflow-hidden min-h-[calc(100vh-76px)] flex items-center justify-center px-4 sm:px-6 py-14 lg:py-20">
         <div className="absolute inset-0 field-rows opacity-60" aria-hidden="true" />

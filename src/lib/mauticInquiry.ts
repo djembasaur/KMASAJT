@@ -1,5 +1,30 @@
 const origin = "https://app.insakma.rs";
 
+
+// Report only confirmed submissions. Never transmit contact fields, quiz answers,
+// or Mautic attempt IDs to Google. Quiz completion is not a second lead.
+function reportConfirmedSubmission(formId: 1 | 2, data: FormData): Promise<void> {
+  const tag = window.gtag;
+  if (typeof tag !== "function") return Promise.resolve();
+  const quizCompleted = formId === 2 &&
+    String(data.get("mauticform[poruka__your_message]") ?? "").startsWith("Kviz za supstrat — završen");
+  const event = quizCompleted ? "quiz_completed" : "generate_lead";
+  const leadType = formId === 1 ? "inquiry" : "substrate_quiz";
+  return new Promise<void>((resolve) => {
+    // Do not delay the successful form or navigation for an unavailable tag.
+    const timeout = window.setTimeout(resolve, 800);
+    const done = () => { window.clearTimeout(timeout); resolve(); };
+    try {
+      tag("event", event, {
+        send_to: "G-VQRLBNZXLL",
+        lead_type: leadType,
+        event_callback: done,
+        event_timeout: 700,
+      });
+    } catch { done(); }
+  });
+}
+
 export function submitToMautic(data: FormData, returnPath: string, formId: 1 | 2 = 1): Promise<void> {
   const formName = formId === 1 ? "formazaupit" : "formazakviz";
   data.delete("_honey");
@@ -45,7 +70,9 @@ export function submitToMautic(data: FormData, returnPath: string, formId: 1 | 2
       }
       if (response?.formName !== formName) return;
       cleanup();
-      if (response.success === 1 || response.success === true) resolve();
+      if (response.success === 1 || response.success === true) {
+        void reportConfirmedSubmission(formId, data).then(resolve, resolve);
+      }
       else reject(new Error("Mautic rejected inquiry"));
     }
 

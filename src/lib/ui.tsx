@@ -23,7 +23,8 @@ export function useInView<T extends HTMLElement>(threshold = 0.18, once = true) 
   const [inView, setInView] = useState(false);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    // Keep the snapshot in the same initial state as the hydrating client.
+    if (!el || "__KMA_PRERENDER__" in window) return;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
@@ -424,7 +425,7 @@ export const Icons = {
 export function LogoMark({ className = "w-9 h-9" }: IP) {
   return (
     <img
-      src={`${BASE}logo-leaf.png`}
+      src={`${BASE}logo-small.webp`}
       alt="Logotip INSA KMA Fields"
       className={`${className} object-contain`}
       style={{ backgroundColor: "transparent" }}

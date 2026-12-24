@@ -27,11 +27,12 @@
   <script type="module" src="/src/main.tsx"></script>
   <script>
     (function(w,d,t,u,n,a,m){w['MauticTrackingObject']=n;
+        if (w.__KMA_PRERENDER__) return;
         w[n]=w[n]||function(){(w[n].q=w[n].q||[]).push(arguments)},a=d.createElement(t),
-        m=d.getElementsByTagName(t)[0];a.async=1;a.src=u;m.parentNode.insertBefore(a,m)
+        m=d.getElementsByTagName(t)[0];a.async=1;a.src=u;setTimeout(function () { m.parentNode.insertBefore(a,m); }, 1200);
     })(window,document,'script','https://app.insakma.rs/mtc.js','mt');
 
-    mt('send', 'pageview');
+    if (!window.__KMA_PRERENDER__) mt('send', 'pageview');
   </script>
   <script>
     (function () {
@@ -69,7 +70,9 @@
       chat.src = "https://embed.tawk.to/6b261f324a29b143b5fd1686/1ka6ejnsc";
       chat.charset = "UTF-8";
       chat.crossOrigin = "anonymous";
-      document.head.appendChild(chat);
+      window.addEventListener("load", function () {
+        setTimeout(function () { document.head.appendChild(chat); }, 1200);
+      }, { once: true });
     })();
   </script>
 </body>

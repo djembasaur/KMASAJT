@@ -4,16 +4,12 @@ import tailwindcss from "@tailwindcss/vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
 export default defineConfig({
-  // viteSingleFile inlines the entire JS bundle and the compiled CSS
-  // (Tailwind included) directly into dist/index.html. There are no
-  // external .css/.js asset URLs left to 404 — the "unstyled page"
-  // failure mode becomes impossible. Images from public/ remain separate
-  // files and keep working via absolute root paths.
+  // Keep styles inline and let browsers cache the module across pages.
   resolve: { alias: { "site-i18n/jsx-dev-runtime": "./src/i18n/jsx-dev-runtime.ts", "site-i18n/jsx-runtime": "./src/i18n/jsx-runtime.ts" } },
   plugins: [
     react({ jsxImportSource: "site-i18n" }), tailwindcss(),
-    viteSingleFile({ overrideConfig: { base: "/" } }),
-    // Share product photographs across prerendered pages, keeping CSS and JS inline.
+    viteSingleFile({ inlinePattern: ["**/*.css"], overrideConfig: { base: "/" } }),
+    // Share product photographs across prerendered pages, keeping CSS inline.
     { name: "shared-images", enforce: "post", config: () => ({ build: { assetsInlineLimit: 4096 } }) },
   ],
   // Fixed to "/" unconditionally. The site has a permanent custom domain

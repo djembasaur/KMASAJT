@@ -1,4 +1,5 @@
 import { NewsPreview } from "./News";
+import DeferredImage from "../components/DeferredImage";
 import NurseryVideo from "../components/NurseryVideo";
 import React from "react";
 import { MauticInquiryForm } from "../components/MauticInquiryForm";
@@ -61,7 +62,7 @@ function Hero() {
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:pt-20 lg:pb-24 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* Levo — poruka */}
-        <div className="lg:col-span-6">
+        <div className="hero-copy lg:col-span-6">
           <Reveal>
             <Kicker>Uvozne sadnice maline · Kokosov supstrat</Kicker>
           </Reveal>
@@ -140,7 +141,7 @@ function Hero() {
                 src={IMG.hero}
                 alt="Ubrane maline u profesionalnom zasadu INSA KMA Fields"
                 loading="eager"
-                fetchPriority="high"
+                fetchPriority="low"
                 width={1200}
                 height={960}
                 className="w-full h-full object-cover animate-kenburns"
@@ -208,13 +209,13 @@ function DutchNursery() {
             <NurseryVideo />
             <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
               <figure className="relative aspect-[4/5] overflow-hidden bg-sage-100">
-                <img src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="block h-full w-full object-cover" />
+                <DeferredImage src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="block h-full w-full object-cover" />
               </figure>
               <figure className="relative aspect-[4/5] overflow-hidden bg-[#f0f0ed]">
-                <img src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="block h-full w-full object-contain" style={{ backgroundColor: "#f0f0ed" }} />
+                <DeferredImage src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="block h-full w-full object-contain" style={{ backgroundColor: "#f0f0ed" }} />
               </figure>
               <figure className="relative aspect-[4/5] overflow-hidden bg-sage-100">
-                <img src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="block h-full w-full object-cover" />
+                <DeferredImage src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="block h-full w-full object-cover" />
               </figure>
             </div>
           </div>
@@ -323,7 +324,7 @@ function Quality() {
         <Reveal variant="rv-scale" delay={200} className="relative">
           <div className="absolute -bottom-4 -left-4 w-full h-full border-2 border-moss-500/35" aria-hidden="true" />
           <figure className="relative overflow-hidden bg-pine-800">
-            <img
+            <DeferredImage
               src={IMG.sadnice}
               alt="Mlade sertifikovane sadnice maline u proizvodnji"
               loading="lazy"
@@ -380,7 +381,7 @@ function Offers({ supportOnly = false }: { supportOnly?: boolean }) {
                 >
                   <MediaFrame className="home-offer-frame">
                     <div className="group relative overflow-hidden bg-pine-800">
-                      <img
+                      <DeferredImage
                         src={o.img}
                         alt={o.alt}
                         loading="lazy"
@@ -650,7 +651,7 @@ function Gallery() {
         <div className="marquee-track gap-5 px-4">
           {row.map((g, i) => (
             <figure key={i} className="group relative w-[240px] sm:w-[300px] shrink-0 overflow-hidden bg-pine-800">
-              <img
+              <DeferredImage
                 src={g.src}
                 alt={g.alt}
                 loading="lazy"

@@ -129,6 +129,24 @@ img {
   transform: none;
 }
 
+/* Start the first screen from the HTML, before React attaches observers. */
+@media (width < 64rem) and (prefers-reduced-motion: no-preference) {
+  .hero-copy .lm > span {
+    animation: hero-line 1s cubic-bezier(0.22, 1, 0.36, 1) var(--lm-delay, 0ms) both;
+  }
+  .hero-copy > .rv {
+    animation: hero-copy-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0ms) both;
+  }
+}
+@keyframes hero-line {
+  from { transform: translateY(115%); }
+  to { transform: none; }
+}
+@keyframes hero-copy-in {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: none; }
+}
+
 /* Maskirani naslovi — red po red izranja */
 .lm {
   display: block;

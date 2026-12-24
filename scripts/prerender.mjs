@@ -1,6 +1,6 @@
 // Prerendering: posle "npm run build", posetimo svaku rutu headless
 // browser-om i sačuvamo renderovani HTML kao statičan fajl. Pravi
-// posetioci i dalje dobijaju potpuno isti React sajt (inline <script>
+// posetioci i dalje dobijaju potpuno isti React sajt (<script>
 // iz vite-plugin-singlefile ostaje u snapshotu i normalno se izvrši) —
 // crawleri koji ne izvršavaju JS sada odmah vide pun tekst u sirovom
 // HTML-u.
@@ -133,7 +133,9 @@ async function main() {
 
   try {
     const page = await browser.newPage();
-    await page.evaluateOnNewDocument(() => { window.__KMA_PRERENDER__ = true; });
+    await page.evaluateOnNewDocument(() => {
+      window.__KMA_PRERENDER__ = true;
+    });
     await page.setRequestInterception(true);
     page.on("request", request => {
       const local = request.url().startsWith(`http://localhost:${PORT}/`) || request.url().startsWith("data:");
@@ -141,7 +143,8 @@ async function main() {
     });
 
     const englishRoutes = ROUTES.map(route => route === "/" ? "/en/" : "/en" + route);
-    for (const route of [...ROUTES, ...englishRoutes]) {
+    // Keep the unrendered fallback intact until all other routes are saved.
+    for (const route of [...ROUTES.filter(route => route !== "/"), ...englishRoutes, "/"]) {
       const url = `http://localhost:${PORT}${route}`;
       console.log(`Prerendering ${route}...`);
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -155,6 +158,25 @@ async function main() {
       if (canonicals.length !== 1) throw new Error(`Expected one canonical on ${route}, found ${canonicals.length}`);
       const canonical = canonicals[0];
       if (canonical !== expected) throw new Error(`Incorrect canonical on ${route}: ${canonical}`);
+      if (route === "/" || route === "/en/") {
+        await page.evaluate(() => {
+          // Only desktop shows the photograph above the fold.
+          const hero = document.querySelector("main section img");
+          if (hero) {
+            const link = document.createElement("link");
+            Object.assign(link, { rel: "preload", as: "image", href: hero.getAttribute("src"),
+              media: "(min-width: 64rem)", fetchPriority: "high" });
+            document.head.appendChild(link);
+          }
+          // Keep adjacent React text nodes distinct when the browser parses the snapshot.
+          const walker = document.createTreeWalker(document.getElementById("root"), NodeFilter.SHOW_TEXT);
+          while (walker.nextNode()) {
+            const node = walker.currentNode;
+            if (node.previousSibling?.nodeType === Node.TEXT_NODE) node.before(document.createComment(" "));
+          }
+
+        });
+      }
       const html = await page.content();
 
       const outPath =

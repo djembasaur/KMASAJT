@@ -1,3 +1,4 @@
+import { NewsPreview } from "./News";
 /* ─────────────────────────────────────────────────────────────
    INSA REMMY — Supstrat glavna stranica (kompletan redizajn)
    Sastavljen od modularnih komponenti sekcija
@@ -65,6 +66,7 @@ export default function Supstrat() {
       <GrowingGuide />
       <OriginCerts />
       <FAQ />
+      <NewsPreview related="/supstrat" />
       <CropCTA product={product} />
     </>
   );

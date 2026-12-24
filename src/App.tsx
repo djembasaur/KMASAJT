@@ -1,3 +1,5 @@
+import NewsPage from "./pages/News";
+import { findNews, local } from "./data/news";
 import Intervjui, { InterviewClips } from "./pages/Intervjui";
 import Sertifikati from "./pages/Sertifikati";
 import { english, translate } from "./i18n/language";
@@ -48,13 +50,14 @@ const DESCRIPTIONS: Record<Route, string> = {
   "/sadnice": "EU-sertifikovane sadnice maline Enrosadira i Ofelia iz rasadnika Holandije — dokumentovano poreklo i ograničene godišnje rezervacije.",
   "/subvencije": "Uporedite nacionalne podsticaje i IPARD III za novi malinjak. Proverite gustinu sadnje, rokove i dokumentaciju za sadnice i supstrat.",
   "/o-nama": "INSA KMA Fields — partner u proizvodnji maline: uvoz sertifikovanih sadnica i kokosovog supstrata uz stručnu podršku od planiranja zasada do berbe i subvencija.",
-  "/baza-znanja": "Praktični vodič za proizvođače maline: gustina sadnje, fertirigacija, izbor supstrata i postupak za subvencije 40–70% za sertifikovan sadni materijal.",
+  "/baza-znanja": "Praktični vodič za proizvođače: izbor sadnica i supstrata, kalkulacije, dokumentacija i uslovi podsticaja.",
   "/kontakt": "Zatražite ponudu za sadnice maline i kokosov supstrat — pozovite 064 8648 522 ili pišite na sandra.capin@insakma.com. Dostava širom Srbije, stručna podrška.",
   "/kalkulator": "Izračunajte koliko sertifikovanih sadnica i INSA REMMY kokosovog supstrata treba za vaš zasad — RHP sertifikat, pH 5.5–6.5, EC < 0.2 mS/cm, holandsko poreklo sadnica i agronomska podrška. Subvencije 40–70%.",
   "/thankyou": "Vaš upit je primljen. Naš tim će vas kontaktirati u najkraćem roku. Kontakt: 064 8648 522 / sandra.capin@insakma.com. Pratite nas na YouTube, Instagram i Facebook.",
 } as Record<Route, string>;
 
 const SEARCH_COPY: Partial<Record<Route, [string, string, string, string]>> = {
+  "/baza-znanja": ["Baza znanja | INSA KMA Fields", "Praktični vodič za proizvođače: izbor sadnica i supstrata, kalkulacije, dokumentacija i uslovi podsticaja.", "Knowledge base | INSA KMA Fields", "Practical grower guide: plants, coco coir, calculations, documents and grant requirements."],
   "/intervjui": [
     "Intervjui | INSA KMA Fields na TV B92", "Sandra Ćapin u emisiji Plodno i rodno o uzgoju maline u Mačvanskom Prnjavoru, izboru sadnica i kokosovom supstratu.",
     "Interviews | INSA KMA Fields on B92 TV", "Sandra Ćapin discusses raspberry production in Mačvanski Prnjavor, planting material and growing in coir on B92 TV.",
@@ -103,7 +106,8 @@ const PAGES: Record<Route, React.ComponentType> = {
 
 export default function App() {
   const route = useRoute();
-  const Page = PAGES[route];
+  const article = findNews(route);
+  const Page = route === "/aktuelnosti" || article ? NewsPage : PAGES[route];
   React.useEffect(() => {
     const anchor = location.hash.slice(1);
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
@@ -126,12 +130,12 @@ export default function App() {
     } else {
       robots?.remove();
     }
-    const copy = SEARCH_COPY[route];
-    const title = copy ? copy[english ? 2 : 0] : translate(TITLES[route]);
-    const description = copy ? copy[english ? 3 : 1] : translate(DESCRIPTIONS[route]);
+    const copy = route === "/aktuelnosti" ? ["Aktuelnosti i stručni saveti | INSA KMA Fields", "Vesti iz proizvodnje i praktični saveti o sadnicama maline i kokosovom supstratu.", "News & Insights | INSA KMA Fields", "Production updates and practical advice on raspberry plants and coco coir."] : SEARCH_COPY[route];
+    const title = article ? local(article.title) + " | INSA KMA Fields" : copy ? copy[english ? 2 : 0] : translate(TITLES[route]);
+    const description = article ? local(article.description) : copy ? copy[english ? 3 : 1] : translate(DESCRIPTIONS[route]);
     const canonical = new URL((english ? "/en" : "") + (route === "/" ? route : `${route}/`), "https://www.insakma.com").href;
     const crop = CROPS.find(({ to }) => to === route);
-    const imagePath = crop?.img ??
+    const imagePath = article?.image ?? crop?.img ??
       (route === "/supstrat" ? IMG.remmyLineup : route === "/sadnice" ? IMG.sadnice : IMG.hero);
     const image = new URL(imagePath, canonical).href;
 
@@ -174,6 +178,20 @@ export default function App() {
       document.querySelector(`meta[${attribute}]`)?.setAttribute("content", content);
     }
 
+    document.head.querySelector("#news-schema")?.remove();
+    document.querySelector('meta[property="og:type"]')?.setAttribute("content", article ? "article" : "website");
+    if (article) {
+      const schema = document.createElement("script");
+      schema.id = "news-schema";
+      schema.type = "application/ld+json";
+      const base = "https://www.insakma.com" + (english ? "/en" : "");
+      schema.textContent = JSON.stringify({"@context":"https://schema.org","@graph":[
+        {"@type":"Article",headline:local(article.title),description:local(article.description),image:[image],datePublished:article.date,inLanguage:english?"en":"sr",author:{"@type":"Organization",name:"INSA KMA FIELDS",url:"https://www.insakma.com/"},publisher:{"@type":"Organization",name:"INSA KMA FIELDS"},mainEntityOfPage:canonical},
+        {"@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:english?"Home":"Početna",item:base+"/"},{"@type":"ListItem",position:2,name:english?"News & Insights":"Aktuelnosti",item:base+"/aktuelnosti/"},{"@type":"ListItem",position:3,name:local(article.title),item:canonical}]}
+      ]});
+      document.head.appendChild(schema);
+    }
+
     // GA4 — gtag config koristi send_page_view: false, pa čak i prvi
     // page_view (inicijalni load) mora ručno da se pošalje ovde.
     if (typeof window.gtag === "function") {
@@ -195,7 +213,7 @@ export default function App() {
     // Signal za scripts/prerender.mjs: React je izrenderovao trenutnu
     // rutu, headless browser može da sačuva page.content() kao snapshot.
     document.documentElement.dataset.prerenderReady = "true";
-  }, [route]);
+  }, [route, article]);
 
   return (
     <div className="min-h-screen flex flex-col">

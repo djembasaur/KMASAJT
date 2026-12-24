@@ -1,3 +1,4 @@
+import { NewsPreview } from "./News";
 import NurseryVideo from "../components/NurseryVideo";
 import React from "react";
 import { MauticInquiryForm } from "../components/MauticInquiryForm";
@@ -758,6 +759,7 @@ export default function Home() {
       <Quality />
       <Offers />
       <Varieties />
+      <NewsPreview />
       <Subsidies />
       <Results />
       <Partnership />

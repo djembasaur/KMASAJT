@@ -1,3 +1,6 @@
+import { knowledgeGroups } from "../data/knowledgeFaq";
+import { english } from "../i18n/language";
+import { Link, type Route } from "../lib/router";
 import { translate } from "../i18n/language";
 import React, { useMemo, useState } from "react";
 import { ARTICLES, CONTACT, type Article } from "../data";
@@ -136,6 +139,20 @@ export default function BazaZnanja() {
           ))}
         </div>
 
+        <section className="mt-14" aria-labelledby="practical-faq">
+          <Kicker>{english ? "Practical questions" : "Praktična pitanja"}</Kicker>
+          <h2 id="practical-faq" className="mt-4 font-display font-black text-pine-900 text-3xl">{english ? "Knowledge base: answers before you plan and order" : "Baza znanja: odgovori pre planiranja i nabavke"}</h2>
+          <p className="mt-3 text-ink/75">{english ? "Check documents, calculations, packaging and grant requirements before making decisions." : "Proverite dokumentaciju, kalkulacije, pakovanja i uslove podsticaja pre donošenja odluka."}</p>
+          <div className="mt-8 grid lg:grid-cols-2 gap-6 items-start">
+            {knowledgeGroups.map(group => <section key={group.title[0]} className="bg-white border border-pine-800/15 p-5 sm:p-6">
+              <h3 className="font-display font-bold text-xl text-pine-900">{group.title[english ? 1 : 0]}</h3>
+              <div className="mt-4 divide-y divide-pine-800/10">
+                {group.entries.map(entry => <details key={entry[0]} className="py-3"><summary className="cursor-pointer font-semibold text-pine-800">{entry[english ? 2 : 0]}</summary><p className="mt-3 text-sm leading-relaxed text-ink/75">{entry[english ? 3 : 1]}</p></details>)}
+              </div>
+              <Link to={group.related as Route} className="mt-4 block text-pine-800 font-semibold underline underline-offset-4">{({"/sertifikati-i-licence":english?"Certificates and licences":"Sertifikati i licence","/kalkulator":english?"Calculator":"Kalkulator","/supstrat":english?"Coir catalogue":"Katalog supstrata","/subvencije":english?"Grants and IPARD":"Subvencije i IPARD"} as Record<string,string>)[group.related]} →</Link>
+            </section>)}
+          </div>
+        </section>
         <Reveal delay={100}>
           <div className="mt-14 bg-pine-950 dark-rows text-cream px-6 sm:px-10 py-10 grid lg:grid-cols-[1fr_auto] gap-8 items-center">
             <div>

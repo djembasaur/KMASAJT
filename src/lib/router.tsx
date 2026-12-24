@@ -1,3 +1,4 @@
+import news from "../data/news.json";
 import { english } from "../i18n/language";
 import React, { useEffect, useState, useCallback } from "react";
 
@@ -32,7 +33,9 @@ export type Route =
   | "/intervjui"
   | "/baza-znanja"
   | "/kontakt"
-  | "/thankyou";
+  | "/thankyou"
+  | "/aktuelnosti"
+  | `/aktuelnosti/${string}`;
 
 export const ROUTES: Route[] = [
   "/",
@@ -55,6 +58,8 @@ export const ROUTES: Route[] = [
   "/baza-znanja",
   "/kontakt",
   "/thankyou",
+  "/aktuelnosti",
+  ...news.map(a => (`/aktuelnosti/${a.slug}`) as Route),
 ];
 
 /* BASE_URL je "./" lokalno (dev/build) ili "/" na GitHub Actions/custom

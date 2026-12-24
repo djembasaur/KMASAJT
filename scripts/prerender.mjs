@@ -35,7 +35,14 @@ const ROUTES = [
   "/baza-znanja",
   "/kontakt",
   "/thankyou",
+  "/aktuelnosti",
+  ...JSON.parse(fs.readFileSync(path.join(__dirname, "../src/data/news.json"), "utf8")).map(a => "/aktuelnosti/" + a.slug),
 ];
+
+// Existing canonical URLs remain unchanged; news entries are generated from the catalogue.
+const sitemap = fs.readFileSync(path.join(__dirname, "../public/sitemap.xml"), "utf8");
+const newsUrls = ROUTES.filter(r => r.startsWith("/aktuelnosti")).flatMap(r => [r, "/en" + r]);
+fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemap.replace("</urlset>", newsUrls.map(r => `  <url><loc>https://www.insakma.com${r}/</loc></url>`).join("\n") + "\n</urlset>"));
 
 const MIME_TYPES = {
   ".html": "text/html; charset=utf-8",

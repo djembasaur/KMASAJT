@@ -1,3 +1,4 @@
+import { NewsPreview } from "./News";
 import NurseryVideo from "../components/NurseryVideo";
 import Ofelia from "../components/Ofelia";
 import { english } from "../i18n/language";
@@ -370,6 +371,7 @@ export default function Sadnice() {
       <Density />
       <Faq />
       <CalculatorCTA />
+      <NewsPreview related="/sadnice" />
       <FinalCTA idPrefix="sadnice" />
     </>
   );

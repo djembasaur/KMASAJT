@@ -57,13 +57,13 @@ export const ARTICLES: Article[] = [
   },
   {
     cat: "Subvencije",
-    title: "Subvencije 40–70% za sertifikovan sadni materijal: šta treba da znate",
+    title: "Subvencije za sertifikovan sadni materijal: šta treba da znate",
     mins: 4,
-    excerpt: "Svi nosioci registrovanog poljoprivrednog gazdinstva (RPG) imaju pravo na subvencije za sertifikovan sadni materijal.",
+    excerpt: "Pravo na podsticaj zavisi od aktuelnog javnog poziva i ispunjenosti njegovih uslova.",
     body: [
-      "Država podstiče podizanje zasada iz proverenog materijala — povraćaj ide od 40 do 70% investicije u sertifikovane sadnice. Uslov je registrovano poljoprivredno gazdinstvo (RPG).",
-      "Dokumentacija je obezbeđena: sertifikati i prateća dokumentacija idu uz sadnice, bez dodatnog usklađivanja. Pomažemo i pri pripremi i realizaciji zahteva, tako da subvencija bude deo kalkulacije, a ne naknadna nepoznanica.",
-      "Savet: subvencije se planiraju unapred, kao i sam sadni materijal koji se rezerviše jednom godišnje u ograničenim količinama. Proverite svoje pravo na vreme — pre nego što rezervišete termin sadnje.",
+      "Pre kupovine proverite uslove aktuelnog javnog poziva, prihvatljive troškove, redosled aktivnosti i dokumentaciju. Registrovano gazdinstvo samo po sebi ne garantuje podsticaj.",
+      "Sačuvajte prateću dokumentaciju za sadnice, račun i dokaz o plaćanju gde je primenljivo. Tačan spisak dokumenata zavisi od mere i konkretnog poziva.",
+      "Planirajte nabavku i prijavu unapred. Za više informacija o dokumentaciji, kontaktirajte nas.",
     ],
   },
   {

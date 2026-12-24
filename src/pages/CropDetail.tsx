@@ -1,3 +1,4 @@
+import { NewsPreview } from "./News";
 import React, { useState } from "react";
 import { Link, useRoute, type Route } from "../lib/router";
 import { ALL_CULTURES, cropOrder, getCulturePackages, type CultureSlug } from "../data/cultureData";
@@ -32,6 +33,7 @@ function Crop({slug}: {slug: CultureSlug}) {
     </section>
     <PackagesTable items={items} choose={choose} />
     <CropAgronomy culture={culture} />
+    {slug === "malina" && <NewsPreview related="/supstrat/malina" />}
     <CropCTA crop={names[slug]} product={product} />
     <nav aria-label={t("Ostale kulture","Other crops")} className="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-wrap gap-3">
       {cropOrder.filter(key=>key!==slug).map(key=><Link key={key} to={("/supstrat/"+key) as Route} className="border border-pine-800/20 rounded-full px-4 py-2 hover:bg-sage-100">{names[key]}</Link>)}

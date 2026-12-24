@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "zimska-berba-maline",
+    "date": "2026-12-24",
+    "image": "/news/zimska-berba.webp",
+    "category": {"sr":"Iz proizvodnje","en":"From the nursery and fields"},
+    "alt": {"sr":"Plastenici INSA KMA okruženi snegom, kadar iz zimskog snimka","en":"INSA KMA greenhouses surrounded by snow, still from the winter video"},
+    "title": {"sr":"Napolju sneg, unutra berba maline","en":"Snow outside, raspberries being harvested inside"},
+    "description": {"sr":"Pogledajte zimsku berbu INSA KMA i saznajte zašto zaštićeni prostor i kontrolisano gajenje imaju važnu ulogu u planiranju berbe.","en":"Watch INSA KMA’s winter harvest and explore the role of protected growing and controlled cultivation in harvest planning."},
+    "sections": [
+      {"title":{"sr":"Snimci iz naše proizvodnje","en":"Footage from our production"},"body":{"sr":"Na snimku iz naših plastenika vidi se kontrast: sneg napolju i berba maline unutra. Ovo je primer iz stvarne proizvodnje, a ne obećanje da se ista sezona berbe može postići u svakom zasadu.","en":"Footage from our greenhouses shows the contrast between snow outside and raspberries being harvested inside. It is a real production example, not a promise that every plantation can achieve the same harvest season."}},
+      {"title":{"sr":"Šta treba planirati pre izbora sistema?","en":"What should growers plan before choosing a system?"},"body":{"sr":"Izbor sorte, zaštićenog prostora, navodnjavanja, supstrata i termina sadnje treba posmatrati zajedno. Produžena sezona zavisi od konkretnih uslova, opreme i vođenja proizvodnje.","en":"Cultivar, protected growing structure, irrigation, substrate and planting dates should be considered together. An extended season depends on growing conditions, equipment and crop management."}}
+    ],
+    "related":["/intervjui","/sadnice","/supstrat/malina"],
+    "youtube":"https://www.youtube.com/@insakmafields"
+  },
+  {
+    "slug": "izbor-sertifikovanih-sadnica-maline",
+    "date": "2026-12-24",
+    "image": "/dutch-raspberry-plant.webp",
+    "category":{"sr":"Sadnice","en":"Raspberry plants"},
+    "alt":{"sr":"Sadnica maline iz holandskog rasadnika","en":"Raspberry plant from a Dutch nursery"},
+    "title":{"sr":"Kako izabrati sertifikovane sadnice maline","en":"How to choose certified raspberry plants"},
+    "description":{"sr":"Praktična lista provera pre rezervacije sadnica maline: poreklo, dokumentacija, sorta, količina i plan sadnje.","en":"A practical checklist before reserving raspberry plants: origin, documentation, cultivar, quantity and planting plan."},
+    "sections":[
+      {"title":{"sr":"Proverite poreklo i dokumentaciju","en":"Check origin and documentation"},"body":{"sr":"Zatražite naziv sorte, podatke o rasadniku, oznaku partije i prateću dokumentaciju. INSA KMA uvozi sertifikovane sadnice iz Holandije. Izgled sadnice nije zamena za dokumentovan zdravstveni status.","en":"Ask for the cultivar name, nursery information, batch identification and supporting documentation. INSA KMA imports certified plants from the Netherlands. The appearance of a plant is not a substitute for documented plant health status."}},
+      {"title":{"sr":"Uskladite sortu i plan zasada","en":"Match the cultivar to your planting plan"},"body":{"sr":"U ponudi su Enrosadira® i Ofelia®. Pre rezervacije uporedite njihove karakteristike sa ciljnim tržištem, raspoloživim prostorom i sistemom gajenja. Za planiranje maline polazimo od 2–3 sadnice po dužnom metru reda; konačan raspored zavisi od sistema.","en":"Our range includes Enrosadira® and Ofelia®. Before reserving plants, compare their characteristics with your target market, available space and growing system. For raspberry planning, start with 2–3 plants per linear metre of row; the final layout depends on the system."}},
+      {"title":{"sr":"Pripremite podatke za rezervaciju","en":"Prepare information for your reservation"},"body":{"sr":"Zabeležite ukupnu dužinu redova, željenu sortu, okvirnu količinu, mesto isporuke i termin sadnje. Ako planirate podsticaje, proverite uslove aktuelnog javnog poziva i potrebna dokumenta pre naručivanja.","en":"Record the total row length, preferred cultivar, estimated quantity, delivery location and planting date. If applying for support, check the current public call and required documents before ordering."}}
+    ],
+    "related":["/sadnice","/sertifikati-i-licence","/kalkulator","/subvencije"]
+  },
+  {
+    "slug":"izbor-kokosovog-supstrata",
+    "date":"2026-12-24",
+    "image":"/insa-remmy-in-line.webp",
+    "category":{"sr":"Supstrat","en":"Coco coir"},
+    "alt":{"sr":"Asortiman kokosovog supstrata INSA REMMY","en":"INSA REMMY coco coir product range"},
+    "title":{"sr":"Kako izabrati kokosov supstrat za svoju kulturu","en":"How to choose coco coir for your crop"},
+    "description":{"sr":"Uporedite zapreminu, oblik pakovanja, sastav i drenažu kokosovog supstrata pre planiranja zasada ili plastenika.","en":"Compare volume, packaging, composition and drainage before planning a plantation or greenhouse with coco coir."},
+    "sections":[
+      {"title":{"sr":"Počnite od kulture i sistema","en":"Start with the crop and growing system"},"body":{"sr":"Za gajenje direktno u vreći razmotrite otvorene vreće i horizontalna pakovanja. Ako već imate posude, uporedite presovane blokove prema zapremini nakon natapanja. Za rasad postoje kocke. U katalogu INSA REMMY odaberite kulturu i proverite dostupna pakovanja.","en":"For direct planting, consider open-top or horizontal grow bags. If you already have containers, compare compressed blocks using their expanded volume. Starter cubes are available for nursery use. Select your crop in the INSA REMMY catalogue and check the available packages."}},
+      {"title":{"sr":"Pročitajte tehničku deklaraciju","en":"Read the technical specification"},"body":{"sr":"pH opisuje kiselost, a EC električnu provodljivost kao pokazatelj rastvorenih soli. Vrednosti na deklaraciji odnose se na supstrat pre upotrebe i nisu univerzalni recept za hranljivi rastvor. Kod neispiranih vlakana EC nije naveden u tehničkoj specifikaciji; proverite podatke za konkretno pakovanje.","en":"pH describes acidity, while electrical conductivity (EC) indicates dissolved salts. Specification values apply to unused substrate and are not a universal nutrient solution recipe. EC is not stated in the specification for unwashed fibre; check the details for the particular product."}},
+      {"title":{"sr":"Uskladite drenažu i zalivanje","en":"Match drainage and irrigation"},"body":{"sr":"Pre naručivanja navedite dimenzije posude ili vreće, broj biljaka, raspored otvora i kapaljki. INSA KMA je ovlašćeni distributer REMMY kokosovog supstrata iz Indije; proveravamo dostupnost i odgovarajući format za vašu proizvodnju.","en":"Before ordering, specify the container or bag dimensions, plant count, hole pattern and dripper spacing. INSA KMA is an authorised distributor of REMMY coco coir from India; we help check availability and identify an appropriate format for your production."}}
+    ],
+    "related":["/supstrat","/supstrat/malina","/kalkulator"]
+  }
+]

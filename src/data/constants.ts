@@ -46,6 +46,7 @@ export const NAV = [
   { to: "/subvencije", label: "Subvencije" },
   { label: "O kompaniji", isDropdown: true, children: [
     { to: "/baza-znanja", label: "Baza znanja" },
+    { to: "/aktuelnosti", label: english ? "News & Insights" : "Aktuelnosti" },
     { to: "/kalkulator", label: "Kalkulator sadnica i supstrata" },
     { to: "/o-nama", label: "O nama" },
     { to: "/sertifikati-i-licence", label: "Sertifikati i licence" },

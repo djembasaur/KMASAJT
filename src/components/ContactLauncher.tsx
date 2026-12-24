@@ -28,12 +28,34 @@ export default function ContactLauncher({ route }: {route: Route}) {
   const [chatOpen,setChatOpen] = useState(false);
   const [loading,setLoading] = useState(false);
   const [failed,setFailed] = useState(false);
+  const [teaser,setTeaser] = useState(false);
+  const teaserSeen = useRef(false);
+  const teaserDelay = useRef<number>();
+  const teaserHide = useRef<number>();
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const firstOption = useRef<HTMLButtonElement>(null);
   const pending = useRef(false);
   const timeout = useRef<number>();
   const restoreFocus = useRef(false);
+  const dismissTeaser = () => {
+    teaserSeen.current = true;
+    window.clearTimeout(teaserDelay.current);
+    window.clearTimeout(teaserHide.current);
+    setTeaser(false);
+    try { sessionStorage.setItem("kma-contact-teaser-seen","1"); } catch { /* Optional storage */ }
+  };
+  useEffect(()=>{
+    try { teaserSeen.current = sessionStorage.getItem("kma-contact-teaser-seen")==="1"; } catch { /* Optional storage */ }
+    if(!teaserSeen.current)teaserDelay.current=window.setTimeout(()=>{
+      if(teaserSeen.current)return;
+      teaserSeen.current=true;
+      try { sessionStorage.setItem("kma-contact-teaser-seen","1"); } catch { /* Optional storage */ }
+      setTeaser(true);
+      teaserHide.current=window.setTimeout(()=>setTeaser(false),10000);
+    },12000);
+    return ()=>{window.clearTimeout(teaserDelay.current);window.clearTimeout(teaserHide.current);};
+  },[]);
   const clearPending = () => {
     pending.current = false;
     window.clearTimeout(timeout.current);
@@ -69,7 +91,7 @@ export default function ContactLauncher({ route }: {route: Route}) {
 
   useEffect(()=>{
     const ready=()=>{if(pending.current)openChat();};
-    const opened=()=>{clearPending();setChatOpen(true);setOpen(false);};
+    const opened=()=>{dismissTeaser();clearPending();setChatOpen(true);setOpen(false);};
     const closed=()=>{
       // onLoad hides the original minimized circle, so only restore focus
       // for a chat opened through this launcher, never for passive callbacks.
@@ -112,6 +134,10 @@ export default function ContactLauncher({ route }: {route: Route}) {
 
   if(chatOpen)return null;
   return <div ref={container} id="shared-contact-launcher" className="fixed right-3.5 z-[45] xl:right-5 bottom-[calc(78px+env(safe-area-inset-bottom))] xl:bottom-5">
+    {teaser && !open && <div id="contact-teaser" className="absolute right-[70px] bottom-1 flex items-center gap-1 w-max max-w-[calc(100vw-100px)] rounded-xl border border-pine-800/15 bg-white py-1 pl-3 pr-1 text-pine-900 shadow-lg">
+      <button type="button" onClick={()=>{dismissTeaser();setOpen(true);}} className="text-sm font-semibold text-left leading-snug py-2 px-1 focus-visible:outline-2 focus-visible:outline-pine-900">{t("Kako možemo da vam pomognemo?","How can we help you?")}</button>
+      <button type="button" aria-label={t("Sakrijte poruku","Dismiss message")} onClick={dismissTeaser} className="flex shrink-0 h-9 w-9 items-center justify-center rounded-lg hover:bg-sage-100 focus-visible:outline-2 focus-visible:outline-pine-900"><X aria-hidden="true" className="h-4 w-4"/></button>
+    </div>}
     {open && <section id="contact-options" aria-label={t("Opcije za kontakt","Contact options")} className="absolute bottom-[76px] right-0 w-[min(340px,calc(100vw-28px))] overflow-hidden rounded-2xl border border-pine-800/15 bg-white shadow-[0_16px_50px_-12px_rgba(12,26,18,0.4)]">
       <header className="bg-pine-900 px-5 py-4 text-cream">
         <p className="font-mono text-[10px] tracking-[0.17em] text-sage-200">INSA KMA FIELDS</p>
@@ -120,7 +146,7 @@ export default function ContactLauncher({ route }: {route: Route}) {
       <div className="p-3 grid gap-2">
         <button ref={firstOption} type="button" onClick={chooseAI} disabled={loading} className="flex w-full items-center gap-3 p-3 rounded-xl border border-pine-800/15 text-left text-pine-900 hover:bg-sage-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine-900 disabled:opacity-70">
           <span className="shrink-0 flex h-11 w-11 items-center justify-center rounded-full bg-pine-900 text-white"><Bot aria-hidden="true" className="h-6 w-6"/></span>
-          <span className="min-w-0 flex-1"><strong className="block text-[15px]">{t("AI asistent","AI assistant")}</strong><span className="block mt-0.5 text-xs leading-relaxed text-ink/75">{loading?t("Učitavanje razgovora…","Opening chat…"):t("Brzi odgovori i informacije","Quick answers and information")}</span></span>
+          <span className="min-w-0 flex-1"><strong className="block text-[15px]">{t("INSA KMA asistent","INSA KMA Assistant")}</strong><span className="block mt-0.5 text-xs leading-relaxed text-ink/75">{loading?t("Učitavanje razgovora…","Opening chat…"):t("Brzi AI odgovori i informacije","Quick AI answers and information")}</span></span>
           <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0"/>
         </button>
         <a href={whatsapp} target="_blank" rel="noopener noreferrer" onClick={()=>{
@@ -136,7 +162,7 @@ export default function ContactLauncher({ route }: {route: Route}) {
         {failed && <p role="status" className="px-3 py-2 text-sm leading-relaxed text-ink/80 bg-paper rounded-lg">{t("Razgovor trenutno nije dostupan. Pokušajte ponovo ili nam pišite preko WhatsApp-a.","Chat is currently unavailable. Try again or message us on WhatsApp.")}</p>}
       </div>
     </section>}
-    <button ref={trigger} id="shared-contact-toggle" type="button" aria-label={open?t("Zatvorite opcije za kontakt","Close contact options"):t("Kontaktirajte nas","Contact us")} aria-expanded={open} aria-controls={open?"contact-options":undefined} onClick={()=>{setOpen(!open);if(open){clearPending();setFailed(false);}}} className="flex items-center justify-center w-15 h-15 rounded-full bg-pine-900 text-white shadow-[0_8px_26px_-6px_rgba(12,26,18,.55)] hover:bg-pine-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine-900 transition-colors">
+    <button ref={trigger} id="shared-contact-toggle" type="button" aria-label={open?t("Zatvorite opcije za kontakt","Close contact options"):t("Kontaktirajte nas","Contact us")} aria-expanded={open} aria-controls={open?"contact-options":undefined} onClick={()=>{dismissTeaser();setOpen(!open);if(open){clearPending();setFailed(false);}}} className="flex items-center justify-center w-15 h-15 rounded-full bg-pine-900 text-white shadow-[0_8px_26px_-6px_rgba(12,26,18,.55)] hover:bg-pine-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine-900 transition-colors">
       {open?<X aria-hidden="true" className="h-7 w-7"/>:<MessageCircle aria-hidden="true" className="h-7 w-7"/>}
     </button>
   </div>;

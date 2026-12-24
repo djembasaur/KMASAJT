@@ -39,7 +39,7 @@ try{
    await new Promise(r=>setTimeout(r,1000));
    await page.click("#shared-contact-toggle");
    const panel=await page.$eval("#contact-options",e=>({text:e.innerText,rect:e.getBoundingClientRect().toJSON(),href:e.querySelector("a").href}));
-   assert.ok(panel.text.includes(locale==="en"?"AI assistant":"AI asistent"));
+   assert.ok(panel.text.includes(locale==="en"?"INSA KMA Assistant":"INSA KMA asistent"));
    assert.ok(panel.text.includes("WhatsApp Business"));
    assert.ok(panel.rect.left>=0&&panel.rect.right<=w&&panel.rect.bottom<=900);
    assert.equal(new URL(panel.href).pathname,"/381648763499");
@@ -74,4 +74,27 @@ try{
    console.log("PASS",locale,w,"widget hide / AI maximize / minimize / Escape / WhatsApp link and separate event / homepage placement");
   }
  }
+ const teaserPage=await browser.newPage();
+ await teaserPage.setViewport({width:390,height:900,deviceScaleFactor:1});
+ await teaserPage.setRequestInterception(true);
+ teaserPage.on("request",r=>{
+  if(r.url().startsWith("https://embed.tawk.to/"))return r.respond({status:200,contentType:"text/javascript",headers:{"Access-Control-Allow-Origin":"*"},body:mock});
+  if(r.url().startsWith(origin)||r.url().startsWith("data:"))return r.continue();
+  return r.abort();
+ });
+ await teaserPage.goto(origin+"/",{waitUntil:"domcontentloaded"});
+ await teaserPage.waitForSelector("#shared-contact-toggle");
+ assert.ok(!(await teaserPage.$("#contact-teaser")));
+ await teaserPage.waitForSelector("#contact-teaser",{timeout:15000});
+ assert.equal(await teaserPage.$eval("#contact-teaser button",e=>e.innerText),"Kako možemo da vam pomognemo?");
+ assert.ok(!(await teaserPage.$("#contact-options")));
+ await teaserPage.screenshot({path:path.join(out,"teaser-sr-390.png")});
+ await teaserPage.click('#contact-teaser button[aria-label]');
+ assert.ok(!(await teaserPage.$("#contact-teaser")));
+ assert.equal(await teaserPage.evaluate(()=>sessionStorage.getItem("kma-contact-teaser-seen")),"1");
+ await teaserPage.reload({waitUntil:"domcontentloaded"});
+ await teaserPage.waitForSelector("#shared-contact-toggle");
+ await new Promise(r=>setTimeout(r,12500));
+ assert.ok(!(await teaserPage.$("#contact-teaser")));
+ console.log("PASS teaser appears after delay, no auto-open, dismiss and no repeat after reload");
 }finally{await browser?.close();server.close();}

@@ -1,3 +1,4 @@
+import ContactLauncher from "./components/ContactLauncher";
 import NewsPage from "./pages/News";
 import { findNews, local } from "./data/news";
 import Intervjui, { InterviewClips } from "./pages/Intervjui";
@@ -224,6 +225,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatCTA route={route} />
+      <ContactLauncher route={route} />
     </div>
   );
 }

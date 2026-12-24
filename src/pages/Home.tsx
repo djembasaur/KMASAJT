@@ -351,11 +351,11 @@ function Quality() {
 }
 
 /* ── Sve na jednom mestu — naizmenične editorial sekcije ─── */
-function Offers() {
+function Offers({ supportOnly = false }: { supportOnly?: boolean }) {
   return (
     <section className="bg-paper border-y border-pine-800/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-28">
-        <Reveal className="max-w-2xl">
+        {!supportOnly && <Reveal className="max-w-2xl">
           <Kicker>Kompletno rešenje</Kicker>
           <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.08]">
             Sve za moderan zasad — na jednom mestu
@@ -364,10 +364,10 @@ function Offers() {
             Sadnica, supstrat i sistem funkcionišu kao jedna celina. Zato uz materijal
             dobijate i znanje potrebno da taj potencijal i ostvarite.
           </p>
-        </Reveal>
+        </Reveal>}
 
-        <div className="mt-14 space-y-16 lg:space-y-20">
-          {OFFERS.map((o, i) => {
+        <div className={supportOnly ? "space-y-16 lg:space-y-20" : "mt-14 space-y-16 lg:space-y-20"}>
+          {OFFERS.filter(o => supportOnly ? o.id === "podrska" : o.id !== "podrska").map((o, i) => {
             const flip = i % 2 === 1;
             return (
               <div
@@ -758,8 +758,9 @@ export default function Home() {
       <BigMarquee />
       <Quality />
       <Offers />
-      <Varieties />
       <NewsPreview />
+      <Offers supportOnly />
+      <Varieties />
       <Subsidies />
       <Results />
       <Partnership />

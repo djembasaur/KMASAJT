@@ -45,6 +45,25 @@
           mobile: offset
         }
       };
+      // The site's shared contact launcher owns the minimized state. Keep
+      // the existing conversation/widget and only hide its default bubble.
+      var api = window.Tawk_API;
+      api.onBeforeLoad = function () { api.hideWidget(); };
+      api.onLoad = function () {
+        api.hideWidget();
+        window.__KMA_CHAT_READY = true;
+        window.dispatchEvent(new Event("kma-chat-ready"));
+      };
+      api.onChatMaximized = function () {
+        window.dispatchEvent(new Event("kma-chat-opened"));
+      };
+      api.onChatMinimized = function () {
+        api.hideWidget();
+        window.dispatchEvent(new Event("kma-chat-closed"));
+      };
+      api.onChatHidden = function () {
+        window.dispatchEvent(new Event("kma-chat-closed"));
+      };
       var chat = document.createElement("script");
       chat.async = true;
       chat.src = "https://embed.tawk.to/6b261f324a29b143b5fd1686/1ka6ejnsc";

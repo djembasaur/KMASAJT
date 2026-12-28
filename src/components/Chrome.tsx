@@ -41,7 +41,8 @@ function DropdownNavItem({item,route}: {item:HeaderDropdown; route:Route}){
  const [open,setOpen]=useState(false);
  const wrapperRef=React.useRef<HTMLDivElement>(null);
  const trigger=React.useRef<HTMLButtonElement>(null);
- const panelId=React.useId();
+ // Static IDs must match the pre-rendered markup after client hydration.
+ const panelId="desktop-nav-"+(item.catalog?item.catalog.slice(1):"company");
  useEffect(()=>{setOpen(false)},[route]);
  useEffect(()=>{
   if(!open)return;

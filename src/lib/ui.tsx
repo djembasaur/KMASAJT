@@ -131,7 +131,7 @@ export function Kicker({
   return (
     <p
       className={`font-mono text-[11px] sm:text-xs uppercase tracking-[0.22em] flex items-center gap-3 ${
-        light ? "text-honey-300" : "text-moss-500"
+        light ? "text-honey-300" : "text-pine-600"
       } ${className}`}
     >
       <span

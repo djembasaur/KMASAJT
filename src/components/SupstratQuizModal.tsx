@@ -56,7 +56,7 @@ export function SupstratQuizModal({close}: {close: () => void}) {
     <dialog ref={dialog} aria-labelledby="quiz-heading" onCancel={close}
       className="fixed inset-0 z-50 m-auto w-[min(94vw,560px)] max-h-[92dvh] overflow-y-auto rounded-2xl bg-white text-pine-900 shadow-2xl backdrop:bg-pine-950/75">
       <div className="flex items-center justify-between bg-pine-900 text-cream pl-6 pr-3 py-2">
-        <span className="font-mono text-xs tracking-widest">INSA REMMY · {text("KVIZ", "QUIZ")}</span>
+        <span className="font-mono text-xs tracking-widest">INSA ACTIVE PLUS · {text("KVIZ", "QUIZ")}</span>
         <button onClick={close} className="size-11 text-3xl" aria-label={text("Zatvorite", "Close")}>×</button>
       </div>
       <div className="p-5 sm:p-8">

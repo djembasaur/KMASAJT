@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Poređenje kokos vs treset (Sekcija 5)
+   INSA ACTIVE PLUS — Poređenje kokos vs treset (Sekcija 5)
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";
@@ -22,7 +22,7 @@ export function ComparisonTable() {
             <thead>
               <tr className="bg-pine-900 text-cream">
                 <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Karakteristika</th>
-                <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Kokos (INSA REMMY)</th>
+                <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Kokos (INSA ACTIVE PLUS)</th>
                 <th className="py-4 px-4 font-mono text-[10.5px] uppercase tracking-[0.14em] text-sage-300">Treset</th>
               </tr>
             </thead>

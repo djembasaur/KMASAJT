@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Podaci za bobičasto voće (borovnica, jagoda)
+   INSA ACTIVE PLUS — Podaci za bobičasto voće (borovnica, jagoda)
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
@@ -14,9 +14,9 @@ export const BERRY_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
     icon: 'berry',
     iconImage: cultureIcons.borovnica,
     bagImage: cultureBags.borovnica,
-    mixTypes: ['Prosper', 'Prosper Plus'],
-    mixDescription: 'Za višegodišnji uzgoj borovnice dostupne su mešavine Prosper i Prosper Plus u vrećama sa UV zaštitom. Prosper Plus obezbeđuje veću provetrenost.',
-    mixDescriptionEn: 'Prosper and Prosper Plus mixes come in UV-resistant bags for long-term blueberry production. Prosper Plus provides greater aeration.',
+    mixTypes: ['INSA ACTIVE PLUS'],
+    mixDescription: 'Za višegodišnji uzgoj borovnice u katalogu je otvorena vreća INSA ACTIVE PLUS od 22,5 L sa UV zaštitom, mešavina 50% kokosovog treseta i 50% čipsa. Pratite pH u zoni korena prema potrebama borovnice.',
+    mixDescriptionEn: 'For long-term blueberry growing, the catalogue includes a UV-resistant INSA ACTIVE PLUS 22.5 L open-top bag with 50% coir pith and 50% chips. Monitor root-zone pH for blueberry requirements.',
     phRange: '5.5–6.5',
     ecRange: '< 0.2 mS/cm',
     plantingDensity: 'Predvidite 2–3 biljke/m² u posudama od 30–50 L. Razmak između redova je 2,5–3 m.',
@@ -36,9 +36,9 @@ export const BERRY_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
     icon: 'berry',
     iconImage: cultureIcons.jagoda,
     bagImage: cultureBags.jagoda,
-    mixTypes: ['Active', 'Active Plus'],
-    mixDescription: 'Za jagodu možete izabrati Active za bolje zadržavanje vode ili Active Plus za veću provetrenost. Dimenzije vreća i raspored otvora za kapaljke dogovaramo sa vama.',
-    mixDescriptionEn: 'Choose Active for greater water retention or Active Plus for more aeration. We can adapt bag dimensions and dripper spacing to your needs.',
+    mixTypes: ['INSA ACTIVE PLUS'],
+    mixDescription: 'Za jagodu razmotrite horizontalnu vreću INSA ACTIVE PLUS od 12 L koja sadrži kokosov treset i čips. Raspored otvora, kapaljki i učestalost zalivanja uskladite sa razmakom sadnje.',
+    mixDescriptionEn: 'For strawberry, consider the 12 L INSA ACTIVE PLUS horizontal bag containing coir pith and chips. Match planting holes, drippers and irrigation frequency to plant spacing.',
     phRange: '5.5–6.5',
     ecRange: '< 0.2 mS/cm',
     plantingDensity: 'U horizontalne vreće dimenzija 100 × 15 × 8 cm sadite u dva reda, uz gustinu od 8–12 biljaka/m².',

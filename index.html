@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#173b2b">
-  <meta name="description" content="Sertifikovane sadnice maline (Enrosadira, Ofelia) iz Holandije i kokosov supstrat INSA REMMY. Rezervacije za proleće i jesen 2027. Dostava širom Srbije.">
+  <meta name="description" content="Sertifikovane sadnice maline (Ofelia SO, Dolomia Plus, Enrosadira) iz Holandije i kokosov supstrat INSA ACTIVE PLUS. Rezervacije za proleće i jesen 2027. Dostava širom Srbije.">
   <title>INSA KMA Fields — Sertifikovane sadnice maline i kokosov supstrat</title>
   <!-- Google tag: existing GA4 and Ads destinations; do not send prerender traffic. -->
   <script>
@@ -27,16 +27,16 @@
   <script type="module" src="/src/main.tsx"></script>
   <script>
     (function(w,d,t,u,n,a,m){w['MauticTrackingObject']=n;
-        if (w.__KMA_PRERENDER__) return;
+        if (w.__KMA_PRERENDER__ || !/^(www\.)?insakma\.com$/.test(location.hostname)) return;
         w[n]=w[n]||function(){(w[n].q=w[n].q||[]).push(arguments)},a=d.createElement(t),
         m=d.getElementsByTagName(t)[0];a.async=1;a.src=u;setTimeout(function () { m.parentNode.insertBefore(a,m); }, 1200);
     })(window,document,'script','https://app.insakma.rs/mtc.js','mt');
 
-    if (!window.__KMA_PRERENDER__) mt('send', 'pageview');
+    if (typeof window.mt === 'function') mt('send', 'pageview');
   </script>
   <script>
     (function () {
-      if (window.__KMA_PRERENDER__ || window.Tawk_LoadStart) return;
+      if (window.__KMA_PRERENDER__ || window.Tawk_LoadStart || !/^(www\.)?insakma\.com$/.test(location.hostname)) return;
       window.Tawk_LoadStart = new Date();
       window.Tawk_API = window.Tawk_API || {};
       var offset = { position: "br", xOffset: 14, yOffset: 78 };

@@ -1,4 +1,6 @@
 import React from "react";
+import { Link } from "../lib/router";
+import { categoryForFormat } from "../data/substrateCategories";
 import { quiz, text } from "../data/quizData";
 
 interface Props {
@@ -12,6 +14,7 @@ export function SupstratQuizResult({answers, status, retry, close}: Props) {
   const result = quiz(answers);
   const product = result.product;
   if (!product) return null;
+  const category=categoryForFormat(product.type);
   const specs = [
     [text("Dimenzije", "Dimensions"), product.dimensions],
     [text("Mešavina", "Mix"), product.mix],
@@ -23,7 +26,7 @@ export function SupstratQuizResult({answers, status, retry, close}: Props) {
       <div className="flex gap-4 items-center mb-5">
         <img src={product.image} alt={product.name} className="w-1/3 h-28 object-contain !bg-white" />
         <div>
-          <p className="text-xs font-semibold tracking-widest text-moss-500">INSA REMMY · {result.crop}</p>
+          <p className="text-xs font-semibold tracking-widest text-moss-500">INSA ACTIVE PLUS · {result.crop}</p>
           <h3 className="font-display text-xl sm:text-2xl font-bold text-pine-900">
             {product.name} <span className="whitespace-nowrap">{product.volume}</span>
           </h3>
@@ -45,6 +48,7 @@ export function SupstratQuizResult({answers, status, retry, close}: Props) {
           <button className="underline font-semibold" onClick={retry}>{text("Pokušajte ponovo", "Try again")}</button>
         </>}
       </p>
+      {category&&<Link to={category.route} onClick={close} className="btn btn-ghost w-full py-3 mt-5 text-sm">{text("Pogledajte preporučeni proizvod","View recommended product")} →</Link>}
       <a className="btn btn-rasp w-full py-3 mt-5 text-sm" href="tel:+381648648522">
         {text("Kontaktirajte nas", "Contact us")}: 064 8648 522
       </a>

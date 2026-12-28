@@ -1,47 +1,333 @@
 [
   {
+    "slug": "poreklo-sadnica-maline",
+    "date": "2026-12-28",
+    "image": "/dutch-nursery.webp",
+    "category": {
+      "sr": "Sadnice",
+      "en": "Raspberry plants"
+    },
+    "alt": {
+      "sr": "Proizvodnja mladih biljaka u holandskom rasadniku",
+      "en": "Young plant production in a Dutch nursery"
+    },
+    "title": {
+      "sr": "Zašto je poreklo sadnica maline presudno za uspeh zasada",
+      "en": "Why the origin of raspberry plants matters for a successful plantation"
+    },
+    "description": {
+      "sr": "Najvažnija odluka u podizanju malinjaka donosi se pre sadnje. Saznajte kako nekontrolisano umnožavanje sadnica može preneti patogene, zašto je važno dokumentovano poreklo i šta treba proveriti pri nabavci.",
+      "en": "The most important decision in establishing a raspberry plantation is made before planting. Learn how uncontrolled propagation can carry pathogens, why documented origin matters and what to check before buying plants."
+    },
+    "sections": [
+      {
+        "title": {
+          "sr": "Prvi korak ka stabilnoj proizvodnji počinje u rasadniku",
+          "en": "The first step towards reliable production begins in the nursery"
+        },
+        "body": {
+          "sr": "Podizanje malinjaka zahteva ulaganje u sadnice, pripremu zemljišta ili supstrata, navodnjavanje, naslon i rad. Proizvođač može sve ove elemente veoma pažljivo da isplanira, ali kvalitet početnog sadnog materijala ostaje jedan od najvažnijih faktora na koje direktno utiče. Problem se često otkrije tek kada je zasad već podignut, kada zamena biljaka i izgubljeno vreme postaju dodatni trošak.\n\nPoreklo sadnice nije samo podatak o državi iz koje dolazi. Važno je iz kog matičnog materijala potiče, kako je umnožavana, šta je kontrolisano i da li postoji dokumentacija koja prati konkretnu partiju. Upravo ta sledljivost omogućava da se kvalitet početnog materijala proceni pre velikog ulaganja.",
+          "en": "Establishing a raspberry plantation requires investment in plants, soil or substrate preparation, irrigation, trellising and labour. A grower can plan each of these carefully, but starting plant material remains one of the most important factors directly within their control. Problems may only become apparent once the plantation is established, when replacing plants and lost time become additional costs.\n\nA plant's origin means more than the country it comes from. It matters which mother stock it descends from, how it was propagated, what was inspected and whether documents trace a specific batch. Such traceability enables growers to assess the starting material before making a major investment."
+        }
+      },
+      {
+        "title": {
+          "sr": "Zašto je nekontrolisano umnožavanje sadnica rizično?",
+          "en": "Why is uncontrolled propagation risky?"
+        },
+        "body": {
+          "sr": "U praksi se sadnice maline ponekad dobijaju izdancima iz rodnog zasada. Ako se takav materijal godinama uzastopno koristi za zasnivanje novih malinjaka, bez provere matičnih biljaka i zdravstvenog stanja, rizik je da se infekcije prenesu i dalje šire. Vegetativno razmnožavanje uobičajeno čuva genetski identitet sorte; ono samo po sebi nije uzrok „gubitka DNK“. Međutim, zaražena matična biljka može dati zaražene potomke koji u početku ne pokazuju simptome. Zaseban problem predstavljaju mešanje različitih sorti i netačno označavanje materijala.\n\nOvaj rizik je prepoznat i u Srbiji. Na portalu STIPS Ministarstva poljoprivrede 28. aprila 2026. preneto je upozorenje dr Aleksandra Leposavića o oboljenjima i sortnoj neusklađenosti sadnica na tržištu. Raniji prilog STIPS prenosi i ocenu prof. Zorana Keserovića da je upotreba sertifikovanog sadnog materijala važna za unapređenje proizvodnje. To ne znači da je sav domaći materijal problematičan: kriterijum je način proizvodnje i dokaziv status konkretne partije, a ne nacionalnost proizvođača.",
+          "en": "Growers sometimes obtain raspberry plants from suckers growing in fruiting fields. If such material is repeatedly used over successive years to establish new plantations, without checking the mother plants or their health status, infections can be carried forward and spread. Vegetative propagation normally preserves cultivar identity; it does not itself cause a ‘loss of DNA’. However, infected mother plants can produce infected offspring that initially show no symptoms. Cultivar mixing and mislabelling are separate problems.\n\nThis risk has also been recognised in Serbia. The Ministry of Agriculture's STIPS portal reported Dr Aleksandar Leposavić's warning about diseased and incorrectly identified plants on 28 April 2026. An earlier STIPS article also reported Professor Zoran Keserović's view that certified planting material is important to improving production. This does not mean that all domestic plants are problematic: what matters is how they are produced and the proven status of the particular batch, not the producer's nationality."
+        },
+        "sources": [
+          {
+            "label": {
+              "sr": "STIPS: Rizici za malinare i kvalitet sadnog materijala",
+              "en": "STIPS: Risks to raspberries and planting material quality"
+            },
+            "url": "https://www.stips.minpolj.gov.rs/srl/vest/malinari-pred-novim-rizicima-sneg-bolesti-i-sporan-sadni-materijal"
+          },
+          {
+            "label": {
+              "sr": "STIPS: Unapređenje proizvodnje maline",
+              "en": "STIPS: Improving raspberry production"
+            },
+            "url": "https://www.stips.minpolj.gov.rs/srl/vest/za-veci-prinos-malina-neophodno-unapredjenje-proizvodnje"
+          }
+        ]
+      },
+      {
+        "title": {
+          "sr": "Bakterijski rak korena: problem koji može ući sa sadnicom",
+          "en": "Crown gall: a problem that can arrive with planting material"
+        },
+        "body": {
+          "sr": "Bakterijski rak korena (crown gall) povezan je sa patogenim bakterijama roda Agrobacterium. Na korenu i korenovom vratu mogu nastati kvrgave izrasline, a jače infekcije mogu oslabiti biljku, ometati razvoj i doprineti propadanju izdanaka. Posebno su ugrožene mlade biljke. Bakterije mogu ući kroz povrede korena ili drugih biljnih tkiva nastale pri vađenju, presađivanju i obradi.\n\nZaražene biljke mogu uneti uzročnika u novi zasad čak i ako pri nabavci nemaju vidljive izrasline. Ipak, sadnice nisu jedini put širenja: prethodno zaraženo zemljište, voda i kontaminiran alat takođe predstavljaju rizik. Zato su podjednako važni zdravstvena kontrola sadnog materijala, istorija parcele i higijena tokom rada. Sumnjive izrasline treba pregledati uz pomoć stručnjaka; izgled sam po sebi nije pouzdana laboratorijska dijagnoza.",
+          "en": "Crown gall is associated with pathogenic bacteria of the genus Agrobacterium. Knobbly growths can develop on the roots and root collar, and serious infections may weaken plants, hinder growth and contribute to cane dieback. Young plants are particularly vulnerable. Bacteria can enter through wounds in the roots or other tissues during lifting, transplanting or cultivation.\n\nInfected plants can introduce the pathogen into a new plantation even when visible galls are absent at purchase. Plants are not the only route, however: previously infested soil, water and contaminated tools also present risks. Plant health controls, cropping-site history and hygiene during cultivation are therefore all important. Suspicious growths should be examined by a specialist; appearance alone is not a reliable laboratory diagnosis."
+        },
+        "sources": [
+          {
+            "label": {
+              "sr": "University of Kentucky: Bakterijski rak kod maline i kupine",
+              "en": "University of Kentucky: Crown gall of brambles"
+            },
+            "url": "https://fruitscout.mgcafe.uky.edu/crown-gall-brambles"
+          },
+          {
+            "label": {
+              "sr": "Oklahoma State University: Crown Gall",
+              "en": "Oklahoma State University: Crown Gall"
+            },
+            "url": "https://extension.okstate.edu/programs/digital-diagnostics/plant-diseases/crown-gall"
+          }
+        ]
+      },
+      {
+        "title": {
+          "sr": "Virusi: zdrava boja lista nije dokaz zdravlja",
+          "en": "Viruses: healthy-looking leaves are no proof of plant health"
+        },
+        "body": {
+          "sr": "Virusi maline mogu se prenositi vegetativnim razmnožavanjem zaraženih biljaka, a pojedini i insektima ili drugim prenosiocima u zasadu. U zavisnosti od virusa i sorte, posledice mogu biti slabiji rast, deformacije ili promene boje listova, sitniji plodovi i pad rodnosti. Simptomi se mogu menjati sa vremenom, temperaturom i fazom infekcije. Neke zaražene biljke deluju zdravo kada se izdanci uzimaju za razmnožavanje.\n\nZbog toga vizuelna selekcija najboljih izdanaka iz proizvodnog reda nije zamena za kontrolisano matično bilje i testiranje predviđeno programom sertifikacije. Kada se virus već proširi kroz zasad, naknadna zaštita ne može izlečiti zaraženu biljku. Prevencija počinje izborom početnog materijala i nastavlja se nadzorom zasada i sprečavanjem daljeg širenja.",
+          "en": "Raspberry viruses may spread through vegetative propagation of infected plants, while some are also transmitted by insects or other vectors within plantations. Depending on the virus and cultivar, effects may include weaker growth, misshapen or discoloured leaves, smaller fruit and reduced productivity. Symptoms can vary with time, temperature and stage of infection. Some infected plants appear healthy when suckers are taken for propagation.\n\nVisually selecting the best-looking canes from a fruiting row is therefore no substitute for controlled mother stock and testing under a certification programme. Once a virus has spread through a plantation, later crop protection cannot cure infected plants. Prevention begins with the source of planting material and continues with monitoring and preventing further spread."
+        },
+        "sources": [
+          {
+            "label": {
+              "sr": "University of Minnesota Extension: Virusi voćnih kultura",
+              "en": "University of Minnesota Extension: Viruses of backyard fruit"
+            },
+            "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/yard-and-garden-problems/viruses-of-backyard-fruit"
+          }
+        ]
+      },
+      {
+        "title": {
+          "sr": "Šta znači kontrolisano matično bilje i sertifikacija?",
+          "en": "What do controlled mother stock and certification mean?"
+        },
+        "body": {
+          "sr": "Rasadnička proizvodnja visokog standarda ne počinje slučajno odabranim izdankom iz malinjaka, već materijalom poznatog porekla. Evropska i mediteranska organizacija za zaštitu bilja (EPPO), u standardu PM 4/10 za rod Rubus, definiše šemu sa testiranim početnim materijalom, kontrolisanim uslovima umnožavanja i ponovnim proverama prema potrebama. Cilj je sortna autentičnost i smanjenje rizika od prenosa određenih patogena.\n\nU Holandiji inspekcijska služba Naktuinbouw kontroliše sadni materijal. Provere obuhvataju dokumentaciju, sortne osobine, zdravstveno stanje i laboratorijsko uzorkovanje u skladu sa odgovarajućim programom. Sertifikacija ne znači da biljka nikada ne može oboleti niti da je prinos garantovan: ona daje osnovu za proveru porekla i usklađenosti sa definisanim zahtevima.",
+          "en": "High-standard nursery production does not begin with a randomly selected cane from a fruiting plantation; it starts with planting material of known origin. The European and Mediterranean Plant Protection Organization (EPPO), in standard PM 4/10 for Rubus, defines a scheme with tested source material, controlled propagation conditions and further checks when appropriate. It aims to maintain cultivar identity and reduce the risk of carrying specified pathogens.\n\nIn the Netherlands, the inspection service Naktuinbouw oversees planting material. Checks cover records, varietal characteristics, plant health and laboratory sampling according to the relevant programme. Certification does not mean a plant can never become diseased or that yield is guaranteed: it provides a basis for verifying origin and compliance with defined requirements."
+        },
+        "sources": [
+          {
+            "label": {
+              "sr": "EPPO PM 4/10 (2): Sertifikaciona šema za Rubus (PDF)",
+              "en": "EPPO PM 4/10 (2): Certification scheme for Rubus (PDF)"
+            },
+            "url": "https://gd.eppo.int/download/standard/89/pm4-010-2-en.pdf#page=1"
+          },
+          {
+            "label": {
+              "sr": "Naktuinbouw: Inspekcije sadnog materijala",
+              "en": "Naktuinbouw: Plant material inspections"
+            },
+            "url": "https://www.naktuinbouw.com/inspections"
+          },
+          {
+            "label": {
+              "sr": "Naktuinbouw: Pravilnik o kontroli (PDF)",
+              "en": "Naktuinbouw: Inspection regulations (PDF)"
+            },
+            "url": "https://www.naktuinbouw.com/download?guid=a5a3051d-bfe8-d46e-faa7-544bbf5dad69#page=12"
+          }
+        ]
+      },
+      {
+        "title": {
+          "sr": "Šest stvari koje treba proveriti pre kupovine",
+          "en": "Six things to check before buying"
+        },
+        "body": {
+          "sr": "1. Tačan naziv sorte i tip sadnice koji odgovaraju planiranom načinu uzgoja.\n2. Dokumentovano poreklo i deklarisanu kategoriju sadnog materijala.\n3. Oznaku partije, koja povezuje sadnice sa deklaracijom i pratećim dokumentima.\n4. Fitosanitarnu dokumentaciju kada je primenljiva i potvrde o kvalitetu za konkretnu isporuku.\n5. Stanje korena, korenovog vrata i izdanaka pri prijemu; tražite stručnu procenu za sumnjive promene.\n6. Pouzdanost dobavljača, uslove čuvanja i transporta, kao i ukupne troškove zasada umesto poređenja samo cene po sadnici.",
+          "en": "1. Exact cultivar name and plant type suited to the intended growing method.\n2. Documented origin and declared planting material category.\n3. A batch identifier that connects the plants with their label and supporting documents.\n4. Phytosanitary records where applicable and quality documentation for the specific delivery.\n5. Condition of the roots, root collar and canes upon receipt; seek expert assessment of suspicious changes.\n6. Supplier reliability, storage and transport conditions, and total establishment costs rather than comparing only the price per plant."
+        }
+      },
+      {
+        "title": {
+          "sr": "Planirajte zasad na osnovu činjenica, ne samo cene",
+          "en": "Plan your plantation on facts, not just price"
+        },
+        "body": {
+          "sr": "INSA K.M.A. FIELDS uvozi sertifikovane sadnice maline iz Holandije. U našoj ponudi su sorte Ofelia SO, Dolomia Plus i Enrosadira, sa različitim karakteristikama ploda, terminima sazrevanja i mogućnostima proizvodnje. Uporedite tehničke profile i odaberite sortu prema tržištu, tehnologiji uzgoja i planiranoj berbi. Na stranici Sertifikati i licence možete saznati više o dokumentaciji.\n\nPre nego što rezervišete sadnice, razgovarajmo o planu zasada, poreklu sadnog materijala i potrebnim podacima za isporuku. Dobra odluka u rasadniku je prvi korak, a uspeh se zatim gradi kvalitetnim vođenjem proizvodnje tokom svake sezone.",
+          "en": "INSA K.M.A. FIELDS imports certified raspberry plants from the Netherlands. Our range includes Ofelia SO, Dolomia Plus and Enrosadira, each with distinct fruit characteristics, ripening windows and production options. Compare their technical profiles and select a cultivar according to your market, growing system and planned harvest. Learn more about documentation on our Certificates and Licences page.\n\nBefore reserving plants, let's discuss your plantation plan, the origin of the material and the details needed for delivery. A sound nursery decision is the first step; success then depends on good crop management throughout every season."
+        }
+      }
+    ],
+    "related": [
+      "/sadnice",
+      "/sadnice/ofelia-so",
+      "/sadnice/dolomia-plus",
+      "/sadnice/enrosadira",
+      "/sertifikati-i-licence"
+    ],
+    "phoneConsultation": true
+  },
+  {
     "slug": "zimska-berba-maline",
     "date": "2026-12-24",
     "image": "/news/zimska-berba.webp",
-    "category": {"sr":"Iz proizvodnje","en":"From the nursery and fields"},
-    "alt": {"sr":"Plastenici INSA KMA okruženi snegom, kadar iz zimskog snimka","en":"INSA KMA greenhouses surrounded by snow, still from the winter video"},
-    "title": {"sr":"Napolju sneg, unutra berba maline","en":"Snow outside, raspberries being harvested inside"},
-    "description": {"sr":"Pogledajte zimsku berbu INSA KMA i saznajte zašto zaštićeni prostor i kontrolisano gajenje imaju važnu ulogu u planiranju berbe.","en":"Watch INSA KMA’s winter harvest and explore the role of protected growing and controlled cultivation in harvest planning."},
+    "category": {
+      "sr": "Iz proizvodnje",
+      "en": "From the nursery and fields"
+    },
+    "alt": {
+      "sr": "Plastenici INSA KMA okruženi snegom, kadar iz zimskog snimka",
+      "en": "INSA KMA greenhouses surrounded by snow, still from the winter video"
+    },
+    "title": {
+      "sr": "Napolju sneg, unutra berba maline",
+      "en": "Snow outside, raspberries being harvested inside"
+    },
+    "description": {
+      "sr": "Pogledajte zimsku berbu INSA KMA i saznajte zašto zaštićeni prostor i kontrolisano gajenje imaju važnu ulogu u planiranju berbe.",
+      "en": "Watch INSA KMA’s winter harvest and explore the role of protected growing and controlled cultivation in harvest planning."
+    },
     "sections": [
-      {"title":{"sr":"Snimci iz naše proizvodnje","en":"Footage from our production"},"body":{"sr":"Na snimku iz naših plastenika vidi se kontrast: sneg napolju i berba maline unutra. Ovo je primer iz stvarne proizvodnje, a ne obećanje da se ista sezona berbe može postići u svakom zasadu.","en":"Footage from our greenhouses shows the contrast between snow outside and raspberries being harvested inside. It is a real production example, not a promise that every plantation can achieve the same harvest season."}},
-      {"title":{"sr":"Šta treba planirati pre izbora sistema?","en":"What should growers plan before choosing a system?"},"body":{"sr":"Izbor sorte, zaštićenog prostora, navodnjavanja, supstrata i termina sadnje treba posmatrati zajedno. Produžena sezona zavisi od konkretnih uslova, opreme i vođenja proizvodnje.","en":"Cultivar, protected growing structure, irrigation, substrate and planting dates should be considered together. An extended season depends on growing conditions, equipment and crop management."}}
+      {
+        "title": {
+          "sr": "Snimci iz naše proizvodnje",
+          "en": "Footage from our production"
+        },
+        "body": {
+          "sr": "Na snimku iz naših plastenika vidi se kontrast: sneg napolju i berba maline unutra. Ovo je primer iz stvarne proizvodnje, a ne obećanje da se ista sezona berbe može postići u svakom zasadu.",
+          "en": "Footage from our greenhouses shows the contrast between snow outside and raspberries being harvested inside. It is a real production example, not a promise that every plantation can achieve the same harvest season."
+        }
+      },
+      {
+        "title": {
+          "sr": "Šta treba planirati pre izbora sistema?",
+          "en": "What should growers plan before choosing a system?"
+        },
+        "body": {
+          "sr": "Izbor sorte, zaštićenog prostora, navodnjavanja, supstrata i termina sadnje treba posmatrati zajedno. Produžena sezona zavisi od konkretnih uslova, opreme i vođenja proizvodnje.",
+          "en": "Cultivar, protected growing structure, irrigation, substrate and planting dates should be considered together. An extended season depends on growing conditions, equipment and crop management."
+        }
+      }
     ],
-    "related":["/intervjui","/sadnice","/supstrat/malina"],
-    "youtube":"https://www.youtube.com/@insakmafields"
+    "related": [
+      "/intervjui",
+      "/sadnice",
+      "/supstrat/malina"
+    ],
+    "youtube": "https://www.youtube.com/@insakmafields"
   },
   {
     "slug": "izbor-sertifikovanih-sadnica-maline",
     "date": "2026-12-24",
     "image": "/dutch-raspberry-plant.webp",
-    "category":{"sr":"Sadnice","en":"Raspberry plants"},
-    "alt":{"sr":"Sadnica maline iz holandskog rasadnika","en":"Raspberry plant from a Dutch nursery"},
-    "title":{"sr":"Kako izabrati sertifikovane sadnice maline","en":"How to choose certified raspberry plants"},
-    "description":{"sr":"Praktična lista provera pre rezervacije sadnica maline: poreklo, dokumentacija, sorta, količina i plan sadnje.","en":"A practical checklist before reserving raspberry plants: origin, documentation, cultivar, quantity and planting plan."},
-    "sections":[
-      {"title":{"sr":"Proverite poreklo i dokumentaciju","en":"Check origin and documentation"},"body":{"sr":"Zatražite naziv sorte, podatke o rasadniku, oznaku partije i prateću dokumentaciju. INSA KMA uvozi sertifikovane sadnice iz Holandije. Izgled sadnice nije zamena za dokumentovan zdravstveni status.","en":"Ask for the cultivar name, nursery information, batch identification and supporting documentation. INSA KMA imports certified plants from the Netherlands. The appearance of a plant is not a substitute for documented plant health status."}},
-      {"title":{"sr":"Uskladite sortu i plan zasada","en":"Match the cultivar to your planting plan"},"body":{"sr":"U ponudi su Enrosadira® i Ofelia®. Pre rezervacije uporedite njihove karakteristike sa ciljnim tržištem, raspoloživim prostorom i sistemom gajenja. Za planiranje maline polazimo od 2–3 sadnice po dužnom metru reda; konačan raspored zavisi od sistema.","en":"Our range includes Enrosadira® and Ofelia®. Before reserving plants, compare their characteristics with your target market, available space and growing system. For raspberry planning, start with 2–3 plants per linear metre of row; the final layout depends on the system."}},
-      {"title":{"sr":"Pripremite podatke za rezervaciju","en":"Prepare information for your reservation"},"body":{"sr":"Zabeležite ukupnu dužinu redova, željenu sortu, okvirnu količinu, mesto isporuke i termin sadnje. Ako planirate podsticaje, proverite uslove aktuelnog javnog poziva i potrebna dokumenta pre naručivanja.","en":"Record the total row length, preferred cultivar, estimated quantity, delivery location and planting date. If applying for support, check the current public call and required documents before ordering."}}
+    "category": {
+      "sr": "Sadnice",
+      "en": "Raspberry plants"
+    },
+    "alt": {
+      "sr": "Sadnica maline iz holandskog rasadnika",
+      "en": "Raspberry plant from a Dutch nursery"
+    },
+    "title": {
+      "sr": "Kako izabrati sertifikovane sadnice maline",
+      "en": "How to choose certified raspberry plants"
+    },
+    "description": {
+      "sr": "Praktična lista provera pre rezervacije sadnica maline: poreklo, dokumentacija, sorta, količina i plan sadnje.",
+      "en": "A practical checklist before reserving raspberry plants: origin, documentation, cultivar, quantity and planting plan."
+    },
+    "sections": [
+      {
+        "title": {
+          "sr": "Proverite poreklo i dokumentaciju",
+          "en": "Check origin and documentation"
+        },
+        "body": {
+          "sr": "Zatražite naziv sorte, podatke o rasadniku, oznaku partije i prateću dokumentaciju. INSA KMA uvozi sertifikovane sadnice iz Holandije. Izgled sadnice nije zamena za dokumentovan zdravstveni status.",
+          "en": "Ask for the cultivar name, nursery information, batch identification and supporting documentation. INSA KMA imports certified plants from the Netherlands. The appearance of a plant is not a substitute for documented plant health status."
+        }
+      },
+      {
+        "title": {
+          "sr": "Uskladite sortu i plan zasada",
+          "en": "Match the cultivar to your planting plan"
+        },
+        "body": {
+          "sr": "U ponudi su Ofelia SO, Dolomia Plus i Enrosadira. Pre rezervacije uporedite njihove karakteristike sa ciljnim tržištem, raspoloživim prostorom i sistemom gajenja. Za planiranje maline polazimo od 2–3 sadnice po dužnom metru reda; konačan raspored zavisi od sistema.",
+          "en": "Our range includes Ofelia SO, Dolomia Plus and Enrosadira. Before reserving plants, compare their characteristics with your target market, available space and growing system. For raspberry planning, start with 2–3 plants per linear metre of row; the final layout depends on the system."
+        }
+      },
+      {
+        "title": {
+          "sr": "Pripremite podatke za rezervaciju",
+          "en": "Prepare information for your reservation"
+        },
+        "body": {
+          "sr": "Zabeležite ukupnu dužinu redova, željenu sortu, okvirnu količinu, mesto isporuke i termin sadnje. Ako planirate podsticaje, proverite uslove aktuelnog javnog poziva i potrebna dokumenta pre naručivanja.",
+          "en": "Record the total row length, preferred cultivar, estimated quantity, delivery location and planting date. If applying for support, check the current public call and required documents before ordering."
+        }
+      }
     ],
-    "related":["/sadnice","/sertifikati-i-licence","/kalkulator","/subvencije"]
+    "related": [
+      "/sadnice",
+      "/sertifikati-i-licence",
+      "/kalkulator",
+      "/subvencije"
+    ]
   },
   {
-    "slug":"izbor-kokosovog-supstrata",
-    "date":"2026-12-24",
-    "image":"/insa-remmy-in-line.webp",
-    "category":{"sr":"Supstrat","en":"Coco coir"},
-    "alt":{"sr":"Asortiman kokosovog supstrata INSA REMMY","en":"INSA REMMY coco coir product range"},
-    "title":{"sr":"Kako izabrati kokosov supstrat za svoju kulturu","en":"How to choose coco coir for your crop"},
-    "description":{"sr":"Uporedite zapreminu, oblik pakovanja, sastav i drenažu kokosovog supstrata pre planiranja zasada ili plastenika.","en":"Compare volume, packaging, composition and drainage before planning a plantation or greenhouse with coco coir."},
-    "sections":[
-      {"title":{"sr":"Počnite od kulture i sistema","en":"Start with the crop and growing system"},"body":{"sr":"Za gajenje direktno u vreći razmotrite otvorene vreće i horizontalna pakovanja. Ako već imate posude, uporedite presovane blokove prema zapremini nakon natapanja. Za rasad postoje kocke. U katalogu INSA REMMY odaberite kulturu i proverite dostupna pakovanja.","en":"For direct planting, consider open-top or horizontal grow bags. If you already have containers, compare compressed blocks using their expanded volume. Starter cubes are available for nursery use. Select your crop in the INSA REMMY catalogue and check the available packages."}},
-      {"title":{"sr":"Pročitajte tehničku deklaraciju","en":"Read the technical specification"},"body":{"sr":"pH opisuje kiselost, a EC električnu provodljivost kao pokazatelj rastvorenih soli. Vrednosti na deklaraciji odnose se na supstrat pre upotrebe i nisu univerzalni recept za hranljivi rastvor. Kod neispiranih vlakana EC nije naveden u tehničkoj specifikaciji; proverite podatke za konkretno pakovanje.","en":"pH describes acidity, while electrical conductivity (EC) indicates dissolved salts. Specification values apply to unused substrate and are not a universal nutrient solution recipe. EC is not stated in the specification for unwashed fibre; check the details for the particular product."}},
-      {"title":{"sr":"Uskladite drenažu i zalivanje","en":"Match drainage and irrigation"},"body":{"sr":"Pre naručivanja navedite dimenzije posude ili vreće, broj biljaka, raspored otvora i kapaljki. INSA KMA je ovlašćeni distributer REMMY kokosovog supstrata iz Indije; proveravamo dostupnost i odgovarajući format za vašu proizvodnju.","en":"Before ordering, specify the container or bag dimensions, plant count, hole pattern and dripper spacing. INSA KMA is an authorised distributor of REMMY coco coir from India; we help check availability and identify an appropriate format for your production."}}
+    "slug": "izbor-kokosovog-supstrata",
+    "date": "2026-12-24",
+    "image": "/insa-remmy-in-line.webp",
+    "category": {
+      "sr": "Supstrat",
+      "en": "Coco coir"
+    },
+    "alt": {
+      "sr": "Asortiman kokosovog supstrata INSA ACTIVE PLUS",
+      "en": "INSA ACTIVE PLUS coco coir product range"
+    },
+    "title": {
+      "sr": "Kako izabrati kokosov supstrat za svoju kulturu",
+      "en": "How to choose coco coir for your crop"
+    },
+    "description": {
+      "sr": "Uporedite zapreminu, oblik pakovanja, sastav i drenažu kokosovog supstrata pre planiranja zasada ili plastenika.",
+      "en": "Compare volume, packaging, composition and drainage before planning a plantation or greenhouse with coco coir."
+    },
+    "sections": [
+      {
+        "title": {
+          "sr": "Počnite od kulture i sistema",
+          "en": "Start with the crop and growing system"
+        },
+        "body": {
+          "sr": "Za gajenje direktno u vreći razmotrite otvorene vreće i horizontalna pakovanja. Ako već imate posude, uporedite presovane blokove prema zapremini nakon natapanja. Za rasad postoje kocke. U katalogu INSA ACTIVE PLUS odaberite kulturu i proverite dostupna pakovanja.",
+          "en": "For direct planting, consider open-top or horizontal grow bags. If you already have containers, compare compressed blocks using their expanded volume. Starter cubes are available for nursery use. Select your crop in the INSA ACTIVE PLUS catalogue and check the available packages."
+        }
+      },
+      {
+        "title": {
+          "sr": "Pročitajte tehničku deklaraciju",
+          "en": "Read the technical specification"
+        },
+        "body": {
+          "sr": "pH opisuje kiselost, a EC električnu provodljivost kao pokazatelj rastvorenih soli. Vrednosti na deklaraciji odnose se na supstrat pre upotrebe i nisu univerzalni recept za hranljivi rastvor. Kod neispiranih vlakana EC nije naveden u tehničkoj specifikaciji; proverite podatke za konkretno pakovanje.",
+          "en": "pH describes acidity, while electrical conductivity (EC) indicates dissolved salts. Specification values apply to unused substrate and are not a universal nutrient solution recipe. EC is not stated in the specification for unwashed fibre; check the details for the particular product."
+        }
+      },
+      {
+        "title": {
+          "sr": "Uskladite drenažu i zalivanje",
+          "en": "Match drainage and irrigation"
+        },
+        "body": {
+          "sr": "Pre naručivanja navedite dimenzije posude ili vreće, broj biljaka, raspored otvora i kapaljki. INSA KMA distribuira INSA ACTIVE PLUS kokosov supstrat iz Indije; proveravamo dostupnost i odgovarajući format za vašu proizvodnju.",
+          "en": "Before ordering, specify the container or bag dimensions, plant count, hole pattern and dripper spacing. INSA KMA distributes INSA ACTIVE PLUS coco coir from India; we help check availability and identify an appropriate format for your production."
+        }
+      }
     ],
-    "related":["/supstrat","/supstrat/malina","/kalkulator"]
+    "related": [
+      "/supstrat",
+      "/supstrat/malina",
+      "/kalkulator"
+    ]
   }
 ]

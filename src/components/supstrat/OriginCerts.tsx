@@ -19,18 +19,18 @@ export function OriginCerts() {
       <p className="mt-4 max-w-3xl leading-relaxed">{t("INSA KMA Fields uvozi i distribuira kokosov supstrat proizvođača REMMY. Oznake koje proizvođač objavljuje odnose se na različite proizvode i uslove proizvodnje.", "INSA KMA Fields imports and distributes REMMY coir. The marks published by the manufacturer have different scopes across products and production practices.")}</p>
       <div className="mt-7 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {SUBSTRATE_CERTS.map(cert => <article key={cert.id} className="bg-white rounded-xl p-5 border border-pine-800/10">
-          <img src={cert.img} alt="" loading="lazy" width="160" height="92" className="h-20 w-full object-contain mb-4" />
+          <img src={cert.img} alt="" loading="lazy" width="160" height="92" style={{backgroundColor:"#fff"}} className="h-20 w-full object-contain mb-4" />
           <h3 className="text-xl font-display font-bold text-pine-950">{cert.name}</h3>
           <p className="mt-2 text-sm leading-relaxed">{explanations[cert.id]}</p>
         </article>)}
       </div>
       <div className="mt-7 flex flex-wrap gap-4">
-        <a href={t("/dokumenta/remmy-spec-sr.pdf","/dokumenta/remmy-spec-en.pdf")} download className="btn btn-pine px-5 py-3">{t("Tehnički listovi (PDF)", "Technical sheets (PDF)")} ↓</a>
-        <a href={t("/dokumenta/remmy-oznake-sr.pdf","/dokumenta/remmy-oznake-en.pdf")} download className="btn btn-ghost px-5 py-3">{t("Vodič kroz oznake (PDF)", "Guide to marks (PDF)")} ↓</a>
+        <a href={t("/dokumenta/insa-active-plus-spec-sr.pdf","/dokumenta/insa-active-plus-spec-en.pdf")} download className="btn btn-pine px-5 py-3">{t("Tehnički listovi (PDF)", "Technical sheets (PDF)")} ↓</a>
+        <a href={t("/dokumenta/insa-active-plus-marks-sr.pdf","/dokumenta/insa-active-plus-marks-en.pdf")} download className="btn btn-ghost px-5 py-3">{t("Vodič kroz oznake (PDF)", "Guide to marks (PDF)")} ↓</a>
       </div>
       <p className="mt-4 text-sm">{t("Dokumente je pripremio uvoznik INSA KMA Fields. Za originalni sertifikat proizvođača pošaljite naziv pakovanja i, ako ga imate, broj partije.", "These documents were prepared by the importer, INSA KMA Fields. To request the manufacturer’s certificate, send the product name and batch number if available.")}</p>
       <div className="mt-7 flex flex-wrap gap-5 items-center justify-between">
-        <p className="max-w-2xl leading-relaxed">{t("Za puferisani INSA REMMY sa sertifikatom RHP garantujemo pH 5,5–6,5 i EC ispod 0,2 mS/cm. Za neisprana vlakna važi posebna specifikacija.", "For RHP-certified buffered INSA REMMY, we guarantee pH 5.5–6.5 and EC below 0.2 mS/cm. Unwashed fibre has a separate specification.")}</p>
+        <p className="max-w-2xl leading-relaxed">{t("Prema katalogu, isprani i puferisani formati imaju pH 5,5–6,5 i EC ispod 0,2 mS/cm. Za neisprana vlakna važi posebna specifikacija.", "According to the catalogue, washed and buffered formats have pH 5.5–6.5 and EC below 0.2 mS/cm. Unwashed fibre has a separate specification.")}</p>
       </div>
     </div>
   </section>;

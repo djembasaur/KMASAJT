@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Tipovi i interfejsi za kulture + kombinovani podaci
+   INSA ACTIVE PLUS — Tipovi i interfejsi za kulture + kombinovani podaci
    ───────────────────────────────────────────────────────────── */
 
 import { getPackagesForCulture } from './substratePackages';
@@ -24,7 +24,7 @@ export type CultureGroup = 'Bobičasto voće' | 'Povrće' | 'Cveće';
 
 export type CultureIcon = 'berry' | 'drop' | 'leaf' | 'sun' | 'flower';
 
-export type CultureMixType = 'Active' | 'Active Plus' | 'Prosper' | 'Prosper Plus' | 'Blossom' | 'Blossom+';
+export type CultureMixType = 'INSA ACTIVE PLUS';
 
 export interface CultureData {
   slug: CultureSlug;

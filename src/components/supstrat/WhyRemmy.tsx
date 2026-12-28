@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Zašto INSA REMMY (Sekcija 7)
+   INSA ACTIVE PLUS — Zašto INSA ACTIVE PLUS (Sekcija 7)
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";
@@ -10,7 +10,7 @@ export function WhyRemmy() {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
       <Reveal className="text-center max-w-3xl mx-auto mb-12">
-        <Kicker>Zašto INSA REMMY</Kicker>
+        <Kicker>Zašto INSA ACTIVE PLUS</Kicker>
         <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
           Supstrat koji <em className="italic text-rasp-600">odgovara vašem načinu gajenja</em>
         </h2>

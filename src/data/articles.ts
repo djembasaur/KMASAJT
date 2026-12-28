@@ -68,12 +68,14 @@ export const ARTICLES: Article[] = [
   },
   {
     cat: "Sadnice",
-    title: "Remontantne sorte za intenzivnu proizvodnju: Enrosadira, Ofelia",
+    title: "Ofelia SO, Dolomia Plus i Enrosadira: izbor sorte",
     mins: 6,
-    excerpt: "Dve sorte razvijene i selekcionisane za profesionalnu proizvodnju — gde se prinos, klasa i ujednačenost mere unapred.",
+    excerpt: "Tri remontantne sorte za profesionalnu proizvodnju, sa različitim terminima berbe, osobinama ploda i načinima plasmana.",
     body: [
-      "Enrosadira® je stabilna i pouzdana: krupan, čvrst plod, visok procenat prve klase i produžena sezona berbe. Odlično se slaže sa kokosovim supstratom, što je čini prvim izborom za intenzivne sisteme.",
-      "Ofelia® je rana i rodna sorta izvanrednog kvaliteta, sa ujednačenim razvojem izdanaka koji olakšava planiranje berbe u kontrolisanim uslovima. Kombinacijom sorti pokrivate sezonu i različite tržišne kanale.",
+      "Ofelia SO je rana jesenja sorta za sveže tržište, sa ujednačenim jarkocrvenim plodovima, lakim branjem i veoma dobrom postberbenom trajnošću.",
+      "Dolomia Plus se izdvaja veoma visokom čvrstinom ploda, otpornom pokožicom i veoma lakim odvajanjem. Pogodna je za mašinsko branje.",
+      "Enrosadira ima krupne, svetlocrvene plodove i omogućava planiranje produžene sezone uz upravljanje remontantnim izdancima.",
+      "Uporedite sortne karakteristike, tehnologiju gajenja i ciljno tržište. Rezultati pojedinačnih ogleda nisu direktno uporedivi i nisu garantovani.",
     ],
   },
   {

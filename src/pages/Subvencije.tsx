@@ -51,7 +51,7 @@ function SubsidyCalc() {
       ar: { sr: "Površina (ari)", en: "Area (ares)" },
       sys: { sr: "Sistem gajenja", en: "Growing system" },
       p: { sr: "Saksije / vreće sa supstratom", en: "Pots / bags with substrate" },
-      d: { sr: "Dvorodne sorte u zemlji (Enrosadira®, Ofelia®)", en: "In-ground remontant varieties (Enrosadira®, Ofelia®)" },
+      d: { sr: "Dvorodne sorte u zemlji (Ofelia SO, Dolomia Plus, Enrosadira)", en: "In-ground remontant varieties (Ofelia SO, Dolomia Plus, Enrosadira)" },
       s: { sr: "Jednorodne sorte", en: "Single-cropping" },
       pl: { sr: "Broj sadnica", en: "Number of seedlings" },
       c: { sr: "Proverite", en: "Check" },
@@ -303,7 +303,7 @@ function Steps() {
   );
 }
 
-/* ── Sekcija 5 — Zašto INSA REMMY / INSA KMA Fields ────────── */
+/* ── Sekcija 5 — Zašto INSA ACTIVE PLUS / INSA KMA Fields ────────── */
 function WhyInsaKma() {
   return (
     <section className="bg-pine-950 dark-rows text-cream relative overflow-hidden">
@@ -319,7 +319,7 @@ function WhyInsaKma() {
             Izbor sadnica <em className="italic text-honey-300">i supstrata</em>
           </h2>
           <p className="mt-5 text-[16px] leading-relaxed text-sage-200/90">
-            Iz Holandije uvozimo sertifikovane sadnice maline sorti Enrosadira® i Ofelia®. Pre nabavke supstrata INSA REMMY proverite da li javni poziv obuhvata troškove pripreme zemljišta za vaš sistem gajenja.
+            {english ? "We import certified Ofelia SO, Dolomia Plus and Enrosadira raspberry plants from the Netherlands. Before purchasing, check the current public call and whether it covers planting material and coir preparation costs for your production system." : "Iz Holandije uvozimo sertifikovane sadnice maline sorti Ofelia SO, Dolomia Plus i Enrosadira. Pre nabavke proverite aktuelni javni poziv i da li pokriva sadni materijal i troškove pripreme supstrata za vaš sistem gajenja."}
           </p>
         </Reveal>
 
@@ -553,7 +553,7 @@ function ResultSection() {
             Planiranje novog malinjaka
           </h2>
           <p className="mt-5 text-[16px] leading-relaxed text-sage-200/90 max-w-xl">
-            Uz sertifikovane sadnice maline iz Holandije i supstrat INSA REMMY dobijate dokumentaciju o poreklu i kvalitetu. Pre kupovine proverite koje troškove obuhvata javni poziv.
+            Uz sertifikovane sadnice maline iz Holandije i supstrat INSA ACTIVE PLUS dobijate dokumentaciju o poreklu i kvalitetu. Pre kupovine proverite koje troškove obuhvata javni poziv.
           </p>
         </Reveal>
         <div className="mt-12 relative overflow-hidden bg-pine-800 rounded-xl aspect-[4/3]">

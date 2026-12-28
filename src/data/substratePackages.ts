@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Pakovanja supstrata (BEZ CENA!)
+   INSA ACTIVE PLUS — Pakovanja supstrata (BEZ CENA!)
    Izvor: G:\My Drive\INSA KMA\SUBSTRATE PICS\SUPSTRATE PAKOVANJA
    Stopa ekspanzije kokosovog treseta: ~12–15 L/kg
    ───────────────────────────────────────────────────────────── */
@@ -68,7 +68,7 @@ export const SUBSTRATE_PACKAGES: SubstratePackage[] = [
   },
   {
     id: 'open-top-22.5',
-    name: 'Otvorena vreća za borovnice — 22,5 L',
+    name: 'Otvorena vreća — 22,5 L',
     type: 'open-top',
     image: openTop225,
     dimensions: '30×30×25 cm',
@@ -77,8 +77,8 @@ export const SUBSTRATE_PACKAGES: SubstratePackage[] = [
     ec: '< 0.2 mS/cm',
     composition: '50% treset / 50% čips',
     perPalletOrBox: '380 kom/paleta',
-    cultures: ['borovnica'],
-    description: 'Pojačano puferisano, UV-otporne vreće za dugoročnu borovničarsku proizvodnju.',
+    cultures: ['malina', 'kupina', 'borovnica', 'jagoda', 'paradajz', 'krastavac', 'paprika', 'plavi-patlidzan', 'ruza'],
+    description: 'Pojačano puferisana, UV-otporna otvorena vreća od 22,5 L, dostupna za svih devet kultura; zapreminu birajte prema sistemu uzgoja.',
     buffered: true,
     washed: 'double',
   },

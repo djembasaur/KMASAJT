@@ -4,11 +4,12 @@ import { OriginCerts } from "../components/supstrat/OriginCerts";
 import { IMG } from "../data/constants";
 import { english } from "../i18n/language";
 import { Link } from "../lib/router";
+import { VARIETIES } from "../data/varieties";
 
 const t = (sr: string, en: string) => english ? en : sr;
 const steps = [
   [t("Poreklo i identitet sorte", "Origin and variety identity"),
-   t("Rasadnik vodi evidenciju o poreklu matičnih biljaka i njihovom razmnožavanju. Broj partije na etiketi povezuje sadnice koje preuzimate sa tom evidencijom. Tako možete da proverite od kog proizvođača dolazi vaša Ofelia SO ili Enrosadira.", "Nurseries record the origin of mother plants and their propagation. The lot number on the label connects the plants you receive to these records, identifying the nursery that grew your Ofelia SO or Enrosadira plants.")],
+   t("Rasadnik vodi evidenciju o poreklu matičnih biljaka i njihovom razmnožavanju. Broj partije na etiketi povezuje sadnice koje preuzimate sa tom evidencijom. Tako se proverava sledljivost konkretne partije sorti Ofelia SO, Dolomia Plus i Enrosadira.", "Nurseries record the origin of mother plants and their propagation. The lot number on the label connects the plants you receive to these records, allowing traceability of each Ofelia SO, Dolomia Plus and Enrosadira lot.")],
   [t("Kontrole u rasadniku", "Nursery inspections"),
    t("Holandska inspekcijska služba Naktuinbouw proverava proizvodnju sadnog materijala. Kontrole obuhvataju dokumentaciju, sortnu autentičnost i zdravstveno stanje biljaka. Uz vizuelne preglede, prema programu kontrole uzimaju se uzorci za laboratorijska ispitivanja.", "The Dutch inspection service Naktuinbouw checks nursery production. Inspections cover records, variety identity and plant health. Visual checks may be supplemented by laboratory testing under the applicable inspection programme.")],
   [t("Fitosanitarna kontrola pri izvozu", "Plant health checks before export"),
@@ -49,11 +50,11 @@ export default function Sertifikati() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid lg:grid-cols-2 gap-10 items-center">
         <div>
           <h2 className="font-display text-3xl font-black">{t("Šta pokriva licenca za sortu?", "What does a variety licence cover?")}</h2>
-          <p className="mt-4 leading-relaxed">{t("Za zaštićenu sortu licenca određuje ko sme da je razmnožava i pod kojim uslovima. Američki patenti u nastavku opisuju sorte i njihove osobine. Za proveru ovlašćenja određenog rasadnika ili sertifikata partije zatražite odgovarajuću dokumentaciju.", "A licence sets out who may propagate a protected variety and under what conditions. The US patents linked here describe the varieties and their traits. To verify a particular nursery’s authorisation or a lot certificate, request the relevant documents.")}</p>
+          <p className="mt-4 leading-relaxed">{t("Za zaštićenu sortu licenca određuje ko sme da je razmnožava i pod kojim uslovima. Za svaku sortu i konkretnu partiju sadnog materijala proveravaju se odgovarajuća dokumentacija, sledljivost i ovlašćenja prema važećim propisima. Informacije o dokumentima zatražite od našeg tima.", "A licence sets out who may propagate a protected variety and under what conditions. The US patents linked here describe the varieties and their traits. To verify a particular nursery’s authorisation or a lot certificate, request the relevant documents.")}</p>
         </div>
         <div className="divide-y divide-cream/20">
-          {[["Ofelia SO", "PP35680"], ["Enrosadira", "PP28138"]].map(([name,id]) => <a className="flex justify-between flex-wrap gap-2 py-4 items-center hover:underline" key={id} href={"https://patents.justia.com/patent/"+id}><strong className="font-display text-xl">{name}</strong><span className="text-honey-300">{t("Američki patent", "US patent")} {id} ↗</span></a>)}
-          <a className="block py-4 text-honey-300" hrefLang="en" href="/images/ofelia/Ofelia-SO-2026.pdf">Ofelia SO · {t("Tehnički list oplemenjivača", "Breeder’s technical sheet")} (PDF) ↓</a>
+          {VARIETIES.map(v => <Link className="flex justify-between flex-wrap gap-2 py-4 items-center hover:underline" key={v.id} to={v.route}><strong className="font-display text-xl">{v.name}</strong><span className="text-honey-300">{t("Profil i tehnički podaci","Profile and technical data")} →</span></Link>)}
+          <p className="pt-4 text-sm text-sage-200">{t("Dokumentacija se odnosi na konkretnu partiju i proverava se pre isporuke.","Documentation relates to the specific lot and is checked before delivery.")}</p>
         </div>
       </div>
     </section>

@@ -65,7 +65,7 @@ export const TICKER = [
   "EU-sertifikovane sadnice iz Holandije",
   "Dostava širom Srbije",
   english ? "Raspberry grants and IPARD III" : "Podsticaji za malinu i IPARD III",
-  "Enrosadira® · Ofelia®",
+  "Ofelia SO · Dolomia Plus · Enrosadira",
   "Kokosov supstrat: pH 5.5–6.5 · EC < 0.2 mS/cm",
 ];
 
@@ -77,7 +77,7 @@ export const STATS = [
 ];
 
 export const INTERESTS = [
-  "Sadnice maline (Enrosadira / Ofelia)",
+  "Sadnice maline (Ofelia SO / Dolomia Plus / Enrosadira)",
   "Kokosov supstrat",
   "Sadnice + supstrat",
   "Subvencije i dokumentacija",

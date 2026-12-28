@@ -12,6 +12,10 @@ import Home from "./pages/Home";
 import Supstrat from "./pages/Supstrat";
 import CropDetailPage from "./pages/CropDetail";
 import Sadnice from "./pages/Sadnice";
+import { findVariety } from "./data/varieties";
+import { findSubstrateCategory } from "./data/substrateCategories";
+import SubstrateCategoryProfile from "./pages/SubstrateCategoryProfile";
+import { VarietyProfilePage } from "./components/VarietyCatalog";
 import Subvencije from "./pages/Subvencije";
 import Kalkulator from "./pages/Kalkulator";
 import ONama from "./pages/ONama";
@@ -20,7 +24,7 @@ import Kontakt from "./pages/Kontakt";
 import ThankYou from "./pages/ThankYou";
 
 const CROP_TITLES = Object.fromEntries(
-  CROPS.map((c) => [c.to, `Kokosov supstrat za ${c.nameAcc} | INSA REMMY`])
+  CROPS.map((c) => [c.to, `Kokosov supstrat za ${c.nameAcc} | INSA ACTIVE PLUS`])
 ) as Partial<Record<Route, string>>;
 
 const CROP_DESCRIPTIONS = Object.fromEntries(
@@ -34,8 +38,8 @@ const CROP_PAGES = Object.fromEntries(
 const TITLES: Record<Route, string> = {
   ...CROP_TITLES,
   "/": "INSA KMA Fields — Sertifikovane sadnice maline i kokosov supstrat",
-  "/supstrat": "Kokosov supstrat za voće i povrće | INSA REMMY",
-  "/sadnice": "INSA KMA Fields — Sadnice maline (Enrosadira, Ofelia)",
+  "/supstrat": "Kokosov supstrat za voće i povrće | INSA ACTIVE PLUS",
+  "/sadnice": "INSA KMA Fields — Sadnice maline (Ofelia SO, Dolomia Plus, Enrosadira)",
   "/subvencije": "Subvencije za malinu — nacionalne mere i IPARD | INSA KMA",
   "/o-nama": "INSA KMA Fields — O nama, partner u proizvodnji",
   "/baza-znanja": "INSA KMA Fields — Baza znanja: sadnice, supstrat, subvencije",
@@ -46,42 +50,42 @@ const TITLES: Record<Route, string> = {
 
 const DESCRIPTIONS: Record<Route, string> = {
   ...CROP_DESCRIPTIONS,
-  "/": "EU-sertifikovane sadnice maline (Enrosadira, Ofelia) iz Holandije i kokosov supstrat za klimu Srbije. Subvencije 40–70%, dostava Srbijom.",
-  "/supstrat": "INSA REMMY kokosov supstrat za voće i povrće. Ispran i puferisan kokos bez treseta, u pakovanjima od 1,5 do 80 litara. Pogledajte preporuke po kulturama.",
-  "/sadnice": "EU-sertifikovane sadnice maline Enrosadira i Ofelia iz rasadnika Holandije — dokumentovano poreklo i ograničene godišnje rezervacije.",
+  "/": "EU-sertifikovane sadnice maline (Ofelia SO, Dolomia Plus, Enrosadira) iz Holandije i kokosov supstrat za klimu Srbije. Subvencije 40–70%, dostava Srbijom.",
+  "/supstrat": "INSA ACTIVE PLUS: četiri formata kokosovog supstrata, pregled sastava, pakovanja, namene i pripreme.",
+  "/sadnice": "EU-sertifikovane sadnice maline Ofelia SO, Dolomia Plus i Enrosadira iz rasadnika Holandije — dokumentovano poreklo i ograničene godišnje rezervacije.",
   "/subvencije": "Uporedite nacionalne podsticaje i IPARD III za novi malinjak. Proverite gustinu sadnje, rokove i dokumentaciju za sadnice i supstrat.",
   "/o-nama": "INSA KMA Fields — partner u proizvodnji maline: uvoz sertifikovanih sadnica i kokosovog supstrata uz stručnu podršku od planiranja zasada do berbe i subvencija.",
-  "/baza-znanja": "Praktični vodič za proizvođače: izbor sadnica i supstrata, kalkulacije, dokumentacija i uslovi podsticaja.",
+  "/baza-znanja": "Praktični vodič za Ofelia SO, Dolomia Plus i Enrosadira: sortne osobine, berba, sadnice, supstrat, dokumentacija i uslovi podsticaja.",
   "/kontakt": "Zatražite ponudu za sadnice maline i kokosov supstrat — pozovite 064 8648 522 ili pišite na sandra.capin@insakma.com. Dostava širom Srbije, stručna podrška.",
-  "/kalkulator": "Izračunajte koliko sertifikovanih sadnica i INSA REMMY kokosovog supstrata treba za vaš zasad — RHP sertifikat, pH 5.5–6.5, EC < 0.2 mS/cm, holandsko poreklo sadnica i agronomska podrška. Subvencije 40–70%.",
+  "/kalkulator": "Izračunajte broj sertifikovanih sadnica i vreća kokosovog supstrata INSA ACTIVE PLUS prema površini i gustini sadnje.",
   "/thankyou": "Vaš upit je primljen. Naš tim će vas kontaktirati u najkraćem roku. Kontakt: 064 8648 522 / sandra.capin@insakma.com. Pratite nas na YouTube, Instagram i Facebook.",
 } as Record<Route, string>;
 
 const SEARCH_COPY: Partial<Record<Route, [string, string, string, string]>> = {
-  "/baza-znanja": ["Baza znanja | INSA KMA Fields", "Praktični vodič za proizvođače: izbor sadnica i supstrata, kalkulacije, dokumentacija i uslovi podsticaja.", "Knowledge base | INSA KMA Fields", "Practical grower guide: plants, coco coir, calculations, documents and grant requirements."],
+  "/baza-znanja": ["Baza znanja | INSA KMA Fields", "Praktični vodič za Ofelia SO, Dolomia Plus i Enrosadira: sortne osobine, berba, sadnice, supstrat, dokumentacija i uslovi podsticaja.", "Knowledge base | INSA KMA Fields", "Practical grower guide to Ofelia SO, Dolomia Plus and Enrosadira: cultivars, harvests, coir, documents and grant requirements."],
   "/intervjui": [
     "Intervjui | INSA KMA Fields na TV B92", "Sandra Ćapin u emisiji Plodno i rodno o uzgoju maline u Mačvanskom Prnjavoru, izboru sadnica i kokosovom supstratu.",
     "Interviews | INSA KMA Fields on B92 TV", "Sandra Ćapin discusses raspberry production in Mačvanski Prnjavor, planting material and growing in coir on B92 TV.",
   ],
   "/sertifikati-i-licence": [
-    "Sertifikati i licence | INSA KMA Fields", "Šta znači sertifikovana sadnica iz Holandije i kako proveriti poreklo sadnica maline i oznake kokosovog supstrata REMMY.",
-    "Certificates and licences | INSA KMA Fields", "Learn how to check Dutch raspberry plant certification, trace a batch and understand REMMY coir quality marks.",
+    "Sertifikati i licence | INSA KMA Fields", "Šta znači sertifikovana sadnica iz Holandije i kako proveriti poreklo sadnica maline i oznake kokosovog supstrata INSA ACTIVE PLUS.",
+    "Certificates and licences | INSA KMA Fields", "Learn how to check Dutch raspberry plant certification, trace a batch and understand INSA ACTIVE PLUS coir quality marks.",
   ],
   "/supstrat": [
-    "Kokosov supstrat za voće, povrće i cveće | INSA REMMY",
+    "Kokosov supstrat za voće, povrće i cveće | INSA ACTIVE PLUS",
     "Izaberite kulturu i uporedite otvorene i horizontalne vreće, blokove i kocke za rasad po sastavu, dimenzijama i zapremini.",
-    "Coir for fruit, vegetables and flowers | INSA REMMY",
+    "Coir for fruit, vegetables and flowers | INSA ACTIVE PLUS",
     "Choose your crop and compare open-top bags, horizontal grow bags, coir blocks and starter cubes by composition, dimensions and volume.",
   ],
   "/supstrat/ruza": [
-    "Kokosov supstrat za cveće | INSA REMMY", "Blokovi kokosovog treseta za saksije i kocke za ožiljavanje reznica cveća.",
-    "Coir for flowers | INSA REMMY", "Compare coir blocks for pots and starter cubes for flower cuttings.",
+    "Kokosov supstrat za cveće | INSA ACTIVE PLUS", "Blokovi kokosovog treseta za saksije i kocke za ožiljavanje reznica cveća.",
+    "Coir for flowers | INSA ACTIVE PLUS", "Compare coir blocks for pots and starter cubes for flower cuttings.",
   ],
   "/sadnice": [
-    "Sadnice maline Enrosadira i Ofelia | INSA KMA Fields",
-    "Uporedite sorte maline Enrosadira i Ofelia. Pogledajte poreklo sertifikovanih sadnica, način rezervacije i kontakt za proveru dostupnosti.",
-    "Enrosadira and Ofelia raspberry plants | INSA KMA Fields",
-    "Compare Enrosadira and Ofelia raspberry plants, learn about their certified nursery origin and contact INSA KMA Fields to check availability.",
+    "Sadnice maline Ofelia SO, Dolomia Plus i Enrosadira | INSA KMA Fields",
+    "Uporedite Ofelia SO, Dolomia Plus i Enrosadira. Pogledajte poreklo sertifikovanih sadnica, način rezervacije i kontakt za proveru dostupnosti.",
+    "Ofelia SO, Dolomia Plus and Enrosadira raspberry plants | INSA KMA Fields",
+    "Compare Ofelia SO, Dolomia Plus and Enrosadira raspberry plants, learn about their certified nursery origin and contact INSA KMA Fields to check availability.",
   ],
   "/subvencije": [
     "Subvencije za malinu — nacionalne mere i IPARD | INSA KMA",
@@ -108,6 +112,8 @@ const PAGES: Record<Route, React.ComponentType> = {
 export default function App() {
   const route = useRoute();
   const article = findNews(route);
+  const variety = findVariety(route);
+  const category = findSubstrateCategory(route);
   const Page = route === "/aktuelnosti" || article ? NewsPage : PAGES[route];
   React.useEffect(() => {
     const anchor = location.hash.slice(1);
@@ -131,12 +137,12 @@ export default function App() {
     } else {
       robots?.remove();
     }
-    const copy = route === "/aktuelnosti" ? ["Aktuelnosti i stručni saveti | INSA KMA Fields", "Vesti iz proizvodnje i praktični saveti o sadnicama maline i kokosovom supstratu.", "News & Insights | INSA KMA Fields", "Production updates and practical advice on raspberry plants and coco coir."] : SEARCH_COPY[route];
+    const copy = route === "/aktuelnosti" ? ["Aktuelnosti i stručni saveti | INSA KMA Fields", "Vesti iz proizvodnje i praktični saveti o sadnicama maline i kokosovom supstratu.", "News & Insights | INSA KMA Fields", "Production updates and practical advice on raspberry plants and coco coir."] : variety?.meta ?? category?.meta ?? SEARCH_COPY[route];
     const title = article ? local(article.title) + " | INSA KMA Fields" : copy ? copy[english ? 2 : 0] : translate(TITLES[route]);
     const description = article ? local(article.description) : copy ? copy[english ? 3 : 1] : translate(DESCRIPTIONS[route]);
     const canonical = new URL((english ? "/en" : "") + (route === "/" ? route : `${route}/`), "https://www.insakma.com").href;
     const crop = CROPS.find(({ to }) => to === route);
-    const imagePath = article?.image ?? crop?.img ??
+    const imagePath = article?.image ?? variety?.image ?? category?.image ?? crop?.img ??
       (route === "/supstrat" ? IMG.remmyLineup : route === "/sadnice" ? IMG.sadnice : IMG.hero);
     const image = new URL(imagePath, canonical).href;
 
@@ -181,6 +187,13 @@ export default function App() {
 
     document.head.querySelector("#news-schema")?.remove();
     document.querySelector('meta[property="og:type"]')?.setAttribute("content", article ? "article" : "website");
+    if (variety || category) {
+      const schema = document.createElement("script");
+      schema.id = "news-schema"; schema.type = "application/ld+json";
+      const base = "https://www.insakma.com" + (english ? "/en" : "");
+      schema.textContent = JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:english?"Home":"Početna",item:base+"/"},{"@type":"ListItem",position:2,name:variety?(english?"Plants":"Sadnice"):(english?"Coir products":"Supstrati"),item:base+(variety?"/sadnice/":"/supstrat/")},{"@type":"ListItem",position:3,name:(variety?.name??category?.name),item:canonical}]});
+      document.head.appendChild(schema);
+    }
     if (article) {
       const schema = document.createElement("script");
       schema.id = "news-schema";
@@ -219,8 +232,8 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header route={route} />
-      <main key={route} className="flex-1 animate-fade-page">
-        <Page />
+      <main key={route} className={"flex-1 animate-fade-page " + (route === "/" || route === "/o-nama" ? "overflow-x-clip" : "")}>
+        {variety ? <VarietyProfilePage variety={variety} /> : category ? <SubstrateCategoryProfile key={category.route} category={category}/> : <Page />}
         <InterviewClips route={route} />
       </main>
       <Footer />

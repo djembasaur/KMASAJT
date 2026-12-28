@@ -7,7 +7,7 @@ export const SUBSTRAT_FAQ = [
   },
   {
     q: t("Mogu li da biram raspored otvora na vreći?", "Can I specify hole placement?"),
-    a: t("REMMY može da prilagodi otvore za drenažu i kapaljke. Pošaljite dimenzije, broj biljaka po vreći i razmak između kapaljki kako bismo proverili dostupnost i rok isporuke.", "REMMY can adapt drainage and dripper openings. Send the dimensions, plants per bag and dripper spacing so we can check availability and delivery times."),
+    a: t("Za INSA ACTIVE PLUS proverićemo mogućnost prilagođavanja otvora za drenažu i kapaljke. Pošaljite dimenzije, broj biljaka po vreći i razmak između kapaljki kako bismo proverili dostupnost i rok isporuke.", "For INSA ACTIVE PLUS, we can check available options for drainage and dripper openings. Send the dimensions, plants per bag and dripper spacing so we can check availability and delivery times."),
   },
   {
     q: t("Kako se dogovara isporuka?", "How do I arrange delivery?"),

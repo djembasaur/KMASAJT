@@ -66,7 +66,7 @@ try{
    });
    assert.equal(order.articles,3);
    assert.ok(order.before.includes(locale==="en"?"Certified raspberry plants":"Sertifikovane sadnice maline"));
-   assert.ok(order.before.includes("INSA REMMY"));
+   assert.ok(order.before.includes("INSA ACTIVE PLUS"));
    assert.ok(order.after.includes(locale==="en"?"Professional support":"Stručna podrška"));
    await page.$eval('[aria-labelledby="latest-news"]',e=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-410));
    await new Promise(r=>setTimeout(r,1100));

@@ -286,3 +286,20 @@ img {
 }
 
 
+
+/* User-controlled schematic coir preparation animations. */
+.remmy-prep-animation .remmy-coir-rise { transform-box: fill-box; transform-origin: center bottom; }
+.remmy-prep-animation[data-animated="true"] .remmy-coir-rise { animation: remmy-coir-rise 9s ease-in-out both; }
+.remmy-prep-animation[data-animated="true"] .remmy-water-drop { animation: remmy-water-drop 9s linear both; }
+.remmy-prep-animation[data-animated="true"] .remmy-drain-drop { animation: remmy-drain-drop 9s linear both; }
+.remmy-prep-animation[data-animated="true"] .remmy-insert-plant { animation: remmy-insert-plant 9s ease-in-out both; }
+.remmy-prep-animation[data-animated="true"] .remmy-loosen { animation: remmy-loosen 9s ease-in-out both; }
+.remmy-prep-timer { position:absolute; width:1px; height:1px; pointer-events:none; animation:remmy-prep-timer 9s linear both; }
+.remmy-prep-animation[data-paused="true"] * { animation-play-state: paused !important; }
+@keyframes remmy-prep-timer { from {opacity:0} to {opacity:.01} }
+@keyframes remmy-coir-rise { 0%,12%{transform:scaleY(.24)} 52%,100%{transform:scaleY(1)} }
+@keyframes remmy-water-drop { 0%{opacity:0;transform:translateY(-34px)} 8%{opacity:1;transform:translateY(-28px)} 33%{opacity:1;transform:translateY(74px)} 38%,100%{opacity:0;transform:translateY(88px)} }
+@keyframes remmy-drain-drop { 0%,42%{opacity:0;transform:translateY(-4px)} 47%{opacity:.9;transform:translateY(0)} 61%{opacity:.9;transform:translateY(12px)} 68%,100%{opacity:0;transform:translateY(20px)} }
+@keyframes remmy-insert-plant { 0%,66%{opacity:0;transform:translateY(-82px)} 70%{opacity:1;transform:translateY(-82px)} 92%,100%{opacity:1;transform:translateY(0)} }
+@keyframes remmy-loosen { 0%,57%{opacity:0;transform:translateX(-28px)} 62%{opacity:1;transform:translateX(-28px)} 74%{opacity:1;transform:translateX(23px)} 88%{opacity:1;transform:translateX(-1px)} 100%{opacity:.9;transform:translateX(0)} }
+@media (prefers-reduced-motion: reduce) { .remmy-prep-animation * { animation:none !important; } }

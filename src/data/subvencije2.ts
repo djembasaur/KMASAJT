@@ -4,7 +4,7 @@
 
 export const SUBSIDY_DENSITY = [
   { system: "Malina u saksijama ili vrećama sa supstratom", perHa: "10.000 – 25.000", per10Ari: "1.000 – 2.500" },
-  { system: "Malina sa dvorodnim sortama (Enrosadira®, Ofelia®)", perHa: "6.500 – 25.000", per10Ari: "650 – 2.500" },
+  { system: "Malina sa dvorodnim sortama (Ofelia SO, Dolomia Plus, Enrosadira)", perHa: "6.500 – 25.000", per10Ari: "650 – 2.500" },
   { system: "Malina sa jednorodnim sortama", perHa: "10.000 – 25.000", per10Ari: "1.000 – 2.500" },
 ];
 

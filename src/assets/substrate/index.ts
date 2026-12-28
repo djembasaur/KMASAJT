@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Centralni indeks slika supstrata (ES import)
+   INSA ACTIVE PLUS — Centralni indeks slika supstrata (ES import)
    ───────────────────────────────────────────────────────────── */
 
 // Ikone kultura

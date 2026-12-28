@@ -1,13 +1,13 @@
 import { NewsPreview } from "./News";
 import NurseryVideo from "../components/NurseryVideo";
-import Ofelia from "../components/Ofelia";
+import { VarietyCatalog, VarietyComparison, SeedlingInquiry } from "../components/VarietyCatalog";
 import { english } from "../i18n/language";
 import React, { useState } from "react";
-import { CONTACT, IMG, SADNICE_FAQ, VARIETIES } from "../data";
+import { CONTACT, IMG, SADNICE_FAQ } from "../data";
 import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
 import { Link } from "../lib/router";
 import PageHero from "../components/PageHero";
-import { FinalCTA } from "./Home";
+
 
 function HealthStatus() {
   return (
@@ -42,7 +42,7 @@ function HealthStatus() {
         {[
           {
             icon: Icons.shield,
-            t: "EU sertifikat i sledljivost porekla",
+            t: english ? "Documented origin and lot traceability" : "Dokumentovano poreklo i sledljivost partije",
             d: "Svaka partija ima dokumentovano poreklo i prateću sertifikaciju — bez izuzetaka.",
           },
           {
@@ -78,72 +78,6 @@ function HealthStatus() {
   );
 }
 
-function VarietyDetails() {
-  return (
-    <section id="sorte" className="scroll-mt-24 bg-pine-950 dark-rows text-cream">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-24">
-        <Reveal className="max-w-2xl">
-          <Kicker light>Sorte u ponudi</Kicker>
-          <h2 className="mt-4 font-display font-black tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-            Dve remontantne sorte, <em className="italic text-honey-300">dva tržišna profila</em>
-          </h2>
-          <p className="mt-5 text-[16px] leading-relaxed text-sage-200/85">
-            Sorte razvijene i selekcionisane za profesionalnu, intenzivnu proizvodnju —
-            gde se prinos, klasa i ujednačenost mere i planiraju unapred.
-          </p>
-        </Reveal>
-
-        <div className="mt-14 space-y-6">
-          {VARIETIES.map((v, i) => (
-            <Reveal key={v.id} delay={i * 100}>
-              <article className="group grid md:grid-cols-[110px_1fr_auto] gap-6 items-center border border-cream/12 bg-pine-900/50 p-6 sm:p-8 transition-all duration-400 hover:border-honey-300/50 hover:bg-pine-900">
-                <span className="font-display font-black text-[56px] sm:text-[64px] leading-none text-pine-700 transition-colors duration-400 group-hover:text-rasp-500">
-                  {v.no}
-                </span>
-                <div>
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="font-display font-bold text-[26px] sm:text-[30px] tracking-tight">
-                      {v.name}
-                    </h3>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-honey-300 border border-honey-300/40 px-2.5 py-1">
-                      {v.badge}
-                    </span>
-                  </div>
-                  <p className="mt-3 text-[15px] leading-relaxed text-sage-200/85 max-w-2xl">
-                    {v.text}
-                  </p>
-                  {v.id === "ofelia" && <a href="#ofelia" className="inline-block mt-4 font-bold text-honey-300 underline underline-offset-4">{english ? "Explore Ofelia SO" : "Upoznajte sortu Ofelia SO"} ↓</a>}
-                </div>
-                <ul className="md:text-right space-y-1.5">
-                  {v.traits.map((t, j) => (
-                    <li
-                      key={j}
-                      className="inline-flex md:flex items-center gap-2 text-[13px] font-mono uppercase tracking-[0.1em] text-sage-300 mr-3 md:mr-0"
-                    >
-                      <span className="w-1.5 h-1.5 bg-rasp-400 rotate-45 shrink-0" />
-                      {t}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal delay={150} className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 justify-between bg-rasp-600 px-6 sm:px-8 py-6">
-          <p className="font-display font-bold text-[19px] sm:text-[21px] leading-snug max-w-xl">
-            Sadni materijal se prodaje i rezerviše jednom godišnje, u ograničenim
-            količinama.
-          </p>
-          <CTA id="cta-sadnice" href="#upit" variant="btn-pine" size="lg" className="shrink-0 bg-pine-950 hover:bg-pine-900">
-            Rezervišite sadnice
-          </CTA>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 function Reservation() {
   const steps = [
     {
@@ -156,7 +90,7 @@ function Reservation() {
     },
     {
       t: "Isporuka i dokumentacija",
-      d: "Dostava širom Srbije, uz EU sertifikate i svu dokumentaciju potrebnu za subvencije.",
+      d: english ? "Delivery throughout Serbia with documentation for the specific lot. Check the current grant call requirements for your case." : "Dostava širom Srbije uz dokumentaciju konkretne partije. Uslove aktuelnog javnog poziva za podsticaje proverite za svoj slučaj.",
     },
     {
       t: "Podrška pri sadnji",
@@ -203,15 +137,15 @@ function Density() {
           {t("Šta odabrati za sadnju u vrećama?", "Choosing a grow bag and coir blend")}
         </h2>
         <p className="mt-5 max-w-3xl leading-relaxed">
-          {t("Ako malinu sadite u otvorene vreće, pre poručivanja proverite koliko često možete da zalivate i kako će višak vode oticati. REMMY za malinu opisuje dve mešavine kokosovog supstrata.", "Before ordering open-top bags for raspberries, check how often you can irrigate and how excess water will drain. REMMY describes two coir blends for raspberries.")}
+          {t("Ako malinu sadite u otvorene vreće, pre poručivanja proverite koliko često možete da zalivate i kako će višak vode oticati. INSA ACTIVE PLUS mešavina kokosovog treseta i čipsa omogućava usklađivanje vlage i provetrenosti korena.", "Before ordering open-top bags for raspberries, check how often you can irrigate and how excess water will drain. INSA ACTIVE PLUS blends coir pith and chips to balance moisture and root aeration.")}
         </p>
         <div className="grid sm:grid-cols-2 gap-4 my-7">
           {[
-            ["Active", t("Veće zadržavanje vode", "Greater water retention"), t("Ova mešavina zadržava više vode između dva zalivanja. Posle oticanja viška vode u supstratu ostaje manje prostora za vazduh.", "This blend retains more water between irrigations. After excess water drains, less pore space is available for air.")],
-            ["Active Plus", t("Više vazduha oko korena", "More air around the roots"), t("Posle zalivanja u ovoj mešavini ostaje više pora ispunjenih vazduhom. Razmotrite je ako vam je važna veća provetrenost u zoni korena.", "More pores remain filled with air after irrigation. Consider this blend if your growing system requires greater root-zone aeration.")],
+            [t("Kokosov treset","Coir pith"), t("Veće zadržavanje vode", "Greater water retention"), t("Sitnije čestice treseta zadržavaju vlagu između zalivanja.", "Fine coir pith particles retain moisture between irrigations.")],
+            [t("Kokosov čips","Coir chips"), t("Više vazduha oko korena", "More air around the roots"), t("Krupnije čestice čipsa doprinose prostoru za vazduh i odvodu viška vode.", "Larger chips support air-filled pores and drainage.")],
           ].map(([name, title, body]) => (
             <article key={name} className="bg-white border border-pine-800/15 p-6">
-              <p className="font-bold text-moss-600">REMMY {name}</p>
+              <p className="font-bold text-moss-600">{name}</p>
               <h3 className="mt-2 font-display text-xl font-bold text-pine-950">{title}</h3>
               <p className="mt-3 leading-relaxed">{body}</p>
             </article>
@@ -306,7 +240,7 @@ function CalculatorCTA() {
             Izračunajte potrebnu količinu sadnica i vreća supstrata
           </h2>
           <p className="mt-4 text-[14.5px] leading-relaxed text-pine-900/85">
-            Brzo izračunajte koliko sertifikovanih sadnica i vreća INSA REMMY supstrata vam treba za vaš zasad.
+            Brzo izračunajte koliko sertifikovanih sadnica i vreća INSA ACTIVE PLUS supstrata vam treba za vaš zasad.
           </p>
         </div>
         <Link
@@ -332,26 +266,29 @@ export default function Sadnice() {
             <em className="italic text-rasp-600">Holandije</em>
           </>
         }
-        text="Originalne, EU-sertifikovane sadnice iz vodećih rasadnika — matični materijal vrhunskog kvaliteta, sa dokumentovanim poreklom i visokim zdravstvenim statusom. Dve remontantne sorte za intenzivnu proizvodnju."
+        text={english ? "Original, EU-certified plants from leading nurseries — premium planting material, documented origin and high health status. Three primocane varieties for intensive production." : "Originalne, EU-sertifikovane sadnice iz vodećih rasadnika — sadni materijal vrhunskog kvaliteta, sa dokumentovanim poreklom i visokim zdravstvenim statusom. Tri remontantne sorte za intenzivnu proizvodnju."}
         img={IMG.nursery}
         alt="Sertifikovane sadnice maline"
         note="Sadnja u proleće i jesen 2027."
         chips={[
-          { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: "EU sertifikat" },
+          { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: english ? "Lot traceability" : "Sledljivost partije" },
           { icon: <Icons.globe className="w-4 h-4 text-moss-500" />, label: "Holandija" },
-          { icon: <Icons.berry className="w-4 h-4 text-moss-500" />, label: "2 remontantne sorte" },
+          { icon: <Icons.berry className="w-4 h-4 text-moss-500" />, label: english ? "3 primocane varieties" : "3 remontantne sorte" },
         ]}
       >
         <CTA id="cta-sadnice-hero" href="#upit" size="lg">
           Rezervišite sadnice
         </CTA>
-        <a href="#ofelia" className="btn btn-ghost px-6 py-4 text-base">Ofelia SO ↓</a>
+        <a href="#sorte" className="btn btn-ghost px-6 py-4 text-base">{english ? "Explore varieties ↓" : "Pogledajte sorte ↓"}</a>
         <a href={CONTACT.phoneHref} className="btn btn-ghost px-6 py-4 text-base">
           <Icons.phone className="w-4.5 h-4.5 text-moss-500" />
           {CONTACT.phone}
         </a>
       </PageHero>
 
+      <VarietyCatalog />
+      <VarietyComparison />
+      <HealthStatus />
       <section className="bg-pine-950 text-cream" id="video-sadnice">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid lg:grid-cols-[2fr_3fr] gap-8 items-center">
           <div>
@@ -364,15 +301,12 @@ export default function Sadnice() {
           <NurseryVideo />
         </div>
       </section>
-      <HealthStatus />
-      <VarietyDetails />
-      <Ofelia />
       <Reservation />
       <Density />
       <Faq />
       <CalculatorCTA />
       <NewsPreview related="/sadnice" />
-      <FinalCTA idPrefix="sadnice" />
+      <SeedlingInquiry />
     </>
   );
 }

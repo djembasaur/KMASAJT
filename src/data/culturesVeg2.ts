@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Podaci za povrće (paprika, plavi patlidžan)
+   INSA ACTIVE PLUS — Podaci za povrće (paprika, plavi patlidžan)
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
@@ -14,7 +14,7 @@ export const VEG_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
     icon: 'sun',
     iconImage: cultureIcons.paprika,
     bagImage: cultureBags.paprika,
-    mixTypes: ['Active', 'Active Plus'],
+    mixTypes: ['INSA ACTIVE PLUS'],
     mixDescription: 'Mešavina usitnjenog kokosovog čipsa i sitnih čestica kokosa omogućava dobru drenažu. Sastav prilagođavamo uslovima gajenja paprike.',
     mixDescriptionEn: 'Crushed coir chips and pith provide good drainage. We adjust the mix to suit your pepper growing conditions.',
     phRange: '5.5–6.5',
@@ -36,7 +36,7 @@ export const VEG_CULTURES_PART2: Partial<Record<CultureSlug, CultureData>> = {
     icon: 'leaf',
     iconImage: cultureIcons['plavi-patlidzan'],
     bagImage: cultureBags['plavi-patlidzan'],
-    mixTypes: ['Active', 'Active Plus'],
+    mixTypes: ['INSA ACTIVE PLUS'],
     mixDescription: 'Odnos sitnih čestica kokosa, čipsa i vlakana prilagođavamo potrebama patlidžana kako bi koren imao dovoljno vazduha i posle zalivanja.',
     mixDescriptionEn: 'We adjust the proportions of coir pith, chips and fibres to keep aubergine roots well aerated after watering.',
     phRange: '5.5–6.5',

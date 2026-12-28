@@ -169,6 +169,7 @@ export default function Kontakt() {
           <Reveal variant="rv-right" delay={160}>
             <MauticInquiryForm
               defaultInterest={crop ? "Kokosov Supstrat" : ""}
+              showVariety={!crop}
               defaultMessage={crop ? (english ? "Crop: " : "Kultura: ") + translate(crop) : ""}
               formTitle={{ sr: "Forma za upit", en: "Inquiry form" }}
               submitLabel={{ sr: "Pošaljite upit", en: "Send inquiry" }}

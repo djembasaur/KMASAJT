@@ -3,7 +3,7 @@
    ───────────────────────────────────────────────────────────── */
 
 export const INTERESTS = [
-  "Sadnice maline (Enrosadira / Ofelia)",
+  "Sadnice maline (Ofelia SO / Dolomia Plus / Enrosadira)",
   "Kokosov supstrat",
   "Sadnice + supstrat",
   "Subvencije i dokumentacija",

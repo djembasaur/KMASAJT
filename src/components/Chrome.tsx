@@ -1,3 +1,5 @@
+import { VARIETIES } from "../data/varieties";
+import { SUBSTRATE_CATEGORIES } from "../data/substrateCategories";
 import { english } from "../i18n/language";
 import React, { useEffect, useState } from "react";
 import { CONTACT, NAV, TICKER, type NavItem, type NavDropdownItem, type NavLinkItem } from "../data";
@@ -156,11 +158,11 @@ export function Header({ route }: { route: Route }) {
                   key={n.to}
                   to={n.to}
                   className={`relative whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors duration-200 ${
-                    route === n.to
+                    (route === n.to || (n.to === "/sadnice" && route.startsWith("/sadnice/")) || (n.to === "/supstrat" && route.startsWith("/supstrat/")))
                       ? "text-rasp-600"
                       : "text-pine-900 hover:text-rasp-600"
                   } after:absolute after:left-2.5 after:right-2.5 after:-bottom-0.5 after:h-[2px] after:origin-left after:transition-transform after:duration-300 ${
-                    route === n.to ? "after:bg-rasp-500 after:scale-x-100" : "after:bg-rasp-500/60 after:scale-x-0 hover:after:scale-x-100"
+                    (route === n.to || (n.to === "/sadnice" && route.startsWith("/sadnice/")) || (n.to === "/supstrat" && route.startsWith("/supstrat/"))) ? "after:bg-rasp-500 after:scale-x-100" : "after:bg-rasp-500/60 after:scale-x-0 hover:after:scale-x-100"
                   }`}
                 >
                   {n.label}
@@ -263,7 +265,7 @@ export function Header({ route }: { route: Route }) {
                 >
                   <span
                     className={`font-display text-[26px] font-bold tracking-tight ${
-                      route === n.to ? "text-honey-300" : "text-cream group-hover:text-honey-300"
+                      (route === n.to || (n.to === "/sadnice" && route.startsWith("/sadnice/")) || (n.to === "/supstrat" && route.startsWith("/supstrat/"))) ? "text-honey-300" : "text-cream group-hover:text-honey-300"
                     }`}
                   >
                     {n.label}
@@ -364,16 +366,13 @@ export function Footer() {
             Ponuda
           </p>
           <ul className="space-y-2.5 text-[15px]">
-            <li>
-              <Link to="/sadnice" className="text-sage-300 hover:text-honey-300 transition-colors">
-                Enrosadira® · Ofelia®
-              </Link>
-            </li>
+            {VARIETIES.map(v => <li key={v.id}><Link to={v.route} className="text-sage-300 hover:text-honey-300 transition-colors">{v.name}</Link></li>)}
             <li>
               <Link to="/supstrat" className="text-sage-300 hover:text-honey-300 transition-colors">
                 Kokosov supstrat 1–80 L
               </Link>
             </li>
+            {SUBSTRATE_CATEGORIES.map(c=><li key={c.type}><Link to={c.route} className="text-sage-300 hover:text-honey-300 transition-colors">{c.name}</Link></li>)}
             <li>
               <Link to="/subvencije" className="text-sage-300 hover:text-honey-300 transition-colors">
                 {english ? "Grants and IPARD" : "Subvencije i IPARD"}

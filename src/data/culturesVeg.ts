@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Podaci za povrće (paradajz, krastavac)
+   INSA ACTIVE PLUS — Podaci za povrće (paradajz, krastavac)
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
@@ -14,7 +14,7 @@ export const VEG_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
     icon: 'sun',
     iconImage: cultureIcons.paradajz,
     bagImage: cultureBags.paradajz,
-    mixTypes: ['Active', 'Active Plus'],
+    mixTypes: ['INSA ACTIVE PLUS'],
     mixDescription: 'Odnos sitnih čestica kokosa, kokosovog čipsa i sečenih vlakana prilagođavamo uslovima proizvodnje paradajza. Pakovanje birate prema sistemu gajenja.',
     mixDescriptionEn: 'We adjust the proportions of coir pith, chips and cut fibres to your tomato growing conditions. Choose a pack size to suit your growing system.',
     phRange: '5.5–6.5',
@@ -36,7 +36,7 @@ export const VEG_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
     icon: 'drop',
     iconImage: cultureIcons.krastavac,
     bagImage: cultureBags.krastavac,
-    mixTypes: ['Active', 'Active Plus'],
+    mixTypes: ['INSA ACTIVE PLUS'],
     mixDescription: 'Za salatni krastavac i kornišone prilagođavamo odnos sitnih čestica, čipsa i vlakana potrebama biljke za vodom i vazduhom.',
     mixDescriptionEn: 'For slicing and pickling cucumbers, we adjust the proportions of coir pith, chips and fibres to balance moisture and aeration.',
     phRange: '5.5–6.5',

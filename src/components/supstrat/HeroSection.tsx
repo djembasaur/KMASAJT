@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Hero sekcija (Sekcija 2)
+   INSA ACTIVE PLUS — Hero sekcija (Sekcija 2)
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";
@@ -11,19 +11,19 @@ export function HeroSection({children}: React.PropsWithChildren) {
   return (
     <PageHero
       kicker="Profesionalni kokosov supstrat"
-      title={<>INSA REMMY — Kokosov supstrat za <em className="italic text-rasp-600">voće i povrće</em></>}
-      text="INSA REMMY je dvaput ispran i puferisan kokosov supstrat sa sertifikatom RHP. Garantovane vrednosti su EC &lt; 0.2 mS/cm i pH 5.5–6.5. Dostupan je u devet pakovanja."
+      title={<>INSA ACTIVE PLUS — Kokosov supstrat za <em className="italic text-rasp-600">voće i povrće</em></>}
+      text="INSA ACTIVE PLUS je dostupan u četiri formata i devet pakovanja. Za isprane i puferisane formate katalog navodi EC &lt; 0,2 mS/cm i pH 5,5–6,5."
       img={heroImages.supstrate}
-      alt="Kokosov supstrat INSA REMMY"
+      alt="Kokosov supstrat INSA ACTIVE PLUS"
       width={1200}
       height={800}
       loading="eager"
-      note="pH 5.5–6.5 · EC &lt; 0.2 mS/cm · vek trajanja 3–4 godine"
+      note="Tehničke vrednosti prema deklaraciji konkretnog pakovanja"
       chips={[
         { icon: <Icons.leaf className="w-4 h-4 text-moss-500" />, label: "100% kokos, bez treseta" },
-        { icon: <Icons.flask className="w-4 h-4 text-moss-500" />, label: "2× ispran i puferisan" },
+        { icon: <Icons.flask className="w-4 h-4 text-moss-500" />, label: "Isprane i puferisane izvedbe" },
         { icon: <Icons.sun className="w-4 h-4 text-moss-500" />, label: "Prilagođeno klimi Srbije" },
-        { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: "RHP · MPS-ECAS · SA 8000 · OMRI" },
+        { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: "Dokumentacija prema pakovanju" },
       ]}
     >
       <div className="flex flex-wrap items-center gap-4">

@@ -2,6 +2,7 @@ import { NewsPreview } from "./News";
 import DeferredImage from "../components/DeferredImage";
 import NurseryVideo from "../components/NurseryVideo";
 import React from "react";
+import { english } from "../i18n/language";
 import { MauticInquiryForm } from "../components/MauticInquiryForm";
 import {
   BENEFITS,
@@ -114,9 +115,9 @@ function Hero() {
 
           <Reveal delay={580} className="mt-9 flex flex-wrap gap-2.5">
             {[
-              { i: Icons.shield, t: "EU sertifikat" },
+              { i: Icons.shield, t: english ? "Lot traceability" : "Sledljivost partije" },
               { i: Icons.globe, t: "Poreklo: Holandija" },
-              { i: Icons.berry, t: "Enrosadira · Ofelia" },
+              { i: Icons.berry, t: "Ofelia SO · Dolomia Plus · Enrosadira" },
             ].map((c, idx) => (
               <span
                 key={idx}
@@ -177,7 +178,7 @@ function Hero() {
                 Sertifikovane sadnice
               </p>
               <p className="mt-1 font-mono text-[13.5px] font-medium text-pine-900">
-                Holandsko poreklo · EU sertifikat
+                {english ? "Dutch origin · lot traceability" : "Holandsko poreklo · sledljivost partije"}
               </p>
             </div>
           </Reveal>
@@ -453,24 +454,25 @@ function Varieties() {
                 <span className="font-display font-black text-[52px] leading-none text-sage-200 transition-colors duration-500 group-hover:text-rasp-100">
                   {v.no}
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-moss-500 border border-moss-500/35 px-2.5 py-1">
+                <span className="bg-paper text-pine-950 border border-moss-500/55 rounded-none px-3 py-1 text-[11px] font-semibold tracking-wide">
                   {v.badge}
                 </span>
               </div>
               <h3 className="mt-5 font-display font-bold text-[26px] text-pine-900 tracking-tight">
-                {v.name}
+                <Link to={v.route}>{v.name}</Link>
               </h3>
               <p className="mt-3 text-[14.5px] leading-relaxed text-ink/75">{v.text}</p>
-              <div className="mt-5 flex flex-wrap gap-1.5">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {v.traits.map((t, j) => (
                   <span
                     key={j}
-                    className="text-[12px] font-medium bg-sage-100 text-pine-800 px-2.5 py-1"
+                    className="bg-paper border border-moss-500/55 rounded-none text-pine-950 text-[12px] px-3 py-1.5 font-semibold"
                   >
                     {t}
                   </span>
                 ))}
               </div>
+              <Link to={v.route} className="inline-flex mt-5 font-bold text-rasp-600 hover:underline gap-2">{english ? "Explore variety" : "Detaljnije o sorti"} <Icons.arrow className="w-4 h-4" /></Link>
             </article>
           </Reveal>
         ))}

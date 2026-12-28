@@ -20,6 +20,7 @@ const formats = {
 const options: Record<string,string> = {
   "open-top-7.5": t("7,5 litara","7.5 litres"),
   "open-top-10": t("10 litara","10 litres"),
+  "open-top-22.5": t("22,5 litara","22.5 litres"),
   "block-treset-5kg": t("Da supstrat duže zadržava vodu","Retain water for longer"),
   "block-cips-5kg": t("Da višak vode brže otiče","Drain excess water faster"),
   "block-vlakna-5kg": t("Dodajem vlakna u svoju mešavinu","Add fibre to my own blend"),

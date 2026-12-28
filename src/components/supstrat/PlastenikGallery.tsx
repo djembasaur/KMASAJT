@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Plastenik galerija (Sekcija 3)
+   INSA ACTIVE PLUS — Plastenik galerija (Sekcija 3)
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";
@@ -17,7 +17,7 @@ export function PlastenikGallery() {
         <Reveal className="text-center max-w-3xl mx-auto mb-12">
           <Kicker light>Supstrat u praksi</Kicker>
           <h2 className="mt-4 font-display font-black tracking-tight text-[clamp(1.9rem,3.6vw,3rem)] leading-[1.06]">
-            INSA REMMY u <em className="italic text-honey-300">plasteničkoj proizvodnji</em>
+            INSA ACTIVE PLUS u <em className="italic text-honey-300">plasteničkoj proizvodnji</em>
           </h2>
           <p className="mt-5 text-[16px] leading-relaxed text-sage-200/90">
             Kako supstrat izgleda u praksi — zdrav korenski sistem, stabilna struktura, kvalitetan plod.
@@ -30,7 +30,7 @@ export function PlastenikGallery() {
               <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-pine-800">
                 <img
                   src={img}
-                  alt={`INSA REMMY supstrat u plasteniku — slika ${i + 1}`}
+                  alt={`INSA ACTIVE PLUS supstrat u plasteniku — slika ${i + 1}`}
                   loading="lazy"
                   width={500}
                   height={375}

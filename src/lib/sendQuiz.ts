@@ -17,7 +17,7 @@ export function sendQuiz(contact: FormData, answers?: number[]) {
     "Pristanak za savete i ponude imejlom — " + (contact.has("marketing") ? "DA" : "NE"),
     product && "Kultura — " + result?.crop,
     product && result?.responses?.slice(1).join(" · "),
-    product && ["INSA REMMY",product.name,product.volume,product.mix,product.id].join(" · "),
+    product && ["INSA ACTIVE PLUS",product.name,product.volume,product.mix,product.id].join(" · "),
   ].filter(Boolean).join("\n");
   data.set("mauticform[zainteresovan]", "Kokosov Supstrat");
   data.set("mauticform[poruka__your_message]", message);

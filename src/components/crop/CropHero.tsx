@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Hero za pojedinačnu kulturu
+   INSA ACTIVE PLUS — Hero za pojedinačnu kulturu
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";
@@ -17,7 +17,7 @@ export function CropHero({ slug, culture }: CropHeroProps) {
     <section className="max-w-3xl mx-auto px-4 sm:px-6 pt-12 pb-2 lg:pt-16 text-center">
       <Reveal>
         <nav aria-label="Putanja stranice" className="text-sm text-pine-800">
-          <Link to="/supstrat">INSA REMMY</Link>
+          <Link to="/supstrat">INSA ACTIVE PLUS</Link>
           <span className="mx-2">/</span>
           <span className="text-rasp-600">{culture.name}</span>
         </nav>

@@ -7,6 +7,7 @@ import { PackagesTable } from "../components/supstrat/PackagesTable";
 import { CropCTA } from "../components/crop/CropCTA";
 import { CropAgronomy } from "../components/crop/CropAgronomy";
 import { text as t } from "../data/quizData";
+import { VARIETIES } from "../data/varieties";
 import { english } from "../i18n/language";
 
 export default function CropDetailPage() {
@@ -32,6 +33,7 @@ function Crop({slug}: {slug: CultureSlug}) {
       </div>
     </section>
     <PackagesTable items={items} choose={choose} />
+    {slug === "malina" && <section aria-label={t("Povezane sadnice maline","Related raspberry plants")} className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-4 border-y border-moss-500/20"><Link to="/sadnice" className="font-display font-bold text-pine-950 text-lg">{t("Uporedite sorte maline","Compare raspberry varieties")} →</Link><div className="flex flex-wrap gap-2">{VARIETIES.map(v=><Link key={v.id} to={v.route} className="coir-tag min-h-10 items-center hover:border-rasp-600">{v.name} →</Link>)}</div></section>}
     <CropAgronomy culture={culture} />
     {slug === "malina" && <NewsPreview related="/supstrat/malina" />}
     <CropCTA crop={names[slug]} product={product} />

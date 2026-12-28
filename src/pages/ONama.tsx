@@ -1,3 +1,4 @@
+import { english } from "../i18n/language";
 import React from "react";
 import { CONTACT, IMG, PRESS } from "../data";
 import { CTA, Icons, Kicker, Reveal } from "../lib/ui";
@@ -62,14 +63,14 @@ function Pillars() {
     {
       n: "I",
       t: "Uvoz sertifikovanih sadnica",
-      d: "Enrosadira® i Ofelia® — originalne linije iz renomiranih rasadnika, sa EU sertifikatom i sledljivošću.",
+      d: english ? "Ofelia SO, Dolomia Plus and Enrosadira — certified plants from Dutch nurseries with documented traceability." : "Ofelia SO, Dolomia Plus i Enrosadira — sertifikovane sadnice iz holandskih rasadnika sa dokumentovanom sledljivošću.",
       to: "/sadnice" as const,
       link: "Pogledajte sadnice",
     },
     {
       n: "II",
       t: "Kokosov supstrat za Srbiju",
-      d: "100% kokos bez treseta, 2× ispran i puferisan — stabilan pH i EC od prvog dana i vek od 3–4 godine.",
+      d: "INSA ACTIVE PLUS nudi četiri formata kokosovog supstrata: vreće, blokove i kocke za rasad. Izbor prilagođavamo kulturi, navodnjavanju i načinu uzgoja.",
       to: "/supstrat" as const,
       link: "Pogledajte supstrat",
     },

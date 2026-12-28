@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — FAQ sekcija (Sekcija 8)
+   INSA ACTIVE PLUS — FAQ sekcija (Sekcija 8)
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";

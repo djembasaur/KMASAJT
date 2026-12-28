@@ -17,6 +17,10 @@ export type Route =
   | "/"
   | "/kalkulator"
   | "/supstrat"
+  | "/supstrat/otvorene-vrece"
+  | "/supstrat/horizontalne-vrece"
+  | "/supstrat/blokovi"
+  | "/supstrat/kocke-za-rasad"
   | "/supstrat/paradajz"
   | "/supstrat/krastavac"
   | "/supstrat/paprika"
@@ -27,6 +31,9 @@ export type Route =
   | "/supstrat/borovnica"
   | "/supstrat/ruza"
   | "/sadnice"
+  | "/sadnice/ofelia-so"
+  | "/sadnice/dolomia-plus"
+  | "/sadnice/enrosadira"
   | "/subvencije"
   | "/o-nama"
   | "/sertifikati-i-licence"
@@ -41,6 +48,10 @@ export const ROUTES: Route[] = [
   "/",
   "/kalkulator",
   "/supstrat",
+  "/supstrat/otvorene-vrece",
+  "/supstrat/horizontalne-vrece",
+  "/supstrat/blokovi",
+  "/supstrat/kocke-za-rasad",
   "/supstrat/paradajz",
   "/supstrat/krastavac",
   "/supstrat/paprika",
@@ -51,6 +62,9 @@ export const ROUTES: Route[] = [
   "/supstrat/borovnica",
   "/supstrat/ruza",
   "/sadnice",
+  "/sadnice/ofelia-so",
+  "/sadnice/dolomia-plus",
+  "/sadnice/enrosadira",
   "/subvencije",
   "/o-nama",
   "/sertifikati-i-licence",

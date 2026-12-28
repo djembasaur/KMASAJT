@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Podaci za cveće (ruža)
+   INSA ACTIVE PLUS — Podaci za cveće (ruža)
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
@@ -14,7 +14,7 @@ export const FLOWER_CULTURES: Partial<Record<CultureSlug, CultureData>> = {
     icon: 'flower',
     iconImage: cultureIcons.ruza,
     bagImage: cultureBags.ruza,
-    mixTypes: ['Blossom', 'Blossom+'],
+    mixTypes: ['INSA ACTIVE PLUS'],
     mixDescription: 'Za punjenje saksija počnite od bloka kokosovog treseta. Za ožiljavanje reznica pogledajte kocku od 1 L. Za izbor mešavine navedite vrstu cveća, veličinu saksije i način zalivanja.',
     mixDescriptionEn: 'Start with a coir pith block for filling pots. For rooting cuttings, consider the 1 L cube. Tell us the flower species, pot size and irrigation method to help us select a blend.',
     phRange: '5.5–6.5',

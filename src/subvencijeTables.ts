@@ -4,7 +4,7 @@
 
 export const DENSITY_TABLE = [
   { system: { sr: "Malina u saksijama ili vrećama sa supstratom", en: "Raspberries in pots or bags with substrate" }, perHa: "10.000 – 25.000", per10Ari: "1.000 – 2.500" },
-  { system: { sr: "Malina sa dvorodnim sortama (Enrosadira®, Ofelia®)", en: "Raspberries with remontant varieties (Enrosadira®, Ofelia®)" }, perHa: "6.500 – 25.000", per10Ari: "650 – 2.500" },
+  { system: { sr: "Malina sa dvorodnim sortama (Ofelia SO, Dolomia Plus, Enrosadira)", en: "Raspberries with remontant varieties (Ofelia SO, Dolomia Plus, Enrosadira)" }, perHa: "6.500 – 25.000", per10Ari: "650 – 2.500" },
   { system: { sr: "Malina sa jednorodnim sortama", en: "Raspberries with single-cropping varieties" }, perHa: "10.000 – 25.000", per10Ari: "1.000 – 2.500" },
 ];
 

@@ -24,7 +24,7 @@ export const SUBSIDY_DOCS = [
   "Otpremnica sadnog materijala",
   "Kopija katastarskog plana / dokaz o vlasništvu ili zakupu zemljišta",
   "EU fitosanitarni sertifikat i dokumentacija o poreklu i zdravstvenoj ispravnosti (obezbeđuje INSA KMA Fields)",
-  "Sertifikat supstrata INSA REMMY",
+  "Sertifikat supstrata INSA ACTIVE PLUS",
 ];
 
 export const SUBSIDY_STEPS = [

@@ -2,10 +2,11 @@ import { CONTACT, IMG } from "../data";
 import { Icons, Kicker, Reveal } from "../lib/ui";
 import PageHero from "../components/PageHero";
 import { Link } from "../lib/router";
+import { getPackagesForCulture } from "../data/substratePackages";
 import React, { useEffect, useState } from "react";
 import { MauticInquiryForm } from "../components/MauticInquiryForm";
 
-type CultureKey = "malina" | "jagoda" | "kupina" | "borovnica" | "povrce";
+type CultureKey = "malina" | "jagoda" | "kupina" | "borovnica" | "povrce" | "ruza";
 
 interface CultureOption {
   key: CultureKey;
@@ -20,7 +21,8 @@ const CULTURES: CultureOption[] = [
   { key: "jagoda", labelSr: "Jagoda", labelEn: "Strawberry", bagDefault: 12, plantsPerBagDefault: 1 },
   { key: "kupina", labelSr: "Kupina", labelEn: "Blackberry", bagDefault: 10, plantsPerBagDefault: 1 },
   { key: "borovnica", labelSr: "Borovnica", labelEn: "Blueberry", bagDefault: 22.5, plantsPerBagDefault: 1 },
-  { key: "povrce", labelSr: "Paradajz / Paprika / Krastavac", labelEn: "Tomato / Pepper / Cucumber", bagDefault: 10, plantsPerBagDefault: 1 },
+  { key: "povrce", labelSr: "Paradajz / Paprika / Krastavac / Patlidžan", labelEn: "Tomato / Pepper / Cucumber / Aubergine", bagDefault: 10, plantsPerBagDefault: 1 },
+  { key: "ruza", labelSr: "Cveće", labelEn: "Flowers", bagDefault: 10, plantsPerBagDefault: 1 },
 ];
 
 const BAG_SIZES: number[] = [7.5, 10, 12, 22.5];
@@ -37,14 +39,14 @@ const L: Record<string, { sr: string; en: string }> = {
   areaInput: { sr: "Površina (m²)", en: "Area (m²)" },
   tunnelsInput: { sr: "Broj plastenika", en: "Number of tunnels" },
   density: { sr: "Gustina sadnje (biljaka / m²)", en: "Planting density (plants / m²)" },
-  bag: { sr: "Veličina vreće INSA REMMY supstrata", en: "INSA REMMY substrate bag size" },
+  bag: { sr: "Veličina vreće INSA ACTIVE PLUS supstrata", en: "INSA ACTIVE PLUS substrate bag size" },
   bagInfo: { sr: "Vreća od 12 L je horizontalna. Ostale su otvorene odozgo. Proverite da li oblik i zapremina odgovaraju vašem sistemu gajenja.", en: "The 12 L bag is horizontal. The other bags are open at the top. Check that the shape and size suit your growing system." },
   plantsPerBag: { sr: "Broj sadnica po vreći", en: "Seedlings per bag" },
   results: { sr: "Rezultati proračuna", en: "Calculation results" },
   seedlings: { sr: "Potreban broj sadnica", en: "Plants needed" },
   seedlingsUnit: { sr: "kom", en: "pcs" },
   seedlingsInfo: { sr: "Površina × gustina, zaokruženo naviše", en: "Area × density, rounded up" },
-  bags: { sr: "Vreća INSA REMMY supstrata", en: "INSA REMMY substrate bags" },
+  bags: { sr: "Vreća INSA ACTIVE PLUS supstrata", en: "INSA ACTIVE PLUS substrate bags" },
   liters: { sr: "Ukupna zapremina supstrata", en: "Total substrate volume" },
   orientational: { sr: "Okvirni proračun — konačne količine potvrdite u zvaničnoj ponudi.", en: "Estimate only — final quantities confirmed in the official quote." },
   subsidy: { sr: "Nacionalni podsticaji", en: "National grants" },
@@ -62,7 +64,7 @@ const L: Record<string, { sr: string; en: string }> = {
   contact: { sr: "Direktan kontakt", en: "Direct contact" },
   phoneBlock: { sr: "Telefon — najbrže", en: "Phone — fastest" },
   emailBlock: { sr: "E-pošta", en: "Email" },
-  qualityNote: { sr: "Kokosov supstrat INSA REMMY ima sertifikat RHP. Dvaput je ispran i puferisan, uz garantovane vrednosti pH 5.5–6.5 i EC < 0.2 mS/cm. Uz sadnice iz Holandije obezbeđujemo dokumentaciju i stručnu podršku od planiranja do berbe.", en: "INSA REMMY substrate carries the RHP certificate, is 2× washed and buffered peat-free coir with stable pH 5.5–6.5 and EC < 0.2 mS/cm. Our advantage is Dutch origin of the seedlings, documented substrate quality and agronomic support from planning to harvest." },
+  qualityNote: { sr: "Isprane i puferisane vreće INSA ACTIVE PLUS prema katalogu imaju pH 5,5–6,5 i EC ispod 0,2 mS/cm. Proverite deklaraciju pakovanja i uskladite fertirigaciju sa kulturom. Uz sadnice iz Holandije obezbeđujemo odgovarajuću dokumentaciju i stručnu podršku.", en: "The catalogue lists washed and buffered INSA ACTIVE PLUS grow bags at pH 5.5–6.5 and EC below 0.2 mS/cm. Check the package label and adapt fertigation to the crop. Our Dutch plants come with the relevant documentation and technical support." },
 };
 
 export default function Kalkulator() {
@@ -75,6 +77,8 @@ export default function Kalkulator() {
   const [plantsPerBag, setPlantsPerBag] = useState("1");
   const [densityRaw, setDensity] = useState(english ? "1.5" : "1,5");
   const culture = CULTURES.find((c) => c.key === cultureKey)!;
+  const listedBags = getPackagesForCulture(cultureKey === "povrce" ? "paradajz" : cultureKey).filter(p => p.type === "open-top" || p.type === "grow-bag").map(p => Number(p.volumeLiters.replace(/[^0-9,.]/g,"").replace(",",".")));
+  const availableBagSizes = BAG_SIZES.filter(size => listedBags.includes(size));
   useEffect(() => {
     setDensity(culture.key === "malina" ? (english ? "1.5" : "1,5") : "");
     setBagSize(culture.bagDefault);
@@ -104,7 +108,7 @@ export default function Kalkulator() {
     `Area: ${n(areaM2)} m²${mode === "tunnels" ? ` (${Number(tunnelsRaw)} × 400 m²)` : ""}`,
     `Planting density: ${density} plants/m²`,
     `Plants needed: ${n(plants)}`,
-    `INSA REMMY bag size: ${n(bagSize)} L`,
+    `INSA ACTIVE PLUS bag size: ${n(bagSize)} L`,
     `Plants per bag: ${plantsPerBag}`,
     `Bags required: ${n(bags)}`,
     `Total substrate volume: ${n(liters)} L`,
@@ -116,7 +120,7 @@ export default function Kalkulator() {
     `Površina: ${n(areaM2)} m²${mode === "tunnels" ? ` (${Number(tunnelsRaw)} × 400 m²)` : ""}`,
     `Gustina sadnje: ${n(density)} biljaka/m²`,
     `Potreban broj sadnica: ${n(plants)} kom`,
-    `Zapremina vreće INSA REMMY: ${n(bagSize)} L`,
+    `Zapremina vreće INSA ACTIVE PLUS: ${n(bagSize)} L`,
     `Sadnica po vreći: ${plantsPerBag}`,
     `Potrebno vreća supstrata: ${n(bags)} kom`,
     `Ukupna zapremina supstrata: ${n(liters)} L`,
@@ -130,12 +134,12 @@ export default function Kalkulator() {
         title={T("title")}
         text={T("text")}
         img={IMG.kalkulatorHero}
-        alt={english ? "INSA REMMY coir substrate bags" : "Vreće kokosovog supstrata INSA REMMY"}
+        alt={english ? "INSA ACTIVE PLUS coir substrate bags" : "Vreće kokosovog supstrata INSA ACTIVE PLUS"}
         width={900}
         height={600}
         loading="eager"
         chips={[
-          { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: english ? "RHP certified" : "RHP sertifikat" },
+          { icon: <Icons.shield className="w-4 h-4 text-moss-500" />, label: english ? "RHP registry" : "RHP registar" },
           { icon: <Icons.flask className="w-4 h-4 text-moss-500" />, label: "pH 5.5–6.5 · EC < 0.2 mS/cm" },
           { icon: <Icons.globe className="w-4 h-4 text-moss-500" />, label: english ? "Dutch raspberry plants" : "Sadnice maline iz Holandije" },
         ]}
@@ -155,7 +159,7 @@ export default function Kalkulator() {
                 return (
                   <button key={c.key} onClick={() => setCultureKey(c.key)} aria-pressed={active} className={`w-full flex items-center gap-4 px-5 py-4 rounded-xl border transition-all duration-300 ${active ? "bg-rasp-600/10 border-rasp-500/60 shadow-[0_10px_30px_-15px_rgba(194,34,73,0.15)]" : "bg-white border-pine-800/15 hover:border-moss-500/50 hover:-translate-y-0.5"}`}>
                     <span className={`w-10 h-10 rounded-lg flex items-center justify-center font-display font-bold text-[18px] ${active ? "bg-rasp-600 text-cream" : "text-pine-900 bg-sage-100/30"}`}>{c.key === "malina" ? <Icons.berry className="w-5 h-5" /> : <Icons.leaf className="w-5 h-5" />}</span>
-                    <div><span className={active ? "font-bold text-pine-900" : "text-ink/70 font-medium"}>{english ? c.labelEn : c.labelSr}</span>{c.key === "malina" && <span className="text-[11px] font-mono text-moss-500 block mt-0.5">Enrosadira® / Ofelia®</span>}</div>
+                    <div><span className={active ? "font-bold text-pine-900" : "text-ink/70 font-medium"}>{english ? c.labelEn : c.labelSr}</span>{c.key === "malina" && <span className="text-[11px] font-mono text-moss-500 block mt-0.5">Ofelia SO / Dolomia Plus / Enrosadira</span>}</div>
                   </button>
                 );
               })}
@@ -183,11 +187,12 @@ export default function Kalkulator() {
               </div>
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-moss-500 mb-3">{T("bag")}</p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">{(cultureKey === "malina" || cultureKey === "kupina" ? [7.5, 10] : BAG_SIZES).map((size) => {
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">{availableBagSizes.map((size) => {
                   const active = bagSize === size;
                   return (<button key={size} onClick={() => setBagSize(size)} aria-pressed={active} className={`flex flex-col items-center gap-2 px-4 py-3 rounded-xl border transition-all duration-300 ${active ? "bg-rasp-600/10 border-rasp-500/60" : "bg-white border-pine-800/15 hover:border-moss-500/50"}`}><span className={`text-[clamp(1.5rem,3vw,2rem)] font-display font-bold ${active ? "text-rasp-600" : "text-pine-900"}`}>{n(size)}</span><span className="text-[11px] font-mono text-moss-500">L</span></button>);
                 })}</div>
                 <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-moss-500">{T("bagInfo")}</p>
+                <Link to={bagSize===12?"/supstrat/horizontalne-vrece":"/supstrat/otvorene-vrece"} className="inline-block mt-2 font-semibold text-sm text-rasp-600 underline underline-offset-4">{english?"View the selected bag format":"Pogledajte izabrani format vreće"} · {n(bagSize)} L →</Link>
               </div>
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-moss-500 mb-3">{T("plantsPerBag")}</p>
@@ -281,8 +286,8 @@ export default function Kalkulator() {
       </section>
       <section className="py-12 lg:py-16">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <p className="text-[13px] leading-relaxed text-ink/60">{english ? "More about INSA REMMY substrate:" : "Više o INSA REMMY supstratu:"}{" "}
-            <Link to="/supstrat" className="font-semibold text-rasp-600 hover:underline transition-colors">{english ? "INSA REMMY coco substrate" : "INSA REMMY kokosov supstrat"}</Link>{" "}
+          <p className="text-[13px] leading-relaxed text-ink/60">{english ? "More about INSA ACTIVE PLUS substrate:" : "Više o INSA ACTIVE PLUS supstratu:"}{" "}
+            <Link to="/supstrat" className="font-semibold text-rasp-600 hover:underline transition-colors">{english ? "INSA ACTIVE PLUS coco substrate" : "INSA ACTIVE PLUS kokosov supstrat"}</Link>{" "}
             {english ? "and certified seedlings:" : "i sertifikovanim sadnicama:"}{" "}
             <Link to="/sadnice" className="font-semibold text-rasp-600 hover:underline transition-colors">{english ? "Certified raspberry seedlings" : "Sertifikovane sadnice maline"}</Link>{" "}
             {english ? "or contact us directly." : "ili nas kontaktirajte direktno."}</p>

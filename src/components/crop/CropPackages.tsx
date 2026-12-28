@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Pakovanja za kulturu (kartice + tabela BEZ CENA)
+   INSA ACTIVE PLUS — Pakovanja za kulturu (kartice + tabela BEZ CENA)
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";

@@ -3,10 +3,14 @@ import { english } from "../i18n/language";
 import { Link, useRoute, type Route } from "../lib/router";
 import { NEWS, local, findNews, newsRoute, type NewsArticle } from "../data/news";
 import { Kicker } from "../lib/ui";
+import { CONTACT } from "../data/constants";
 
 const t = (sr: string, en: string) => english ? en : sr;
 const labels: Record<string, [string,string]> = {
   "/sadnice": ["Sadnice maline","Raspberry plants"],
+  "/sadnice/ofelia-so":["Ofelia SO","Ofelia SO"],
+  "/sadnice/dolomia-plus":["Dolomia Plus","Dolomia Plus"],
+  "/sadnice/enrosadira":["Enrosadira","Enrosadira"],
   "/supstrat": ["Kokosov supstrat","Coco coir"],
   "/supstrat/malina":["Supstrat za malinu","Coir for raspberries"],
   "/intervjui":["Intervjui","Interviews"],
@@ -67,7 +71,8 @@ function ArticlePage({article}: {article: NewsArticle}) {
       <p className="mt-5 max-w-3xl leading-relaxed text-lg text-ink/80">{local(article.description)}</p>
     </header>
     <figure className="mt-8 overflow-hidden"><img className="w-full object-cover max-h-[520px]" width={1000} height={600} src={article.image} alt={local(article.alt)}/><figcaption className="mt-2 text-sm text-ink/60">{local(article.alt)}</figcaption></figure>
-    <div className="max-w-3xl mt-9 space-y-9">{article.sections.map(s=><section key={s.title.sr}><h2 className="font-display font-bold text-2xl text-pine-900">{local(s.title)}</h2><p className="mt-3 leading-relaxed text-ink/80">{local(s.body)}</p></section>)}</div>
+    <div className="max-w-3xl mt-9 space-y-9">{article.sections.map(s=><section key={s.title.sr}><h2 className="font-display font-bold text-2xl text-pine-900">{local(s.title)}</h2>{local(s.body).split("\n\n").map((paragraph,i)=><p key={i} className="mt-3 leading-relaxed text-ink/80 whitespace-pre-line">{paragraph}</p>)}{s.sources?.length ? <aside className="mt-4 border-l-2 border-moss-500/55 pl-4"><p className="text-xs font-semibold uppercase tracking-wide text-ink/60">{t("Stručni izvori","Technical sources")}</p><ul className="mt-2 space-y-2">{s.sources.map(source=><li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer" className="text-sm font-medium text-pine-800 underline underline-offset-4 break-words">{local(source.label)} ↗</a></li>)}</ul></aside>:null}</section>)}</div>
+    {article.phoneConsultation && <div className="mt-10 p-6 sm:p-8 bg-pine-950 text-cream border border-moss-500/60"><h2 className="font-display font-bold text-2xl">{t("Planirate novi malinjak?","Planning a new raspberry plantation?")}</h2><p className="mt-2 max-w-xl leading-relaxed">{t("Za više informacija o sortama, sadnicama i dokumentaciji kontaktirajte nas putem telefona.","For more information about cultivars, plants and documentation, contact us by phone.")}</p><a href={CONTACT.phoneHref} className="mt-5 inline-flex btn btn-rasp px-5 py-3 font-semibold">{CONTACT.phone}</a></div>}
     {article.youtube && <a href={article.youtube} target="_blank" rel="noopener noreferrer" className="inline-block mt-9 bg-pine-900 text-white font-semibold px-5 py-3">{t("Pogledajte snimke na našem YouTube kanalu","Watch the videos on our YouTube channel")} →</a>}
     <aside className="bg-paper border border-pine-800/10 mt-10 p-6 sm:p-8"><h2 className="font-display text-pine-900 font-bold text-xl">{t("Korisni linkovi","Useful links")}</h2><ul className="mt-4 grid sm:grid-cols-2 gap-3">{article.related.map(r=><li key={r}><Link to={r as Route} className="text-pine-800 underline underline-offset-4">{labels[r]?.[english?1:0] ?? r}</Link></li>)}</ul><p className="mt-6"><Link to="/kontakt" className="font-semibold text-pine-800 underline underline-offset-4">{t("Za više informacija kontaktirajte nas","Contact us for more information")}</Link></p></aside>
   </article>;

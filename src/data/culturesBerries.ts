@@ -1,5 +1,5 @@
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Podaci za bobičasto voće (malina, kupina)
+   INSA ACTIVE PLUS — Podaci za bobičasto voće (malina, kupina)
    ───────────────────────────────────────────────────────────── */
 
 import { CultureData, CultureSlug, CultureGroup, CultureIcon, CultureMixType } from './cultureData';
@@ -14,9 +14,9 @@ export const BERRY_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
     icon: 'berry',
     iconImage: cultureIcons.malina,
     bagImage: cultureBags.malina,
-    mixTypes: ['Active', 'Active Plus'],
-    mixDescription: 'Mešavina Active zadržava više vode, dok Active Plus obezbeđuje bolju provetrenost korena. Obe mešavine sadrže ispran kokosov supstrat.',
-    mixDescriptionEn: 'Active retains more water, while Active Plus provides better root aeration. Both mixes use washed coir.',
+    mixTypes: ['INSA ACTIVE PLUS'],
+    mixDescription: 'INSA ACTIVE PLUS za malinu je mešavina kokosovog treseta i čipsa. Sitniji treset zadržava vodu, a čips doprinosi aeraciji i drenaži. Prilagodite zalivanje formatu i razvoju korena.',
+    mixDescriptionEn: 'INSA ACTIVE PLUS raspberry formats blend coir pith and chips. Fine pith retains moisture; coarse chips support aeration and drainage. Match irrigation to the format and root development.',
     phRange: '5.5–6.5',
     ecRange: '< 0.2 mS/cm',
     plantingDensity: 'Idealno je 2–3 sadnice po dužnom metru reda. Za gustinu po m² broj biljaka podelite površinom zasada u m². Za izbor razmaka uzmite u obzir sortu, širinu redova i broj biljaka po vreći.',
@@ -25,8 +25,8 @@ export const BERRY_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
     irrigationAdviceEn: 'For capillary irrigation, monitor substrate moisture with a tensiometer and avoid overwatering.',
     fertigationAdvice: 'Stabilan pH (5,5–6,5) i nizak EC supstrata (< 0,2 mS/cm) olakšavaju preciznu prihranu. Program fertirigacije prilagodite fazi razvoja biljke.',
     fertigationAdviceEn: 'A stable pH of 5.5–6.5 and substrate EC below 0.2 mS/cm make precise nutrient management easier. Adjust fertigation to the growth stage.',
-    extraNote: 'U ponudi su i sertifikovane sadnice maline sorti Enrosadira® i Ofelia® iz Holandije.',
-    extraNoteEn: 'We also offer certified Enrosadira® and Ofelia® raspberry plants from the Netherlands.',
+    extraNote: 'U ponudi su i sertifikovane sadnice maline sorti Ofelia SO, Dolomia Plus i Enrosadira iz Holandije.',
+    extraNoteEn: 'We also offer certified Ofelia SO, Dolomia Plus and Enrosadira raspberry plants from the Netherlands.',
   },
   kupina: {
     slug: 'kupina',
@@ -36,9 +36,9 @@ export const BERRY_CULTURES_PART1: Partial<Record<CultureSlug, CultureData>> = {
     icon: 'berry',
     iconImage: cultureIcons.kupina,
     bagImage: cultureBags.kupina,
-    mixTypes: ['Active Plus'],
-    mixDescription: 'Mešavina Active Plus zadržava manje vode i omogućava bolju razmenu vazduha u zoni korena.',
-    mixDescriptionEn: 'Active Plus retains less water and improves air circulation around the roots.',
+    mixTypes: ['INSA ACTIVE PLUS'],
+    mixDescription: 'INSA ACTIVE PLUS za kupinu kombinuje kokosov treset i čips radi ravnoteže vlage i vazduha u zoni korena. Planirajte zalivanje prema zapremini pakovanja.',
+    mixDescriptionEn: 'INSA ACTIVE PLUS for blackberry combines coir pith and chips to balance moisture and air in the root zone. Plan irrigation for the selected volume.',
     phRange: '5.5–6.5',
     ecRange: '< 0.2 mS/cm',
     plantingDensity: 'Predvidite 2–3 sadnice po dužnom metru reda i ostavite dovoljno prostora za razvoj izdanaka.',

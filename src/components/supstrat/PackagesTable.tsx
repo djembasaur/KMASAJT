@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { SUBSTRATE_PACKAGES, type SubstratePackage } from "../../data/substratePackages";
 import { text as t } from "../../data/quizData";
 import { english } from "../../i18n/language";
+import { categoryForFormat } from "../../data/substrateCategories";
+import { Link } from "../../lib/router";
 
 const formats = {
   "open-top": t("Otvorene vreće", "Open-top bags"),
@@ -72,6 +74,7 @@ export function PackagesTable({items, choose}: {
             <p className="my-1">{item.buffered ? t("Dvaput ispran i puferisan supstrat","Double-washed and buffered coir") : t("Neisprana vlakna bez puferisanja","Unwashed, unbuffered fibre")}</p>
             <p>pH {english ? item.ph : item.ph.replace(/\./g,",")} · EC {item.washed === "unwashed" ? t("nije naveden","unspecified") : english ? item.ec : item.ec.replace(".",",")}</p>
           </details>
+          <Link to={categoryForFormat(item.type)!.route} className="mt-2 mb-3 text-sm font-bold text-pine-900 underline underline-offset-4">{t("Detalji kategorije i priprema","Category details and preparation")} →</Link>
           <a href="#upit" onClick={() => choose?.(title(item))} className="mt-auto font-bold text-rasp-600 hover:underline">
             {t("Zatražite ponudu","Request a quote")} →</a>
         </div>

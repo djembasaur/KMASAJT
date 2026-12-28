@@ -8,6 +8,8 @@ type Label = { sr: string; en: string };
 interface Props {
   defaultInterest?: string;
   defaultMessage?: string;
+  showVariety?: boolean;
+  defaultVariety?: string;
   formTitle?: Label;
   submitLabel?: Label;
   className?: string;
@@ -16,6 +18,8 @@ interface Props {
 export function MauticInquiryForm({
   defaultInterest = "",
   defaultMessage = "",
+  showVariety = true,
+  defaultVariety = "",
   formTitle = { sr: "Forma za upit", en: "Inquiry form" },
   submitLabel = { sr: "Pošaljite upit", en: "Send inquiry" },
   className = "",
@@ -24,12 +28,23 @@ export function MauticInquiryForm({
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const sending = useRef(false);
+  const [previewSuccess, setPreviewSuccess] = useState(false);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current) return;
     const data = new FormData(event.currentTarget);
     if (data.get("_honey")) return;
+    const chosen = data.get("_variety");
+    data.delete("_variety");
+    if (typeof chosen === "string" && ["Ofelia SO", "Dolomia Plus", "Enrosadira"].includes(chosen)) {
+      const message = String(data.get("mauticform[poruka__your_message]") || "");
+      data.set("mauticform[poruka__your_message]", (english ? "Variety: " : "Sorta: ") + chosen + (message ? "\n\n" + message : ""));
+    }
+    if (!/^(www\.)?insakma\.com$/i.test(window.location.hostname)) {
+      setPreviewSuccess(true);
+      return;
+    }
     sending.current = true;
     setBusy(true);
     setFailed(false);
@@ -61,12 +76,13 @@ export function MauticInquiryForm({
           {english ? "* required" : "* obavezna polja"}
         </span>
       </div>
-      <InquiryFields interest={defaultInterest} message={defaultMessage} />
+      <InquiryFields interest={defaultInterest} message={defaultMessage} showVariety={showVariety} defaultVariety={defaultVariety} />
       <button disabled={busy} aria-busy={busy} type="submit"
         className="btn btn-rasp w-full px-6 py-4 text-base mt-6 cursor-pointer">
         {busy ? (english ? "Sending…" : "Slanje…") : submitLabel[lang]}
         <Icons.arrow className="btn-arrow w-4.5 h-4.5 ml-2" />
       </button>
+      {previewSuccess && <p role="status" className="mt-3 text-sm text-pine-800">{english ? "Local preview: form validated. No message was sent." : "Lokalni pregled: forma je proverena. Poruka nije poslata."}</p>}
       {failed && (
         <p role="alert" className="mt-3 text-sm text-rasp-600">
           {english ? "Delivery unconfirmed. Try again or call " : "Slanje poruke nije potvrđeno. Pokušajte ponovo ili pozovite "}

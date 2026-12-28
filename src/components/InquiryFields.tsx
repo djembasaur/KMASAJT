@@ -3,7 +3,7 @@ import React from "react";
 import { english } from "../i18n/language";
 
 const interests = [
-  ["Sadnice Maline (Enrosadira/Ofelia)", "Raspberry plants (Enrosadira/Ofelia)"],
+  ["Sadnice Maline (Enrosadira/Ofelia)", "Raspberry plants (Ofelia SO / Dolomia Plus / Enrosadira)"],
   ["Kokosov Supstrat", "Coco coir substrate"],
   ["Sadnice + Supstrat", "Plants + substrate"],
   ["Subvencije i Dokumentacija", "Subsidies and documentation"],
@@ -21,7 +21,9 @@ export const phonePattern = String.raw`\+?(?:[ \(\)\-\/]*[0-9]){6,15}[ \(\)]*`;
 const label = "block text-[13.5px] font-semibold text-pine-900";
 const required = <span className="text-rasp-600">*</span>;
 
-export function InquiryFields({interest, message}: {interest: string; message: string}) {
+export function InquiryFields({interest, message, showVariety = false, defaultVariety = ""}: {interest: string; message: string; showVariety?: boolean; defaultVariety?: string}) {
+  const [selectedInterest,setSelectedInterest] = React.useState(interest);
+  const chooseVariety = showVariety && (selectedInterest === interests[0][0] || selectedInterest === interests[2][0]);
   return (
     <div className="mt-6 grid sm:grid-cols-2 gap-4">
       {fields.map(([name, sr, en, type, auto, example]) => (
@@ -34,7 +36,7 @@ export function InquiryFields({interest, message}: {interest: string; message: s
       ))}
       <label className={label + " sm:col-span-2"}>
         {english ? "Choose a product or service" : "Izaberite proizvod ili uslugu"} {required}
-        <select name="mauticform[zainteresovan]" defaultValue={interest}
+        <select name="mauticform[zainteresovan]" defaultValue={interest} onChange={e=>setSelectedInterest(e.target.value)}
           className="field mt-1.5 cursor-pointer font-normal" required>
           <option value="">{english ? "Select…" : "Izaberite…"}</option>
           {interests.map(([value, en], i) => (
@@ -42,6 +44,13 @@ export function InquiryFields({interest, message}: {interest: string; message: s
           ))}
         </select>
       </label>
+      {chooseVariety && <label className={label + " sm:col-span-2"}>
+        {english ? "Variety (optional)" : "Sorta (opciono)"}
+        <select name="_variety" defaultValue={defaultVariety} className="field mt-1.5 cursor-pointer font-normal">
+          <option value="">{english ? "Not selected / multiple varieties" : "Nisam odabrao / više sorti"}</option>
+          {["Ofelia SO", "Dolomia Plus", "Enrosadira"].map(v => <option value={v} key={v}>{v}</option>)}
+        </select>
+      </label>}
       <label className={label + " sm:col-span-2"}>
         {english ? "Your message (optional)" : "Poruka (opciono)"}
         <textarea key={message} name="mauticform[poruka__your_message]" rows={4} defaultValue={message}

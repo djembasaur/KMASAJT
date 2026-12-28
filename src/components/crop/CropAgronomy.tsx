@@ -1,6 +1,6 @@
 import { english } from "../../i18n/language";
 /* ─────────────────────────────────────────────────────────────
-   INSA REMMY — Agronomski saveti za kulturu
+   INSA ACTIVE PLUS — Agronomski saveti za kulturu
    ───────────────────────────────────────────────────────────── */
 
 import React from "react";

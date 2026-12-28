@@ -15,7 +15,10 @@ export function VarietyCard({ variety: v, compact = false }: { variety: VarietyP
   return (
     <article id={!compact && v.id === "ofelia-so" ? "ofelia" : undefined} className="scroll-mt-28 group flex flex-col h-full bg-white border border-moss-500/35 rounded-none overflow-hidden shadow-[0_12px_32px_-22px_rgba(12,26,18,0.3)] transition hover:border-moss-500/50 hover:shadow-lg">
       <Link to={v.route} aria-label={t("Detalji sorte " + v.name,"Explore " + v.name)} className="relative block m-3 sm:m-4 mb-0 sm:mb-0 p-1 bg-white border border-moss-500/55 rounded-none overflow-hidden">
-        <img style={{backgroundColor:"#fff"}} src={v.thumbnail} alt={t("Ilustracija sorte " + v.name,"Illustration of " + v.name)} width={864} height={1152} loading="lazy" className={`w-full bg-white rounded-none object-contain duration-300 transition-transform group-hover:scale-[1.015] ${compact ? "h-52" : "h-72 sm:h-80 lg:h-[340px]"}`} />
+        <div className={`relative mx-auto aspect-[3/4] max-w-full ${compact ? "h-52" : "h-72 sm:h-80 lg:h-[340px]"}`} style={{containerType:"inline-size"}}>
+          <img style={{backgroundColor:"#fff"}} src={v.thumbnail} alt={v.gallery[0].alt} width={864} height={1152} loading="lazy" className="w-full h-full bg-white rounded-none object-contain" />
+          <span aria-hidden="true" data-variety-image-label className="absolute top-[4.6%] left-[4.6%] flex items-center whitespace-nowrap bg-[#194632] text-white rounded-[0.36em] font-bold leading-none overflow-hidden" style={{fontSize:"5.25cqw",padding:"0.30em 0.58em 0.32em 0.64em"}}><span className="absolute left-[0.16em] top-[0.14em] bottom-[0.14em] w-[0.17em] rounded-[0.05em] bg-rasp-600" />{v.name}</span>
+        </div>
         <span className="absolute right-4 bottom-4 bg-paper text-pine-950 border border-moss-500/55 rounded-none px-3 py-1 text-[11px] font-semibold tracking-wide">{v.badge}</span>
       </Link>
       <div className={`flex flex-1 flex-col ${compact ? "p-4" : "p-5 sm:p-7"}`}>

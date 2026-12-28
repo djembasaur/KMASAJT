@@ -31,7 +31,7 @@ export type VarietyProfile = {
   faq: Detail[];
   meta: [string, string, string, string];
 };
-const img = (file: string) => "/images/sadnice/" + file + ".webp";
+const img = (file: string) => "/images/sadnice/" + file + "-original-v2.jpg";
 const genericBadge = t("Remontantna", "Primocane");
 
 export const VARIETIES: VarietyProfile[] = [
@@ -40,11 +40,11 @@ export const VARIETIES: VarietyProfile[] = [
     badge: genericBadge,
     text: t("Rana jesenja sorta, ujednačeni jarkocrveni plodovi i veoma dobra postberbena trajnost.", "Early autumn variety with uniform bright-red berries and very good postharvest keeping quality."),
     intro: t("Ofelia SO je rodna remontantna sorta posebno pogodna za umerenu klimu. Kompaktna biljka otvorenog habitusa omogućava dobru izloženost plodova i efikasniju berbu, dok ujednačeni jarkocrveni plodovi i veoma dobra postberbena trajnost odgovaraju svežem tržištu.", "Ofelia SO is a productive primocane cultivar particularly suited to temperate climates. Its compact, open plant habit provides good fruit exposure and efficient picking, with uniform bright-red berries and very good postharvest keeping quality for the fresh market."),
-    thumbnail: img("ofelia-so-thumbnail"), image: img("ofelia-so"),
+    thumbnail: img("ofelia-so"), image: img("ofelia-so"),
     traits: [t("Rana jesen", "Early autumn"), t("Lako branje", "Easy picking"), t("Dobro čuvanje", "Very good keeping quality")],
     mass: t("5,8 g", "5.8 g"), season: t("Rana jesen; sredina prolećne sezone", "Early autumn; mid-season spring"), firmness: t("Srednja", "Medium"), yieldRating: t("Visoka u jesen; srednja u proleće", "High in autumn; medium in spring"), detachment: t("Lako", "Easy"), harvesting: t("Lako ručno branje", "Easy hand picking"), recommended: t("Rana jesenja berba za sveže tržište", "Early autumn harvest for the fresh market"),
     gallery: [
-      { src: img("ofelia-so"), alt: t("Autentični plodovi sorte Ofelia SO u stilizovanom prikazu sadnice.", "Authentic Ofelia SO fruit in a stylised depiction of the plant."), fit: "contain" },
+      { src: img("ofelia-so"), alt: t("Autentični plodovi sorte Ofelia SO pored stilizovanog prikaza sadnice.", "Authentic Ofelia SO fruit beside a stylised depiction of the plant."), fit: "contain" },
       { src: "/images/ofelia/plod.webp", alt: t("Zreli plodovi Ofelia SO", "Ripe Ofelia SO berries") },
       { src: "/images/ofelia/izdanak.webp", alt: t("Plodovi na rodnoj grančici", "Berries on a fruiting lateral") },
       { src: "/images/ofelia/berba.webp", alt: t("Berba u plasteniku", "Greenhouse harvest") },
@@ -118,10 +118,10 @@ export const VARIETIES: VarietyProfile[] = [
     badge: genericBadge,
     text: t("Veoma čvrsti plodovi, lako odvajanje i pogodnost za mašinsko branje.", "Very firm berries, easy detachment and suitability for machine harvesting."),
     intro: t("Dolomia Plus kombinuje snažan rast, intenzivnu boju ploda i izraženu čvrstinu. Zahvaljujući veoma čvrstim plodovima i lakom odvajanju, pogodna je za mašinsko branje.", "Dolomia Plus combines vigorous growth, intense berry colour and very high firmness. Very firm berries and easy fruit detachment make it suitable for machine harvesting."),
-    thumbnail: img("dolomia-plus-thumbnail"), image: img("dolomia-plus"),
+    thumbnail: img("dolomia-plus"), image: img("dolomia-plus"),
     traits: [t("Veoma visoka čvrstina", "Very high firmness"), t("Veoma lako odvajanje", "Very easy detachment"), t("Mašinsko branje", "Machine harvesting")],
     mass: t("5,1 g", "5.1 g"), season: t("Sredina sezone (proleće i jesen)", "Mid-season (spring and autumn)"), firmness: t("Veoma visoka", "Very high"), yieldRating: t("Srednja do visoka u proleće i jesen", "Medium to high in spring and autumn"), detachment: t("Veoma lako", "Very easy"), harvesting: t("Pogodna za mašinsko branje", "Suitable for machine harvesting"), recommended: t("Mehanizovana berba", "Mechanised picking"),
-    gallery: [{ src: img("dolomia-plus"), alt: t("Autentični plodovi sorte Dolomia Plus u stilizovanom prikazu sadnice.", "Authentic Dolomia Plus fruit in a stylised depiction of the plant."), fit: "contain" }],
+    gallery: [{ src: img("dolomia-plus"), alt: t("Autentični plodovi sorte Dolomia Plus pored stilizovanog prikaza sadnice.", "Authentic Dolomia Plus fruit beside a stylised depiction of the plant."), fit: "contain" }],
     fruitSpecs: [
       { title: t("Oblik", "Shape"), text: t("Izduženo-konusni", "Elongated conical") },
       { title: t("Boja", "Colour"), text: t("Tamnocrvena", "Dark red") },
@@ -174,10 +174,10 @@ export const VARIETIES: VarietyProfile[] = [
     badge: genericBadge,
     text: t("Krupni, svetlocrveni plodovi, jednostavno branje i potencijal dva proizvodna ciklusa.", "Large, light-red berries, easy picking and the potential for two cropping cycles."),
     intro: t("Enrosadira je remontantna sorta cenjena zbog izduženih svetlocrvenih plodova, ukusa i lake berbe. Uz odgovarajuću tehnologiju omogućava planiranje produžene sezone proizvodnje.", "Enrosadira is a primocane variety valued for elongated light-red berries, flavour and ease of picking. With suitable technology, it allows an extended production season to be planned."),
-    thumbnail: img("enrosadira-thumbnail"), image: img("enrosadira"),
+    thumbnail: img("enrosadira"), image: img("enrosadira"),
     traits: [t("Oko 6 g", "About 6 g"), t("Dva ciklusa", "Two cropping cycles"), t("Sveže tržište", "Fresh market")],
     mass: t("Oko 6 g", "About 6 g"), season: t("Rana do srednje rana", "Early to mid-early"), firmness: t("Bez uporedive ocene", "No comparable rating"), yieldRating: t("Prolećno-letnji i jesenji ciklus", "Spring–summer and autumn crops"), detachment: t("Lako", "Easy"), harvesting: t("Lako ručno branje", "Easy hand picking"), recommended: t("Produžena sezona i sveže tržište", "Extended season and fresh market"),
-    gallery: [{ src: img("enrosadira"), alt: t("Autentični plodovi sorte Enrosadira u stilizovanom prikazu sadnice.", "Authentic Enrosadira fruit in a stylised depiction of the plant."), fit: "contain" }],
+    gallery: [{ src: img("enrosadira"), alt: t("Autentični plodovi sorte Enrosadira pored stilizovanog prikaza sadnice.", "Authentic Enrosadira fruit beside a stylised depiction of the plant."), fit: "contain" }],
     details: [
       { title: t("Biljka i rast", "Plant and growth"), text: t("Uspravni izdanci, dobra bujnost i razvijen koren. U sortnom ispitivanju prosečna visina bila je oko 175 cm. Rast i raspored rodnih grana zavise od načina proizvodnje.", "Upright canes, good vigour and a developed root system. One cultivar evaluation reported an average height of about 175 cm; growth and fruiting lateral arrangement depend on production conditions.") },
       { title: t("Plod i kvalitet", "Fruit and quality"), text: t("Svetlocrveni, izduženo-konusni plod, prosečno oko 6 g u sortnom tehničkom ogledu. Dobar ukus, lako odvajanje i dobra postberbena trajnost značajni su za sveže tržište.", "Light-red, elongated conical berries averaging about 6 g in a cultivar trial. Good flavour, easy detachment and keeping quality are important for the fresh market.") },

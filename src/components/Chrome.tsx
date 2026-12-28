@@ -35,85 +35,55 @@ function TickerBar() {
 }
 
 /* ── Dropdown Nav Item (Desktop) ─────────────────────────── */
-function DropdownNavItem({
-  item,
-  route,
-}: {
-  item: NavDropdownItem;
-  route: Route;
-}) {
-  const [open, setOpen] = useState(false);
-  const wrapperRef = React.useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    if (open) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [open]);
-
-  const isActive = item.children.some((c) => route === c.to);
-
-  return (
-    <div
-      ref={wrapperRef}
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
-      <button
-        className={`relative whitespace-nowrap px-2.5 py-2 text-[14px] font-medium transition-colors duration-200 flex items-center gap-1.5 ${
-          isActive ? "text-rasp-600" : "text-pine-900 hover:text-rasp-600"
-        } after:absolute after:left-2.5 after:right-2.5 after:-bottom-0.5 after:h-[2px] after:origin-left after:transition-transform after:duration-300 ${
-          isActive ? "after:bg-rasp-500 after:scale-x-100" : "after:bg-rasp-500/60 after:scale-x-0 hover:after:scale-x-100"
-        }`}
-        aria-haspopup="true"
-        aria-expanded={open}
-        aria-label={`${item.label} (padajući meni)`}
-      >
-        {item.label}
-        <Icons.chevron
-          className={`w-4 h-4 text-pine-900 transition-transform duration-200 ${
-            open ? "rotate-180" : ""
-          }`}
-        />
-      </button>
-
-      {open && (
-        <div
-          className="absolute left-0 top-full mt-1.5 min-w-[220px] bg-cream border border-pine-800/15 rounded-xl shadow-[0_20px_40px_-20px_rgba(12,26,18,0.4)] py-2 z-50 animate-fade-page"
-          role="menu"
-        >
-          {item.children.map((child) => (
-            <Link
-              key={child.to}
-              to={child.to}
-              onClick={() => setOpen(false)}
-              className={`block px-4 py-2.5 text-[14px] font-medium transition-colors duration-200 ${
-                route === child.to
-                  ? "bg-rasp-500/10 text-rasp-600"
-                  : "text-pine-900 hover:bg-sage-100 hover:text-rasp-600"
-              }`}
-              role="menuitem"
-            >
-              {child.label}
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
-  );
+type HeaderDropdown=NavDropdownItem & {readonly catalog?:Route};
+type HeaderNavItem=NavLinkItem|HeaderDropdown;
+function DropdownNavItem({item,route}: {item:HeaderDropdown; route:Route}){
+ const [open,setOpen]=useState(false);
+ const wrapperRef=React.useRef<HTMLDivElement>(null);
+ const trigger=React.useRef<HTMLButtonElement>(null);
+ const panelId=React.useId();
+ useEffect(()=>{setOpen(false)},[route]);
+ useEffect(()=>{
+  if(!open)return;
+  const outside=(e:PointerEvent)=>{if(!wrapperRef.current?.contains(e.target as Node))setOpen(false)};
+  document.addEventListener("pointerdown",outside);return()=>document.removeEventListener("pointerdown",outside);
+ },[open]);
+ const isActive=item.catalog===route||item.children.some(c=>c.to===route);
+ return <div ref={wrapperRef} className="relative" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}} onKeyDown={e=>{if(e.key==="Escape"&&open){e.stopPropagation();setOpen(false);trigger.current?.focus()}}}>
+  <div className="flex items-center">
+  {item.catalog&&<Link to={item.catalog} onClick={()=>setOpen(false)} className={`relative whitespace-nowrap pl-2.5 pr-0.5 py-2 text-[14px] font-medium transition-colors duration-200 ${isActive?"text-rasp-600":"text-pine-900 hover:text-rasp-600"} after:absolute after:left-2.5 after:right-0 after:-bottom-0.5 after:h-[2px] ${isActive?"after:bg-rasp-500":""}`} aria-current={route===item.catalog?"page":undefined}>{item.label}</Link>}
+  <button type="button" ref={trigger}
+   className={`relative whitespace-nowrap ${item.catalog?"px-1 py-2.5":"px-2.5 py-2"} text-[14px] font-medium transition-colors duration-200 flex items-center gap-1.5 ${isActive?"text-rasp-600":"text-pine-900 hover:text-rasp-600"} after:absolute after:left-2.5 after:right-2.5 after:-bottom-0.5 after:h-[2px] after:origin-left after:transition-transform after:duration-300 ${isActive?"after:bg-rasp-500 after:scale-x-100":"after:bg-rasp-500/60 after:scale-x-0 hover:after:scale-x-100"}`}
+   aria-label={item.catalog?(english?"Open products for ":"Otvori proizvode: ")+item.label:undefined} aria-expanded={open} aria-controls={panelId} onClick={()=>setOpen(v=>!v)}>
+    {!item.catalog&&item.label}<Icons.chevron aria-hidden="true" className={`w-4 h-4 text-pine-900 transition-transform duration-200 ${open?"rotate-180":""}`}/>
+  </button></div>
+  {open&&<div id={panelId} className="absolute left-0 top-full mt-1.5 min-w-[220px] bg-cream border border-pine-800/15 rounded-xl shadow-[0_20px_40px_-20px_rgba(12,26,18,0.4)] py-2 z-50 animate-fade-page">
+   {item.children.map(child=><Link key={child.to} to={child.to} onClick={()=>{setOpen(false);trigger.current?.focus()}} aria-current={route===child.to?"page":undefined} className={`block px-4 py-2.5 text-[14px] font-medium transition-colors duration-200 ${route===child.to?"bg-rasp-500/10 text-rasp-600":"text-pine-900 hover:bg-sage-100 hover:text-rasp-600"}`}>{child.label}</Link>)}
+  </div>}
+ </div>;
 }
+
+const HEADER_NAV:readonly HeaderNavItem[]=NAV.map(n=>{
+ if("to" in n&&n.to==="/supstrat")return {label:english?"Substrate":"Supstrat",isDropdown:true,catalog:"/supstrat",children:SUBSTRATE_CATEGORIES.map(c=>({to:c.route,label:c.name}))};
+ if("to" in n&&n.to==="/sadnice")return {label:english?"Plants":"Sadnice",isDropdown:true,catalog:"/sadnice",children:VARIETIES.map(v=>({to:v.route,label:v.name}))};
+ return n;
+});
 
 /* ── Header ──────────────────────────────────────────────── */
 export function Header({ route }: { route: Route }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mobileExpanded,setMobileExpanded]=useState<string|null>(null);
+  const mobileTrigger=React.useRef<HTMLButtonElement>(null);
+  const mobilePanel=React.useRef<HTMLDivElement>(null);
+  useEffect(()=>{if(!open){setMobileExpanded(null);return;}const close=mobilePanel.current?.querySelector("button");close?.focus();},[open]);
+  useEffect(()=>{
+    if(!open)return;
+    const key=(e:KeyboardEvent)=>{
+      if(e.key==="Escape"){e.preventDefault();if(mobileExpanded){const group=[...mobilePanel.current?.querySelectorAll<HTMLButtonElement>("nav button")??[]].find(b=>b.dataset.navLabel===mobileExpanded);setMobileExpanded(null);group?.focus()}else{setOpen(false);mobileTrigger.current?.focus()}}
+      if(e.key==="Tab"){const focusable=[...mobilePanel.current?.querySelectorAll<HTMLElement>("button,a[href]")??[]].filter(el=>el.getClientRects().length&&!el.hasAttribute("disabled"));const first=focusable[0],last=focusable[focusable.length-1];if(first&&last){if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}
+    };document.addEventListener("keydown",key);return()=>document.removeEventListener("keydown",key)
+  },[open,mobileExpanded]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -149,7 +119,7 @@ export function Header({ route }: { route: Route }) {
             href={(english ? location.pathname.replace(/^\/en/, "") || "/" : "/en" + location.pathname) + location.search + location.hash}
             className="shrink-0 px-2 py-2 font-semibold text-pine-900 underline">{english ? "SR" : "EN"}</a>
           <nav className="hidden xl:flex items-center gap-0.5" aria-label="Glavna navigacija">
-            {NAV.map((n: NavItem) => {
+            {HEADER_NAV.map((n: HeaderNavItem) => {
               if (isDropdownItem(n)) {
                 return <DropdownNavItem key={n.label} item={n} route={route} />;
               }
@@ -185,9 +155,9 @@ export function Header({ route }: { route: Route }) {
           </div>
 
           <button
-            className="xl:hidden btn btn-ghost px-3 py-2.5"
+            ref={mobileTrigger} className="xl:hidden btn btn-ghost px-3 py-2.5"
             onClick={() => setOpen(!open)}
-            aria-label={open ? "Zatvori meni" : "Otvori meni"}
+            aria-label={open ? (english?"Close menu":"Zatvori meni") : (english?"Open menu":"Otvori meni")}
             aria-expanded={open}
           >
             {open ? <Icons.close className="w-6 h-6" /> : <Icons.menu className="w-6 h-6" />}
@@ -201,6 +171,7 @@ export function Header({ route }: { route: Route }) {
           open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
         aria-hidden={!open}
+        ref={mobilePanel} style={{visibility:open?"visible":"hidden"}}
       >
         <div className="absolute inset-0 bg-pine-950 dark-rows" />
         <div className="relative h-full flex flex-col px-6 pt-5 pb-8 overflow-y-auto">
@@ -209,49 +180,32 @@ export function Header({ route }: { route: Route }) {
             <button
               className="btn btn-ghostlight px-3 py-2.5"
               onClick={() => setOpen(false)}
-              aria-label="Zatvori meni"
+              aria-label={english?"Close menu":"Zatvori meni"}
             >
               <Icons.close className="w-6 h-6" />
             </button>
           </div>
 
           <nav className="mt-10 flex flex-col gap-1" aria-label="Mobilna navigacija">
-            {NAV.flatMap((n: NavItem, idx) => {
+            {HEADER_NAV.map((n: HeaderNavItem, idx) => {
               const baseDelay = 120 + idx * 55;
               if (isDropdownItem(n)) {
-                return [
-                  <div
-                    key={`${n.label}-header`}
-                    className={`group flex items-center justify-between border-b border-cream/10 py-4 transition-transform duration-500 ${
-                      open ? "translate-x-0" : "translate-x-6"
-                    }`}
-                    style={{ transitionDelay: `${baseDelay}ms` }}
-                  >
-                    <span className="font-display text-[26px] font-bold tracking-tight text-cream">
-                      {n.label}
-                    </span>
-                    <Icons.chevron className="w-5 h-5 text-rasp-400" />
-                  </div>,
-                  ...n.children.map((child: NavLinkItem, childIdx) => (
-                    <Link
-                      key={child.to}
-                      to={child.to}
-                      onClick={() => setOpen(false)}
-                      className={`ml-6 border-l-2 border-cream/10 pl-4 py-3 transition-transform duration-500 ${
-                        open ? "translate-x-0" : "translate-x-6"
-                      }`}
-                      style={{ transitionDelay: `${baseDelay + 55 + childIdx * 40}ms` }}
-                    >
-                      <span
-                        className={`font-medium text-[17px] tracking-tight ${
-                          route === child.to ? "text-honey-300" : "text-sage-300 group-hover:text-honey-300"
-                        }`}
-                      >
-                        {child.label}
-                      </span>
-                    </Link>
-                  )),
-                ];
+                const expanded=mobileExpanded===n.label;
+                const panelId="mobile-nav-"+idx;
+                const catalog="catalog" in n?n.catalog:undefined;
+                const active=catalog===route||n.children.some(c=>c.to===route);
+                return <div key={n.label}>
+                  <div className="flex items-center justify-between border-b border-cream/10">
+                    {catalog&&<Link to={catalog} onClick={()=>{setOpen(false);mobileTrigger.current?.focus()}} aria-current={route===catalog?"page":undefined} className={`flex-1 py-4 font-display text-[26px] font-bold tracking-tight ${active?"text-honey-300":"text-cream"}`}>{n.label}</Link>}
+                    <button type="button" data-nav-label={n.label} className={`group flex items-center justify-between py-4 ${catalog?"px-4":"w-full"}`} aria-label={catalog?(english?"Open products for ":"Otvori proizvode: ")+n.label:undefined} aria-expanded={expanded} aria-controls={panelId} onClick={()=>setMobileExpanded(expanded?null:n.label)}>
+                      {!catalog&&<span className={`font-display text-[26px] font-bold tracking-tight ${active?"text-honey-300":"text-cream"}`}>{n.label}</span>}
+                      <Icons.chevron aria-hidden="true" className={`w-5 h-5 text-rasp-400 transition-transform ${expanded?"rotate-180":""}`}/>
+                    </button>
+                  </div>
+                  {expanded&&<div id={panelId} className="flex flex-col">
+                    {n.children.map(child=><Link key={child.to} to={child.to} onClick={()=>setOpen(false)} className="ml-6 border-l-2 border-cream/10 pl-4 py-3" aria-current={route===child.to?"page":undefined}><span className={`font-medium text-[17px] tracking-tight ${route===child.to?"text-honey-300":"text-sage-300 hover:text-honey-300"}`}>{child.label}</span></Link>)}
+                  </div>}
+                </div>;
               }
               return (
                 <Link

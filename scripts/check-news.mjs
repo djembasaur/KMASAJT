@@ -6,7 +6,9 @@ const news = JSON.parse(fs.readFileSync(path.join(root,"src/data/news.json"),"ut
 const sitemap = fs.readFileSync(path.join(root,"dist/sitemap.xml"),"utf8");
 const canonicalUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 assert.equal(new Set(canonicalUrls).size,canonicalUrls.length);
-assert.equal(canonicalUrls.length,38+2*(1+news.length));
+const publicUrls=[...fs.readFileSync(path.join(root,"public/sitemap.xml"),"utf8").matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+assert.equal(canonicalUrls.length,publicUrls.length+2*(1+news.length));
+for(const url of publicUrls)assert.ok(canonicalUrls.includes(url),url);
 assert.ok(!canonicalUrls.some(s=>s.includes("thankyou")));
 assert.equal(new Set(news.map(a=>a.slug)).size,news.length);
 for (const article of news) {

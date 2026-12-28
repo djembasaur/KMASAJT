@@ -22,7 +22,7 @@ try {
  fs.mkdirSync(out,{recursive:true});
  for(const width of [1280,390]){
   await page.setViewport({width,height:900,deviceScaleFactor:1});
-  for(const [name,route] of [["home","/"],["news","/aktuelnosti/"],["article","/en/aktuelnosti/izbor-kokosovog-supstrata/"],["knowledge","/baza-znanja/"],["news-en","/en/aktuelnosti/"]]){
+  for(const [name,route] of [["home","/"],["news","/aktuelnosti/"],["article","/en/aktuelnosti/izbor-kokosovog-supstrata/"],["article-origin-sr","/aktuelnosti/poreklo-sadnica-maline/"],["article-origin-en","/en/aktuelnosti/poreklo-sadnica-maline/"],["knowledge","/baza-znanja/"],["news-en","/en/aktuelnosti/"]]){
    await page.goto("http://127.0.0.1:4184"+route,{waitUntil:"domcontentloaded"});
    await page.waitForSelector("main h1");
    if(name==="home") await page.$eval("#latest-news",e=>e.scrollIntoView({block:"start"}));
@@ -32,9 +32,9 @@ try {
    assert.equal(data.headings,1,name);
    if(name!=="home") assert.ok(data.width<=data.viewport+1,JSON.stringify({name,width,data}));
    assert.ok(data.main>100,name);
-   if(name==="news"||name==="article"||name==="news-en")assert.equal(data.imgs.length,0,JSON.stringify(data.imgs));
+   if(name==="news"||name.startsWith("article")||name==="news-en")assert.equal(data.imgs.length,0,JSON.stringify(data.imgs));
    if(name==="home")assert.equal(await page.$$eval('[aria-labelledby="latest-news"] article',a=>a.length),3);
-   if(name==="knowledge")assert.equal(await page.$$eval('[aria-labelledby="practical-faq"] details',a=>a.length),16);
+   if(name==="knowledge")assert.equal(await page.$$eval('[aria-labelledby="practical-faq"] details',a=>a.length),20);
    await page.screenshot({path:path.join(out,name+"-"+width+".png")});
    console.log(name,width,data);
   }

@@ -21,7 +21,17 @@ let browser;
 try{
  browser=await puppeteer.launch({executablePath:process.env.PUPPETEER_EXECUTABLE_PATH,args:["--no-sandbox","--disable-setuid-sandbox"]});
  const page=await browser.newPage();
- await page.evaluateOnNewDocument(()=>{window.tracked=[];window.gtag=(...args)=>window.tracked.push(args);});
+ const installMock=()=>{
+  window.tracked=[];window.gtag=(...args)=>window.tracked.push(args);
+  window.chatCalls=[];const api={
+    hideWidget(){window.chatCalls.push("hide");window.dispatchEvent(new Event("kma-chat-closed"));},
+    showWidget(){window.chatCalls.push("show");},
+    maximize(){window.chatCalls.push("maximize");window.dispatchEvent(new Event("kma-chat-opened"));},
+    onChatMinimized(){api.hideWidget();},
+  };window.Tawk_API=api;window.__KMA_CHAT_READY=true;api.hideWidget();
+ };
+ // Local preview intentionally does not load third-party widgets. Simulate the ready widget API only inside this test.
+ await page.evaluateOnNewDocument(installMock);
  await page.setRequestInterception(true);
  page.on("request",r=>{
   if(r.url().startsWith("https://embed.tawk.to/"))return r.respond({status:200,contentType:"text/javascript",headers:{"Access-Control-Allow-Origin":"*"},body:mock});
@@ -75,6 +85,7 @@ try{
   }
  }
  const teaserPage=await browser.newPage();
+ await teaserPage.evaluateOnNewDocument(installMock);
  await teaserPage.setViewport({width:390,height:900,deviceScaleFactor:1});
  await teaserPage.setRequestInterception(true);
  teaserPage.on("request",r=>{

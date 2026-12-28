@@ -472,7 +472,7 @@ function Varieties() {
                   </span>
                 ))}
               </div>
-              <Link to={v.route} className="inline-flex mt-5 font-bold text-rasp-600 hover:underline gap-2">{english ? "Explore variety" : "Detaljnije o sorti"} <Icons.arrow className="w-4 h-4" /></Link>
+              <Link to={v.route} className="btn btn-rasp inline-flex mt-5 items-center gap-2 px-4 py-3 text-[14px] rounded-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pine-900">{english ? "Explore variety" : "Detaljnije o sorti"} <Icons.arrow className="w-4 h-4" /></Link>
             </article>
           </Reveal>
         ))}

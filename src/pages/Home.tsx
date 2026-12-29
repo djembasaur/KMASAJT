@@ -759,9 +759,9 @@ export default function Home() {
       <DutchNursery />
       <Stats />
       <BigMarquee />
+      <NewsPreview />
       <Quality />
       <Offers />
-      <NewsPreview />
       <Offers supportOnly />
       <Varieties />
       <Subsidies />

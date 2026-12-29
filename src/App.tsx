@@ -234,7 +234,7 @@ export default function App() {
       <Header route={route} />
       <main key={route} className={"flex-1 animate-fade-page " + (route === "/" || route === "/o-nama" ? "overflow-x-clip" : "")}>
         {variety ? <VarietyProfilePage variety={variety} /> : category ? <SubstrateCategoryProfile key={category.route} category={category}/> : <Page />}
-        <InterviewClips route={route} />
+        {route !== "/sadnice" && route !== "/supstrat" && <InterviewClips route={route} />}
       </main>
       <Footer />
       <FloatCTA route={route} />

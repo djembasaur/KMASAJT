@@ -1,4 +1,5 @@
 import { NewsPreview } from "./News";
+import { InterviewClips } from "./Intervjui";
 import NurseryVideo from "../components/NurseryVideo";
 import { VarietyCatalog, VarietyComparison, SeedlingInquiry } from "../components/VarietyCatalog";
 import { english } from "../i18n/language";
@@ -305,6 +306,7 @@ export default function Sadnice() {
       <Density />
       <Faq />
       <CalculatorCTA />
+      <InterviewClips route="/sadnice" />
       <NewsPreview related="/sadnice" />
       <SeedlingInquiry />
     </>

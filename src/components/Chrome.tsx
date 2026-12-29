@@ -409,7 +409,7 @@ export function Footer() {
           <div className="space-y-2 text-[14px]">
             <p className="font-bold text-cream text-[16px]">{CONTACT.person}</p>
             <a href={`mailto:${CONTACT.email}`} className={linkClass+" flex items-center gap-2 break-all"}><Icons.mail className="w-4 h-4 text-rasp-400 shrink-0" />{CONTACT.email}</a>
-            <a href={CONTACT.phoneHref} className={linkClass+" flex items-center gap-2"}><Icons.phone className="w-4 h-4 text-rasp-400 shrink-0" />{CONTACT.phone}</a>
+            <a href={CONTACT.phoneHref} className={linkClass+" flex items-center gap-2"}><Icons.phone className="w-4 h-4 text-rasp-400 shrink-0" />+381 64 864 8522</a>
             <div className="mt-4 pt-4 border-t border-cream/15 space-y-2">
               <p className="font-bold text-cream text-[16px]">{english ? "Digital services & support" : "Digitalne usluge i podrška"}</p>
               <a href="mailto:info@insakma.com" className={linkClass+" flex items-center gap-2 break-all"}><Icons.mail className="w-4 h-4 text-rasp-400 shrink-0" />info@insakma.com</a>

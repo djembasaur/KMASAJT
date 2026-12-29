@@ -104,6 +104,44 @@ function InfoColumn() {
   );
 }
 
+function LocationMap() {
+  const [showMap, setShowMap] = useState(false);
+  const heading = english ? "Our location" : "Pronađite nas";
+  const mapLink = "https://www.google.com/maps/place/INSA+KMA+Fields+d.o.o/data=!4m2!3m1!1s0x0:0xee1ca8c5a81c3e66";
+  return (
+    <section className="bg-paper border-t border-pine-800/10" aria-labelledby="contact-map-title">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
+        <h2 id="contact-map-title" className="font-display font-black text-pine-900 tracking-tight text-[clamp(1.7rem,3vw,2.4rem)]">{heading}</h2>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-ink/75">INSA K.M.A. FIELDS · Tršćanska 21, 11080 Beograd{english ? ", Serbia" : ", Srbija"}</p>
+          <a href={mapLink} target="_blank" rel="noreferrer" className="font-semibold text-rasp-600 underline underline-offset-4">
+            {english ? "Open in Google Maps" : "Otvori u Google Maps"}
+          </a>
+        </div>
+        <div className="mt-5 border border-pine-800/20 bg-cream overflow-hidden h-[320px] sm:h-[420px]">
+          {showMap ? (
+            <iframe
+              title={english ? "INSA K.M.A. FIELDS location" : "Lokacija INSA K.M.A. FIELDS"}
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2828.5552450903456!2d20.3914501!3d44.850990100000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x475a65a2a3860181%3A0xee1ca8c5a81c3e66!2sINSA%20KMA%20Fields%20d.o.o!5e0!3m2!1sen!2srs!4v1798515705967!5m2!1sen!2srs"
+              className="w-full h-full border-0"
+              loading="lazy"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          ) : (
+            <div className="h-full flex flex-col items-center justify-center text-center px-5 gap-4">
+              <button type="button" onClick={() => setShowMap(true)} className="bg-rasp-600 text-cream font-semibold px-5 py-3 hover:bg-rasp-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-pine-900">
+                {english ? "Show map" : "Prikaži mapu"}
+              </button>
+              <p className="text-sm text-ink/70">{english ? "The map is loaded from Google Maps only when you choose to display it." : "Mapa se učitava sa Google Maps tek kada izaberete da je prikažete."}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
@@ -177,6 +215,7 @@ export default function Kontakt() {
           </Reveal>
         </div>
       </section>
+      <LocationMap />
       <Faq />
       <section className="bg-pine-900 dark-rows text-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">

@@ -1,27 +1,13 @@
 import ContactLauncher from "./components/ContactLauncher";
-import NewsPage from "./pages/News";
 import { findNews, local } from "./data/news";
-import Intervjui, { InterviewClips } from "./pages/Intervjui";
-import Sertifikati from "./pages/Sertifikati";
 import { english, translate } from "./i18n/language";
 import React, { useEffect, useRef } from "react";
 import { useRoute, type Route } from "./lib/router";
 import { CROPS, IMG } from "./data";
 import { Footer, FloatCTA, Header } from "./components/Chrome";
 import Home from "./pages/Home";
-import Supstrat from "./pages/Supstrat";
-import CropDetailPage from "./pages/CropDetail";
-import Sadnice from "./pages/Sadnice";
 import { findVariety } from "./data/varieties";
 import { findSubstrateCategory } from "./data/substrateCategories";
-import SubstrateCategoryProfile from "./pages/SubstrateCategoryProfile";
-import { VarietyProfilePage } from "./components/VarietyCatalog";
-import Subvencije from "./pages/Subvencije";
-import Kalkulator from "./pages/Kalkulator";
-import ONama from "./pages/ONama";
-import BazaZnanja from "./pages/BazaZnanja";
-import Kontakt from "./pages/Kontakt";
-import ThankYou from "./pages/ThankYou";
 
 const CROP_TITLES = Object.fromEntries(
   CROPS.map((c) => [c.to, `Kokosov supstrat za ${c.nameAcc} | INSA ACTIVE PLUS`])
@@ -30,10 +16,6 @@ const CROP_TITLES = Object.fromEntries(
 const CROP_DESCRIPTIONS = Object.fromEntries(
   CROPS.map((c) => [c.to, c.metaDescription])
 ) as Partial<Record<Route, string>>;
-
-const CROP_PAGES = Object.fromEntries(
-  CROPS.map((c) => [c.to, CropDetailPage])
-) as Partial<Record<Route, React.ComponentType>>;
 
 const TITLES: Record<Route, string> = {
   ...CROP_TITLES,
@@ -94,28 +76,96 @@ const SEARCH_COPY: Partial<Record<Route, [string, string, string, string]>> = {
     "Compare national grants and IPARD III for new raspberry plots in Serbia. Check planting density, deadlines and documents for plants and substrate.",
   ],
 };
-const PAGES: Record<Route, React.ComponentType> = {
-  ...CROP_PAGES,
-  "/": Home,
-  "/supstrat": Supstrat,
-  "/sadnice": Sadnice,
-  "/subvencije": Subvencije,
-  "/o-nama": ONama,
-  "/sertifikati-i-licence": Sertifikati,
-  "/intervjui": Intervjui,
-  "/baza-znanja": BazaZnanja,
-  "/kontakt": Kontakt,
-  "/kalkulator": Kalkulator,
-  "/thankyou": ThankYou,
-} as Record<Route, React.ComponentType>;
+// Keep the home entry eager (no extra network round-trip at first paint).
+// Other route modules load only when requested. Direct URL visits preload their
+// route before mounting, preserving the static/prerendered content and SEO.
+const routeViews = new Map<Route, React.ComponentType>([["/", Home]]);
+const routePromises = new Map<Route, Promise<React.ComponentType>>();
+const lazyViews = new Map<Route, React.LazyExoticComponent<React.ComponentType>>();
+const pageLoaders: Partial<Record<Route, () => Promise<{default: React.ComponentType}>>> = {
+  "/supstrat": () => import("./pages/Supstrat"),
+  "/sadnice": () => import("./pages/Sadnice"),
+  "/subvencije": () => import("./pages/Subvencije"),
+  "/o-nama": () => import("./pages/ONama"),
+  "/sertifikati-i-licence": () => import("./pages/Sertifikati"),
+  "/intervjui": () => import("./pages/Intervjui"),
+  "/baza-znanja": () => import("./pages/BazaZnanja"),
+  "/kontakt": () => import("./pages/Kontakt"),
+  "/kalkulator": () => import("./pages/Kalkulator"),
+  "/thankyou": () => import("./pages/ThankYou"),
+};
+const extraClips = new Set<Route>(["/sertifikati-i-licence", "/aktuelnosti/poreklo-sadnica-maline", "/baza-znanja", "/supstrat/malina", "/kalkulator", "/supstrat/otvorene-vrece", "/sadnice/enrosadira", "/intervjui"]);
+
+async function resolveView(route: Route): Promise<React.ComponentType> {
+  const variety = findVariety(route), category = findSubstrateCategory(route);
+  let Page: React.ComponentType;
+  const clipPromise = extraClips.has(route) ? import("./pages/Intervjui") : null;
+  if (variety) {
+    const { VarietyProfilePage } = await import("./components/VarietyCatalog");
+    Page = () => <VarietyProfilePage variety={variety} />;
+  } else if (category) {
+    const { default: Profile } = await import("./pages/SubstrateCategoryProfile");
+    Page = () => <Profile key={category.route} category={category} />;
+  } else if (route === "/aktuelnosti" || findNews(route)) {
+    Page = (await import("./pages/News")).default;
+  } else if (CROPS.some(c => c.to === route)) {
+    Page = (await import("./pages/CropDetail")).default;
+  } else {
+    const load = pageLoaders[route];
+    Page = load ? (await load()).default : Home;
+  }
+  if (!clipPromise) return Page;
+  const { InterviewClips } = await clipPromise;
+  return () => <><Page /><InterviewClips route={route} /></>;
+}
+
+export function prepareRoute(route: Route): Promise<React.ComponentType> {
+  const existing = routeViews.get(route);
+  if (existing) return Promise.resolve(existing);
+  let promise = routePromises.get(route);
+  if (!promise) {
+    promise = resolveView(route).then(Page => {
+      routeViews.set(route, Page);
+      return Page;
+    }).catch(error => { routePromises.delete(route); throw error; });
+    routePromises.set(route, promise);
+  }
+  return promise;
+}
+function viewFor(route: Route): React.ComponentType | React.LazyExoticComponent<React.ComponentType> {
+  // Retain the same lazy component identity throughout a SPA visit so an
+  // unrelated parent render cannot reset form state after a chunk resolves.
+  let lazy = lazyViews.get(route);
+  if (lazy) return lazy;
+  const existing = routeViews.get(route);
+  if (existing) return existing;
+  lazy = React.lazy(() => prepareRoute(route).then(Page => ({default: Page})));
+  lazyViews.set(route, lazy);
+  return lazy;
+}
+function RouteView({ route }: {route: Route}) {
+  const Page = viewFor(route);
+  React.useEffect(() => {
+    const anchor = location.hash.slice(1);
+    if (anchor) document.getElementById(anchor)?.scrollIntoView();
+  }, [route]);
+  return <Page />;
+}
+class RouteLoadBoundary extends React.Component<{children: React.ReactNode}, {failed: boolean}> {
+  state = {failed: false};
+  static getDerivedStateFromError() { return {failed: true}; }
+  render() {
+    return this.state.failed ? <div className="p-8 text-center" role="alert"><a className="underline" href={location.href}>{english ? "Reload this page" : "Ponovo učitajte stranicu"}</a></div> : this.props.children;
+  }
+}
 
 export default function App() {
   const route = useRoute();
   const article = findNews(route);
   const variety = findVariety(route);
   const category = findSubstrateCategory(route);
-  const Page = route === "/aktuelnosti" || article ? NewsPage : PAGES[route];
   React.useEffect(() => {
+    if (route !== "/") return;
     const anchor = location.hash.slice(1);
     if (anchor) document.getElementById(anchor)?.scrollIntoView();
   }, [route]);
@@ -233,8 +283,7 @@ export default function App() {
     <div className="min-h-screen flex flex-col">
       <Header route={route} />
       <main key={route} className={"flex-1 animate-fade-page " + (route === "/" || route === "/o-nama" ? "overflow-x-clip" : "")}>
-        {variety ? <VarietyProfilePage variety={variety} /> : category ? <SubstrateCategoryProfile key={category.route} category={category}/> : <Page />}
-        {route !== "/sadnice" && route !== "/supstrat" && <InterviewClips route={route} />}
+        {route === "/" ? <Home /> : <RouteLoadBoundary key={route}><React.Suspense fallback={<div className="p-8 text-center" role="status">{english ? "Loading page…" : "Učitavanje stranice…"}</div>}><RouteView route={route} /></React.Suspense></RouteLoadBoundary>}
       </main>
       <Footer />
       <FloatCTA route={route} />

@@ -26,8 +26,8 @@
           "en": "Raw material"
         },
         "body": {
-          "sr": "Proizvodnja počinje od ljuske kokosa, prikupljene od lokalnih uzgajivača. Materijal se pregleda pre skladištenja.",
-          "en": "Production starts with coconut husks sourced from local growers. Incoming material is inspected before storage."
+          "sr": "Proizvodnja počinje od ljuske kokosa, prikupljene od lokalnih uzgajivača. Materijal se pregleda pre skladištenja.\n\nKokosova ljuska je obnovljiva sirovina koja sadrži finu frakciju, vlakna i krupnije delove. Njihov odnos kasnije utiče na poroznost i kapacitet zadržavanja vode. Ujednačen ulazni materijal zato je važan za stabilnost karakteristika gotovog proizvoda.",
+          "en": "Production starts with coconut husks sourced from local growers. Incoming material is inspected before storage.\n\nCoconut husks are a renewable raw material containing fine particles, fibres and coarser fragments. Their proportions later influence porosity and water-holding capacity. Consistent incoming material therefore helps maintain predictable characteristics in the finished product."
         },
         "image": "/remmy-process/01.jpg",
         "alt": {
@@ -41,8 +41,8 @@
           "en": "Crushing"
         },
         "body": {
-          "sr": "Specijalizovana oprema razdvaja i usitnjava ljusku, oslobađajući kokosova vlakna.",
-          "en": "Specialised machinery breaks down the husks and releases coconut fibres."
+          "sr": "Specijalizovana oprema razdvaja i usitnjava ljusku, oslobađajući kokosova vlakna.\n\nMehanička obrada razdvaja prirodnu strukturu ljuske bez pretvaranja celog materijala u sitan prah. Time se dobijaju različite frakcije koje se mogu kombinovati u zavisnosti od namene supstrata. Krupnije čestice i vlakna doprinose vazdušnom prostoru, dok finiji deo zadržava više vode.",
+          "en": "Specialised machinery breaks down the husks and releases coconut fibres.\n\nMechanical processing breaks down the natural husk structure without turning all the material into fine powder. Different fractions can then be combined according to the intended growing medium. Coarser particles and fibres contribute to air space, whereas finer particles generally retain more water."
         },
         "image": "/remmy-process/02.jpg",
         "alt": {
@@ -56,8 +56,8 @@
           "en": "Pith extraction"
         },
         "body": {
-          "sr": "Sitna frakcija ljuske odvaja se od dužih vlakana. Tako nastaje kokosov treset, osnovna komponenta mnogih supstrata.",
-          "en": "The fine husk fraction is separated from longer fibres. The resulting coco pith forms the basis of many growing-media blends."
+          "sr": "Sitna frakcija ljuske odvaja se od dužih vlakana. Tako nastaje kokosov treset, osnovna komponenta mnogih supstrata.\n\nKokosov treset, odnosno coco pith, nastaje iz same kokosove ljuske i nije isto što i prirodni treset iz tresetišta. Njegova fina, porozna struktura omogućava zadržavanje vode uz odgovarajuću aeraciju. Za gajenje malina i borovnica bitan je balans tih svojstava u konkretnoj mešavini, uz režim navodnjavanja.",
+          "en": "The fine husk fraction is separated from longer fibres. The resulting coco pith forms the basis of many growing-media blends.\n\nCoco pith comes from the coconut husk and is distinct from peat extracted from peatlands. Its fine, porous structure can retain moisture while allowing suitable aeration. For raspberries and blueberries, the balance of these properties depends on the particular blend and irrigation regime."
         },
         "image": "/remmy-process/03.jpg",
         "alt": {
@@ -71,8 +71,8 @@
           "en": "Screening"
         },
         "body": {
-          "sr": "Prosejavanjem se razvrstava materijal i proverava njegova ujednačenost. Struktura je važna za raspodelu vode i vazduha oko korena.",
-          "en": "Screening grades the material and checks its consistency. Structure matters for the distribution of water and air around roots."
+          "sr": "Prosejavanjem se razvrstava materijal i proverava njegova ujednačenost. Struktura je važna za raspodelu vode i vazduha oko korena.\n\nRazličite veličine čestica daju različito ponašanje nakon navlaživanja. Previše sitne frakcije može smanjiti vazdušni prostor, dok previše krupne može zahtevati češće navodnjavanje. Zbog toga je granulacija jedan od bitnih kriterijuma pri izboru profesionalnog supstrata za određenu kulturu.",
+          "en": "Screening grades the material and checks its consistency. Structure matters for the distribution of water and air around roots.\n\nParticle sizes influence how the substrate behaves once hydrated. Too many fines may reduce air space, while a very coarse blend can require more frequent irrigation. Particle grading is therefore an important selection criterion for professional growing media."
         },
         "image": "/remmy-process/04.jpg",
         "alt": {
@@ -86,8 +86,8 @@
           "en": "Washing & extra washing"
         },
         "body": {
-          "sr": "Pranjem se smanjuje sadržaj rastvorljivih soli. Proizvođač prati električnu provodljivost (EC) i pH prema zahtevima odgovarajućeg proizvoda.",
-          "en": "Washing reduces soluble salts. The producer monitors electrical conductivity (EC) and pH against the relevant product requirements."
+          "sr": "Pranjem se smanjuje sadržaj rastvorljivih soli. Proizvođač prati električnu provodljivost (EC) i pH prema zahtevima odgovarajućeg proizvoda.\n\nEC (električna provodljivost) pokazuje ukupnu količinu rastvorenih jona u ekstraktu, dok pH opisuje njegovu kiselost. Kokosova sirovina prirodno može sadržati kalijum, natrijum i hloride; kontrolisano pranje smanjuje rastvorljive soli. Pranje treba razlikovati od puferovanja: u puferovanim proizvodima posebno se tretira katjonska izmena. Tačne vrednosti i način pripreme proveravaju se prema tehničkom listu izabranog formata.",
+          "en": "Washing reduces soluble salts. The producer monitors electrical conductivity (EC) and pH against the relevant product requirements.\n\nElectrical conductivity (EC) indicates the overall concentration of dissolved ions in an extract, whereas pH describes its acidity. Raw coir can naturally contain potassium, sodium and chlorides; controlled washing reduces soluble salts. Washing is distinct from buffering, which addresses cation exchange in buffered products. Consult the specific product's technical sheet for target values and preparation."
         },
         "image": "/remmy-process/05.jpg",
         "alt": {
@@ -101,8 +101,8 @@
           "en": "Drying"
         },
         "body": {
-          "sr": "Oprani materijal se suši na otvorenom, a zatim uz pomoć opreme za sušenje, čime se priprema za kompresovanje.",
-          "en": "The washed material is dried outdoors and then processed with drying equipment to prepare it for compression."
+          "sr": "Oprani materijal se suši na otvorenom, a zatim uz pomoć opreme za sušenje, čime se priprema za kompresovanje.\n\nSmanjenje vlage je važno pre presovanja i skladištenja. Ravnomerno prosušen materijal lakše se obrađuje i može se preciznije dozirati u predviđene formate. Samo sušenje ne treba poistovećivati sa sterilizacijom; zdravstvena ispravnost zavisi od odgovarajućih kontrola i dokumentacije.",
+          "en": "The washed material is dried outdoors and then processed with drying equipment to prepare it for compression.\n\nReducing moisture is important before compression and storage. Evenly dried material is easier to handle and dose into the intended formats. Drying itself should not be equated with sterilisation; phytosanitary quality depends on the applicable controls and documentation."
         },
         "image": "/remmy-process/06.jpg",
         "alt": {
@@ -116,8 +116,8 @@
           "en": "Compressing"
         },
         "body": {
-          "sr": "Osušeni supstrat se presuje u kompaktne formate. Kompresija olakšava skladištenje i transport; materijal se priprema za upotrebu prema uputstvu za konkretan proizvod.",
-          "en": "Dry substrate is pressed into compact formats. Compression simplifies storage and transport; preparation for use follows the specific product instructions."
+          "sr": "Osušeni supstrat se presuje u kompaktne formate. Kompresija olakšava skladištenje i transport; materijal se priprema za upotrebu prema uputstvu za konkretan proizvod.\n\nProfesionalni kompresovani supstrat se isporučuje u formatu namenjenom određenom sistemu proizvodnje: kao otvorena ili horizontalna vreća, blok ili kocka za rasad. Njegova zapremina nakon pravilnog navlaživanja zavisi od deklarisanog formata. Priprema prema uputstvu omogućava ujednačenu hidrataciju pre unošenja biljaka.",
+          "en": "Dry substrate is pressed into compact formats. Compression simplifies storage and transport; preparation for use follows the specific product instructions.\n\nProfessional compressed coir is supplied in formats suited to different growing systems, including open-top or horizontal bags, blocks and propagation cubes. The expanded volume after hydration depends on the declared format. Following the product instructions helps achieve even hydration before plants are introduced."
         },
         "image": "/remmy-process/07.jpg",
         "alt": {
@@ -131,8 +131,8 @@
           "en": "Quality check"
         },
         "body": {
-          "sr": "Pre pakovanja proveravaju se karakteristike proizvoda i prisustvo nepoželjnih primesa. Za izbor u proizvodnji važni su tehnički podaci i dokumentacija konkretne partije.",
-          "en": "Before packing, the producer checks product characteristics and unwanted impurities. Product-specific technical data and batch documentation matter when selecting growing media."
+          "sr": "Pre pakovanja proveravaju se karakteristike proizvoda i prisustvo nepoželjnih primesa. Za izbor u proizvodnji važni su tehnički podaci i dokumentacija konkretne partije.\n\nZavršna kontrola je mesto na kojem se usklađenost gotovog materijala proverava prema zahtevima proizvoda. Za kupca to znači da treba da obrati pažnju na deklarisane podatke, formate, EC, pH i dokumentaciju za odgovarajući proizvod. Sertifikati se odnose na svoj konkretan obuhvat, a ne automatski na svaki supstrat.",
+          "en": "Before packing, the producer checks product characteristics and unwanted impurities. Product-specific technical data and batch documentation matter when selecting growing media.\n\nFinal inspection is where the finished material is assessed against product requirements. Buyers should consider the declared specifications, formats, EC, pH and product documentation. Certificates apply within their specific scope, rather than automatically covering every growing medium."
         },
         "image": "/remmy-process/08.jpg",
         "alt": {
@@ -146,8 +146,8 @@
           "en": "Packing & palletising"
         },
         "body": {
-          "sr": "Gotov materijal se pakuje i slaže na pripremljene palete za otpremu. Ujednačeno pakovanje olakšava rukovanje do kupca.",
-          "en": "Finished material is packed and stacked on prepared pallets for dispatch. Consistent packaging simplifies handling along the supply chain."
+          "sr": "Gotov materijal se pakuje i slaže na pripremljene palete za otpremu. Ujednačeno pakovanje olakšava rukovanje do kupca.\n\nAmbalaža štiti kompresovanu sirovinu tokom rukovanja, skladištenja i puta do tržišta. Paletiranje omogućava racionalnije korišćenje prostora pri transportu, dok označavanje proizvoda olakšava prepoznavanje odgovarajućeg formata. Za čuvanje kod korisnika treba pratiti deklaraciju i uputstva za skladištenje.",
+          "en": "Finished material is packed and stacked on prepared pallets for dispatch. Consistent packaging simplifies handling along the supply chain.\n\nPackaging protects compressed material during handling, storage and transit. Palletising makes more efficient use of transport space, while product labelling helps identify the correct format. At the grower's premises, follow the applicable labelling and storage instructions."
         },
         "image": "/remmy-process/09.jpg",
         "alt": {
@@ -161,8 +161,8 @@
           "en": "Logistics & shipping"
         },
         "body": {
-          "sr": "Paletirani proizvodi putuju kopnenim i pomorskim putem do svojih tržišta. Tako se završava put od kokosove ljuske do profesionalnog uzgoja.",
-          "en": "Palletised products travel by road and sea to their markets, completing the journey from coconut husk to professional growing."
+          "sr": "Paletirani proizvodi putuju kopnenim i pomorskim putem do svojih tržišta. Tako se završava put od kokosove ljuske do profesionalnog uzgoja.\n\nKonačan cilj celog lanca je da profesionalni proizvođač dobije materijal koji može da pripremi u skladu sa tehnološkim zahtevima svog zasada. INSA KMA FIELDS omogućava izbor odgovarajućeg formata INSA ACTIVE PLUS i pristup tehničkoj dokumentaciji za planiranje proizvodnje.",
+          "en": "Palletised products travel by road and sea to their markets, completing the journey from coconut husk to professional growing.\n\nThe purpose of the complete supply chain is to deliver a growing medium that professional growers can prepare to match their cultivation system. INSA KMA FIELDS offers a choice of INSA ACTIVE PLUS formats and access to technical documentation for production planning."
         },
         "image": "/remmy-process/10.jpg",
         "alt": {

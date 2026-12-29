@@ -8,7 +8,7 @@ export default defineConfig({
   resolve: { alias: { "site-i18n/jsx-dev-runtime": "./src/i18n/jsx-dev-runtime.ts", "site-i18n/jsx-runtime": "./src/i18n/jsx-runtime.ts" } },
   plugins: [
     react({ jsxImportSource: "site-i18n" }), tailwindcss(),
-    viteSingleFile({ inlinePattern: ["**/*.css"], overrideConfig: { base: "/" } }),
+    viteSingleFile({ useRecommendedBuildConfig: false, inlinePattern: ["**/*.css"] }),
     // Share product photographs across prerendered pages, keeping CSS inline.
     { name: "shared-images", enforce: "post", config: () => ({ build: { assetsInlineLimit: 4096 } }) },
   ],
@@ -32,6 +32,9 @@ export default defineConfig({
   base: "/",
   build: {
     // Emit diagnostic maps for deployed JS without embedding private source files.
+    assetsDir: "",
+    cssCodeSplit: false,
+    assetsInlineLimit: 4096,
     sourcemap: true,
     rollupOptions: { output: { sourcemapExcludeSources: true } },
     outDir: 'dist',

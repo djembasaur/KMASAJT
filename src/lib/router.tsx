@@ -99,7 +99,7 @@ function stripBase(pathname: string): string {
   return pathname;
 }
 
-function parsePath(): Route {
+export function parsePath(): Route {
   const raw = stripBase(window.location.pathname.replace(/^\/en(?=\/|$)/, ""));
   const path = raw.replace(/\/+$/, "") || "/";
   return (ROUTES as string[]).includes(path) ? (path as Route) : "/";

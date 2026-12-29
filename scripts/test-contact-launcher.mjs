@@ -77,6 +77,25 @@ try{
    console.log("PASS",english?"EN":"SR",width,"WhatsApp direct, GA4/Ads tracking, Mautic newsletter/mt, YouTube click-to-play, homepage news");
   }
  }
+ // Verify the deferred route chunk and SPA back/forward without reloading the document.
+ const routesBefore=requests.length;
+ await page.goto(origin+"/",{waitUntil:"domcontentloaded"});
+ await page.waitForSelector("#cta-home");
+ await page.evaluate(()=>window.__ROUTE_SENTINEL="same document");
+ await page.waitForFunction(()=>document.documentElement.dataset.prerenderReady==="true");
+ assert.ok(!requests.slice(routesBefore).some(u=>/\/(Kontakt|Subvencije|Kalkulator|BazaZnanja|VarietyCatalog)-[^/]+\.js$/.test(u)));
+ await page.click("#cta-home");
+ await page.waitForSelector("#cta-kontakt-form");
+ await page.waitForFunction(()=>location.pathname==="/kontakt/");
+ assert.equal(await page.evaluate(()=>window.__ROUTE_SENTINEL),"same document");
+ assert.ok(requests.slice(routesBefore).some(u=>/\/Kontakt-[^/]+\.js$/.test(u)) || await page.evaluate(()=>performance.getEntriesByType("resource").some(e=>/Kontakt-[^/]+\.js$/.test(e.name))));
+ await page.goBack();
+ await page.waitForSelector("#cta-home");
+ assert.equal(await page.evaluate(()=>window.__ROUTE_SENTINEL),"same document");
+ await page.goForward();
+ await page.waitForSelector("#cta-kontakt-form");
+ assert.equal(await page.evaluate(()=>window.__ROUTE_SENTINEL),"same document");
+ console.log("PASS lazy Contact chunk, home initial no unrelated route chunks, SPA back/forward");
  // Exercise the Mautic iframe messenger against a mock endpoint ONLY.
  await page.goto(origin+"/kontakt/",{waitUntil:"domcontentloaded"});
  await page.waitForSelector("#cta-kontakt-form");

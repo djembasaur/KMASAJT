@@ -353,6 +353,8 @@ function SocialLinks() {
       icon: <Icons.insta className="w-5 h-5" /> },
     { name: "TikTok", href: "https://www.tiktok.com/@insakmafields", bg: "#101010",
       icon: <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true"><path fill="#25F4EE" d="M13.5 3h3.1c.3 3 1.8 4.6 4.4 4.8v2.9a8 8 0 0 1-4.4-1.4v7.1a5.7 5.7 0 1 1-5.7-5.7h.8v3.2a2.7 2.7 0 1 0 1.8 2.5z" transform="translate(-.7 .4)"/><path fill="#FE2C55" d="M13.5 3h3.1c.3 3 1.8 4.6 4.4 4.8v2.9a8 8 0 0 1-4.4-1.4v7.1a5.7 5.7 0 1 1-5.7-5.7h.8v3.2a2.7 2.7 0 1 0 1.8 2.5z" transform="translate(.6 .2)"/><path fill="#fff" d="M13.5 3h3.1c.3 3 1.8 4.6 4.4 4.8v2.9a8 8 0 0 1-4.4-1.4v7.1a5.7 5.7 0 1 1-5.7-5.7h.8v3.2a2.7 2.7 0 1 0 1.8 2.5z"/></svg> },
+    { name: "WhatsApp Business", href: "https://wa.me/381648763499", bg: "#128C7E",
+      icon: <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 11.8A8.5 8.5 0 0 1 8.1 19.4L4 20.5l1.1-4A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="m9 7.6 1.2 2-1 1c.8 1.8 2 3 3.8 3.8l1-1 2 1.2c.7.5.3 1.6-.4 2.1-2.2 1.4-8.3-3.9-8.5-6.4 0-.9.9-2.9 1.9-2.7Z"/></svg> },
   ];
   return (
     <div className="mt-5">
@@ -408,11 +410,11 @@ export function Footer() {
             <p className="font-bold text-cream text-[16px]">{CONTACT.person}</p>
             <a href={`mailto:${CONTACT.email}`} className={linkClass+" flex items-center gap-2 break-all"}><Icons.mail className="w-4 h-4 text-rasp-400 shrink-0" />{CONTACT.email}</a>
             <a href={CONTACT.phoneHref} className={linkClass+" flex items-center gap-2"}><Icons.phone className="w-4 h-4 text-rasp-400 shrink-0" />{CONTACT.phone}</a>
-            <a href="mailto:info@insakma.com" className={linkClass+" flex items-center gap-2 break-all"}><Icons.mail className="w-4 h-4 text-rasp-400 shrink-0" />info@insakma.com</a>
-            <a href="https://wa.me/381648763499" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sage-300 hover:text-cream transition">
-              <span className="shrink-0 flex h-8 w-8 items-center justify-center bg-[#128C7E] text-white"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 11.8A8.5 8.5 0 0 1 8.1 19.4L4 20.5l1.1-4A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="m9 7.6 1.2 2-1 1c.8 1.8 2 3 3.8 3.8l1-1 2 1.2c.7.5.3 1.6-.4 2.1-2.2 1.4-8.3-3.9-8.5-6.4 0-.9.9-2.9 1.9-2.7Z"/></svg></span>
-              <span className="leading-tight"><strong className="block text-cream">WhatsApp Business</strong><span className="text-[13px]">+381 64 876 3499</span></span>
-            </a>
+            <div className="mt-4 pt-4 border-t border-cream/15 space-y-2">
+              <p className="font-bold text-cream text-[16px]">{english ? "Digital services & support" : "Digitalne usluge i podrška"}</p>
+              <a href="mailto:info@insakma.com" className={linkClass+" flex items-center gap-2 break-all"}><Icons.mail className="w-4 h-4 text-rasp-400 shrink-0" />info@insakma.com</a>
+              <a href="tel:+381648763499" className={linkClass+" flex items-center gap-2"}><Icons.phone className="w-4 h-4 text-rasp-400 shrink-0" />+381 64 876 3499</a>
+            </div>
           </div>
         </div>
       </div>

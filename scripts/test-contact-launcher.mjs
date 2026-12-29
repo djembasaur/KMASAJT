@@ -1,111 +1,94 @@
-import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import puppeteer from "puppeteer";
-const root=path.resolve("dist"), origin="http://127.0.0.1:4185";
-const mime={".html":"text/html",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".svg":"image/svg+xml",".css":"text/css",".js":"text/javascript"};
-const server=http.createServer((req,res)=>{
- let file=path.join(root,new URL(req.url,origin).pathname);
- if(fs.existsSync(file)&&fs.statSync(file).isDirectory()) file=path.join(file,"index.html");
- if(!fs.existsSync(file))file=path.join(root,"index.html");
- res.writeHead(200,{"Content-Type":mime[path.extname(file)]||"application/octet-stream"});fs.createReadStream(file).pipe(res);
-});
-await new Promise(r=>server.listen(4185,"127.0.0.1",r));
-const mock=String.raw`var api=window.Tawk_API; window.chatCalls=[];
-api.hideWidget=function(){chatCalls.push("hide");api.onChatHidden?.();};
-api.showWidget=function(){chatCalls.push("show");};
-api.maximize=function(){chatCalls.push("maximize");api.onChatMaximized?.();};
-api.onBeforeLoad?.();api.onLoad?.();`;
-let browser;
+const root=path.resolve("dist"), origin="https://www.insakma.com";
+const mime={".html":"text/html; charset=utf-8",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".svg":"image/svg+xml",".css":"text/css",".js":"text/javascript",".map":"application/json",".woff2":"font/woff2",".ico":"image/x-icon"};
+const js=fs.readdirSync(root).find(n=>/^index-.*\.js$/.test(n));
+assert.ok(js);
+const jsText=fs.readFileSync(path.join(root,js),"utf8");
+assert.ok(!/Tawk_API|embed\.tawk\.to|__KMA_CHAT_READY/.test(jsText));
+const mapName=jsText.match(/sourceMappingURL=([^\s]+)/)?.[1];
+assert.equal(mapName,js+".map");
+const map=JSON.parse(fs.readFileSync(path.join(root,mapName),"utf8"));
+assert.ok(map.mappings.length>0 && !map.sourcesContent?.some(Boolean));
+const initial=fs.readFileSync(path.join(root,"index.html"),"utf8");
+assert.ok(!/embed\.tawk\.to|Tawk_LoadStart/.test(initial));
+const newsletterMock=`var parentElement=document.currentScript.parentNode;var form=document.createElement("form");form.id="mauticform_newsletter";form.innerHTML='<label id="mauticform_label_newsletter_email">Email</label><input id="mauticform_input_newsletter_email" type="email"><button id="mauticform_input_newsletter_submit">Submit</button>';parentElement.appendChild(form);`;
+const browser=await puppeteer.launch({headless:process.env.PUPPETEER_EXECUTABLE_PATH?true:"shell",executablePath:process.env.PUPPETEER_EXECUTABLE_PATH,args:["--no-sandbox","--disable-setuid-sandbox"]});
 try{
- browser=await puppeteer.launch({executablePath:process.env.PUPPETEER_EXECUTABLE_PATH,args:["--no-sandbox","--disable-setuid-sandbox"]});
  const page=await browser.newPage();
- const installMock=()=>{
-  window.tracked=[];window.gtag=(...args)=>window.tracked.push(args);
-  window.chatCalls=[];const api={
-    hideWidget(){window.chatCalls.push("hide");window.dispatchEvent(new Event("kma-chat-closed"));},
-    showWidget(){window.chatCalls.push("show");},
-    maximize(){window.chatCalls.push("maximize");window.dispatchEvent(new Event("kma-chat-opened"));},
-    onChatMinimized(){api.hideWidget();},
-  };window.Tawk_API=api;window.__KMA_CHAT_READY=true;api.hideWidget();
- };
- // Local preview intentionally does not load third-party widgets. Simulate the ready widget API only inside this test.
- await page.evaluateOnNewDocument(installMock);
+ const requests=[],errors=[];
+ let submissions=0,leadTracked=false;
+ await page.evaluateOnNewDocument(()=>{window.errorsSeen=[];window.addEventListener("error",e=>window.errorsSeen.push(e.message));});
+ page.on("pageerror",e=>errors.push(e.message));
  await page.setRequestInterception(true);
- page.on("request",r=>{
-  if(r.url().startsWith("https://embed.tawk.to/"))return r.respond({status:200,contentType:"text/javascript",headers:{"Access-Control-Allow-Origin":"*"},body:mock});
-  if(r.url().startsWith(origin)||r.url().startsWith("data:"))return r.continue();
+ page.on("request",async r=>{
+  const u=new URL(r.url());requests.push(u.hostname+u.pathname);
+  if(u.origin===origin){
+   let f=path.resolve(root,"."+decodeURIComponent(u.pathname));
+   if(!f.startsWith(root+path.sep)&&f!==root)return r.abort();
+   if(fs.existsSync(f)&&fs.statSync(f).isDirectory())f=path.join(f,"index.html");
+   if(!fs.existsSync(f))f=path.join(root,"index.html");
+   return r.respond({status:200,contentType:mime[path.extname(f)]||"application/octet-stream",body:fs.readFileSync(f)});
+  }
+  if(u.hostname==="www.googletagmanager.com")return r.respond({status:200,contentType:"text/javascript",body:"window.__GA_MOCK_LOADED=true;"});
+  if(u.origin==="https://app.insakma.rs"&&u.pathname==="/mtc.js")return r.respond({status:200,contentType:"text/javascript",body:"window.__MT_MOCK_LOADED=true;"});
+  if(u.origin==="https://app.insakma.rs"&&u.pathname==="/form/generate.js"&&u.searchParams.get("id")==="3")return r.respond({status:200,contentType:"text/javascript",body:newsletterMock});
+  if(u.origin==="https://app.insakma.rs"&&u.pathname==="/form/submit"&&r.method()==="POST"){
+   submissions++;
+   assert.equal(u.searchParams.get("formId"),"1");
+   return r.respond({status:200,contentType:"text/html",body:'<script>parent.postMessage(JSON.stringify({formName:"formazaupit",success:true}),"https://www.insakma.com");</script>'});
+  }
+  if(u.hostname==="www.youtube-nocookie.com"&&u.pathname.startsWith("/embed/"))return r.respond({status:200,contentType:"text/html",body:"<p>Isolated YouTube test frame</p>"});
+  if(u.protocol==="data:")return r.continue();
   return r.abort();
  });
- const out=process.env.PREVIEW_DIR||"/tmp/insa-contact-preview";
- fs.mkdirSync(out,{recursive:true});
- for(const w of [1280,390]){
-  await page.setViewport({width:w,height:900,deviceScaleFactor:1});
-  for(const locale of ["sr","en"]){
-   await page.goto(origin+(locale==="en"?"/en/":"/"),{waitUntil:"domcontentloaded"});
+ for(const width of [1280,390]){
+  await page.setViewport({width,height:900});
+  for(const prefix of ["","/en"]){
+   const english=Boolean(prefix);
+   await page.goto(origin+prefix+"/",{waitUntil:"domcontentloaded"});
    await page.waitForSelector("#shared-contact-toggle");
-   await page.waitForFunction(()=>window.chatCalls?.includes("hide"));
-   await new Promise(r=>setTimeout(r,1000));
-   await page.click("#shared-contact-toggle");
-   const panel=await page.$eval("#contact-options",e=>({text:e.innerText,rect:e.getBoundingClientRect().toJSON(),href:e.querySelector("a").href}));
-   assert.ok(panel.text.includes(locale==="en"?"INSA KMA Assistant":"INSA KMA asistent"));
-   assert.ok(panel.text.includes("WhatsApp Business"));
-   assert.ok(panel.rect.left>=0&&panel.rect.right<=w&&panel.rect.bottom<=900);
-   assert.equal(new URL(panel.href).pathname,"/381648763499");
-   assert.ok(new URL(panel.href).searchParams.get("text").startsWith(locale==="en"?"Hello":"Poštovani"));
-   await page.screenshot({path:path.join(out,`contact-${locale}-${w}.png`)});
-   await page.keyboard.press("Escape");
-   assert.ok(!(await page.$("#contact-options")));
-   await page.click("#shared-contact-toggle");
-   await page.click("#contact-options button");
-   await page.waitForFunction(()=>window.chatCalls.includes("maximize"));
-   assert.ok(!(await page.$("#shared-contact-launcher")));
-   await page.evaluate(()=>window.Tawk_API.onChatMinimized());
-   await page.waitForSelector("#shared-contact-toggle");
-   assert.deepEqual(await page.evaluate(()=>window.chatCalls.slice(-3)),["show","maximize","hide"]);
-   await page.click("#shared-contact-toggle");
-   await page.$eval("#contact-options a",e=>{e.addEventListener("click",ev=>ev.preventDefault(),{once:true});e.click();});
-   assert.ok((await page.evaluate(()=>window.tracked)).some(a=>a[1]==="whatsapp_click"&&a[2].send_to==="G-VQRLBNZXLL"));
-   assert.ok(!(await page.evaluate(()=>window.tracked)).some(a=>a[1]==="generate_lead"));
-   const order=await page.evaluate(()=>{
-    const sections=[...document.querySelector("main").children];
-    const news=document.querySelector('[aria-labelledby="latest-news"]');
-    const index=sections.indexOf(news);
-    return {before:sections[index-1].innerText,after:sections[index+1].innerText,articles:news.querySelectorAll("article").length};
-   });
-   assert.equal(order.articles,3);
-   assert.ok(order.before.includes(locale==="en"?"Certified raspberry plants":"Sertifikovane sadnice maline"));
-   assert.ok(order.before.includes("INSA ACTIVE PLUS"));
-   assert.ok(order.after.includes(locale==="en"?"Professional support":"Stručna podrška"));
-   await page.$eval('[aria-labelledby="latest-news"]',e=>window.scrollTo(0,e.getBoundingClientRect().top+scrollY-410));
-   await new Promise(r=>setTimeout(r,1100));
-   await page.screenshot({path:path.join(out,`news-position-${locale}-${w}.png`)});
-   console.log("PASS",locale,w,"widget hide / AI maximize / minimize / Escape / WhatsApp link and separate event / homepage placement");
+   const link=await page.$eval("#shared-contact-toggle",e=>({href:e.href,label:e.getAttribute("aria-label"),rect:e.getBoundingClientRect().toJSON(),target:e.target,rel:e.rel}));
+   assert.equal(new URL(link.href).pathname,"/381648763499");
+   assert.ok(new URL(link.href).searchParams.get("text").startsWith(english?"Hello":"Poštovani"));
+   assert.ok(link.label.includes("WhatsApp Business")&&link.rect.left>=0&&link.rect.right<=width&&link.rect.bottom<=900&&link.target==="_blank"&&link.rel.includes("noopener"));
+   assert.equal(await page.$("#contact-options"),null);
+   await page.$eval("#shared-contact-toggle",e=>{e.addEventListener("click",ev=>ev.preventDefault(),{once:true});e.click();});
+   const tags=await page.evaluate(()=>window.dataLayer.map(x=>Array.from(x)));
+   assert.ok(tags.some(a=>a[0]==="config"&&a[1]==="G-VQRLBNZXLL"));
+   assert.ok(tags.some(a=>a[0]==="config"&&a[1]==="AW-18621794273"));
+   assert.ok(tags.some(a=>a[1]==="whatsapp_click"&&a[2].language===(english?"en":"sr")));
+   assert.ok(!tags.some(a=>a[1]==="generate_lead"));
+   await page.waitForFunction(()=>window.__MT_MOCK_LOADED===true);
+   assert.ok(await page.evaluate(()=>window.mt.q.some(x=>x[0]==="send"&&x[1]==="pageview")));
+   await page.$eval("#footer-newsletter",e=>e.scrollIntoView());
+   await page.waitForSelector("#mauticform_input_newsletter_email");
+   assert.equal(await page.$eval("#mauticform_input_newsletter_email",e=>e.placeholder),english?"Your email address":"Vaša e-pošta");
+   assert.equal(await page.$eval("#mauticform_input_newsletter_submit",e=>e.textContent),english?"Subscribe":"Prijavi se");
+   assert.ok((await page.$eval('[aria-labelledby="latest-news"]',e=>e.querySelectorAll("article").length))===3);
+   await page.goto(origin+prefix+"/supstrat/",{waitUntil:"domcontentloaded"});
+   await page.waitForSelector("[data-video-id] button");
+   assert.equal(await page.$("[data-video-id] iframe"),null);
+   await page.click("[data-video-id] button");
+   await page.waitForSelector("[data-video-id] iframe");
+   assert.ok((await page.$eval("[data-video-id] iframe",e=>e.src)).startsWith("https://www.youtube-nocookie.com/embed/"));
+   console.log("PASS",english?"EN":"SR",width,"WhatsApp direct, GA4/Ads tracking, Mautic newsletter/mt, YouTube click-to-play, homepage news");
   }
  }
- const teaserPage=await browser.newPage();
- await teaserPage.evaluateOnNewDocument(installMock);
- await teaserPage.setViewport({width:390,height:900,deviceScaleFactor:1});
- await teaserPage.setRequestInterception(true);
- teaserPage.on("request",r=>{
-  if(r.url().startsWith("https://embed.tawk.to/"))return r.respond({status:200,contentType:"text/javascript",headers:{"Access-Control-Allow-Origin":"*"},body:mock});
-  if(r.url().startsWith(origin)||r.url().startsWith("data:"))return r.continue();
-  return r.abort();
- });
- await teaserPage.goto(origin+"/",{waitUntil:"domcontentloaded"});
- await teaserPage.waitForSelector("#shared-contact-toggle");
- assert.ok(!(await teaserPage.$("#contact-teaser")));
- await teaserPage.waitForSelector("#contact-teaser",{timeout:15000});
- assert.equal(await teaserPage.$eval("#contact-teaser button",e=>e.innerText),"Kako možemo da vam pomognemo?");
- assert.ok(!(await teaserPage.$("#contact-options")));
- await teaserPage.screenshot({path:path.join(out,"teaser-sr-390.png")});
- await teaserPage.click('#contact-teaser button[aria-label]');
- assert.ok(!(await teaserPage.$("#contact-teaser")));
- assert.equal(await teaserPage.evaluate(()=>sessionStorage.getItem("kma-contact-teaser-seen")),"1");
- await teaserPage.reload({waitUntil:"domcontentloaded"});
- await teaserPage.waitForSelector("#shared-contact-toggle");
- await new Promise(r=>setTimeout(r,12500));
- assert.ok(!(await teaserPage.$("#contact-teaser")));
- console.log("PASS teaser appears after delay, no auto-open, dismiss and no repeat after reload");
-}finally{await browser?.close();server.close();}
+ // Exercise the Mautic iframe messenger against a mock endpoint ONLY.
+ await page.goto(origin+"/kontakt/",{waitUntil:"domcontentloaded"});
+ await page.waitForSelector("#cta-kontakt-form");
+ for(const [name,value] of Object.entries({ime:"Fixture",prezime:"Tester",telefon:"0641234567",email:"fixture@example.invalid"}))await page.type('#cta-kontakt-form [name="mauticform['+name+']"]',value);
+ await page.select('#cta-kontakt-form [name="mauticform[zainteresovan]"]',"Kokosov Supstrat");
+ await page.exposeFunction("recordLead",()=>{leadTracked=true;});
+ await page.evaluate(()=>{const tag=window.gtag;window.gtag=(...args)=>{if(args[1]==="generate_lead")window.recordLead();return tag(...args)}});
+ await Promise.all([page.waitForNavigation({waitUntil:"domcontentloaded",timeout:15000}),page.click('#cta-kontakt-form button[type="submit"]')]);
+ assert.ok(page.url().endsWith("/thankyou/"));
+ assert.equal(submissions,1);
+ assert.ok(leadTracked);
+ assert.ok(!requests.some(x=>/tawk\.to/.test(x)));
+ assert.deepEqual(errors,[]);
+ console.log("PASS mocked inquiry POST + messenger + lead + thank-you; no Tawk requests or page errors; no external POST");
+}finally{await browser.close();}

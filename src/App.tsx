@@ -238,7 +238,7 @@ export default function App() {
       </main>
       <Footer />
       <FloatCTA route={route} />
-      <ContactLauncher route={route} />
+      <ContactLauncher />
     </div>
   );
 }

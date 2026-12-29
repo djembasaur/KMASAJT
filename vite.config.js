@@ -31,6 +31,9 @@ export default defineConfig({
   // file:// (which this project's workflow never does) would need "./".
   base: "/",
   build: {
+    // Emit diagnostic maps for deployed JS without embedding private source files.
+    sourcemap: true,
+    rollupOptions: { output: { sourcemapExcludeSources: true } },
     outDir: 'dist',
     emptyOutDir: true,
   }

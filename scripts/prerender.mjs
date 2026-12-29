@@ -173,6 +173,13 @@ async function main() {
             const link = document.createElement("link");
             Object.assign(link, { rel: "preload", as: "image", href: hero.getAttribute("src"),
               media: "(min-width: 64rem)", fetchPriority: "high" });
+            // Use exactly the same variant selection as the responsive hero.
+            const srcset = hero.getAttribute("srcset");
+            const sizes = hero.getAttribute("sizes");
+            if (srcset && sizes) {
+              link.setAttribute("imagesrcset", srcset);
+              link.setAttribute("imagesizes", sizes);
+            }
             document.head.appendChild(link);
           }
           // Keep adjacent React text nodes distinct when the browser parses the snapshot.

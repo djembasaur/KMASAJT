@@ -20,5 +20,5 @@ export default function DeferredImage(props: React.ImgHTMLAttributes<HTMLImageEl
     observer.observe(ref.current);
     return () => observer.disconnect();
   }, []);
-  return <img {...props} ref={ref} srcSet={near ? undefined : "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs= 1x"} />;
+  return <img {...props} ref={ref} srcSet={near ? props.srcSet : "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs= 1x"} />;
 }

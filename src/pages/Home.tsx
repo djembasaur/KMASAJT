@@ -1,5 +1,6 @@
 import { NewsPreview } from "./News";
 import DeferredImage from "../components/DeferredImage";
+import { responsiveImage } from "../data/responsiveHomeImages";
 import NurseryVideo from "../components/NurseryVideo";
 import React from "react";
 import { english } from "../i18n/language";
@@ -140,6 +141,7 @@ function Hero() {
             <div className="relative overflow-hidden bg-pine-800 aspect-[4/5] sm:aspect-[5/5.6] lg:aspect-[4/4.9]">
               <img
                 src={IMG.hero}
+                {...responsiveImage(IMG.hero, "(min-width: 1280px) 600px, (min-width: 1024px) calc((100vw - 80px) / 2), calc(100vw - 32px)")}
                 alt="Ubrane maline u profesionalnom zasadu INSA KMA Fields"
                 loading="eager"
                 fetchPriority="low"
@@ -210,13 +212,13 @@ function DutchNursery() {
             <NurseryVideo />
             <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
               <figure className="relative aspect-[4/5] overflow-hidden bg-sage-100">
-                <DeferredImage src={IMG.dutchNursery} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="block h-full w-full object-cover" />
+                <DeferredImage src={IMG.dutchNursery} {...responsiveImage(IMG.dutchNursery, "(min-width: 1280px) 180px, (min-width: 1024px) calc((100vw - 168px) / 6), calc((100vw - 72px) / 3)")} alt="Rasadnik maline u Holandiji" loading="lazy" width={1080} height={1397} className="block h-full w-full object-cover" />
               </figure>
               <figure className="relative aspect-[4/5] overflow-hidden bg-[#f0f0ed]">
-                <DeferredImage src={IMG.dutchRaspberryPlant} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="block h-full w-full object-contain" style={{ backgroundColor: "#f0f0ed" }} />
+                <DeferredImage src={IMG.dutchRaspberryPlant} {...responsiveImage(IMG.dutchRaspberryPlant, "(min-width: 1280px) 180px, (min-width: 1024px) calc((100vw - 168px) / 6), calc((100vw - 72px) / 3)")} alt="Sertifikovana sadnica maline sa razvijenim korenom" loading="lazy" width={1080} height={1529} className="block h-full w-full object-contain" style={{ backgroundColor: "#f0f0ed" }} />
               </figure>
               <figure className="relative aspect-[4/5] overflow-hidden bg-sage-100">
-                <DeferredImage src={IMG.dutchGreenhouseAisle} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="block h-full w-full object-cover" />
+                <DeferredImage src={IMG.dutchGreenhouseAisle} {...responsiveImage(IMG.dutchGreenhouseAisle, "(min-width: 1280px) 180px, (min-width: 1024px) calc((100vw - 168px) / 6), calc((100vw - 72px) / 3)")} alt="Uzgoj sadnica u savremenom holandskom stakleniku" loading="lazy" width={1005} height={1600} className="block h-full w-full object-cover" />
               </figure>
             </div>
           </div>
@@ -327,6 +329,7 @@ function Quality() {
           <figure className="relative overflow-hidden bg-pine-800">
             <DeferredImage
               src={IMG.sadnice}
+              {...responsiveImage(IMG.sadnice, "(min-width: 1280px) 584px, (min-width: 1024px) calc((100vw - 112px) / 2), calc(100vw - 32px)")}
               alt="Mlade sertifikovane sadnice maline u proizvodnji"
               loading="lazy"
               width={900}
@@ -384,6 +387,7 @@ function Offers({ supportOnly = false }: { supportOnly?: boolean }) {
                     <div className="group relative overflow-hidden bg-pine-800">
                       <DeferredImage
                         src={o.img}
+                        {...responsiveImage(o.img, "(min-width: 1280px) 560px, (min-width: 1024px) calc((100vw - 140px) / 2), calc(100vw - 56px)")}
                         alt={o.alt}
                         loading="lazy"
                         className={`block w-full aspect-[16/11] object-cover ${o.id === "supstrat" ? "object-right" : ""} transition-transform duration-[1200ms] ease-out group-hover:scale-[1.035]`}
@@ -669,7 +673,7 @@ function Gallery() {
         <div className="marquee-track" style={{animationDuration:"48s",animationPlayState:near?undefined:"paused"}}>
           {[0,1].map(copy=><div key={copy} aria-hidden={copy===1?true:undefined} className={"flex shrink-0 gap-5 pr-5 "+(copy===1?"motion-reduce:hidden":"")}>
             {items.map(g=><figure key={g.src} className="group relative w-[240px] sm:w-[300px] shrink-0 overflow-hidden bg-pine-800 border border-moss-500/40">
-              <img src={g.src} alt={copy===1?"":g.alt} loading={near?"eager":"lazy"} decoding="async" width={600} height={413}
+              <img src={g.src} {...responsiveImage(g.src, "(min-width: 640px) 298px, 238px")} alt={copy===1?"":g.alt} loading={near?"eager":"lazy"} decoding="async" width={600} height={413}
                 className="block w-full aspect-[16/11] object-cover transition-transform duration-[1200ms] group-hover:scale-110"/>
               <figcaption className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-400 bg-pine-950/85 text-cream font-mono text-[10.5px] uppercase tracking-[0.16em] px-3 py-2">{g.alt}</figcaption>
             </figure>)}

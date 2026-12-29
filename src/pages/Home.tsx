@@ -632,38 +632,48 @@ function Partnership() {
 
 /* ── Galerija — marquee iz proizvodnje ───────────────────── */
 function Gallery() {
+  const t=(sr: string,en: string)=>english?en:sr;
   const items = [
-    { src: IMG.plants, alt: "Maline na biljci u zasadu" },
-    { src: IMG.berries, alt: "Zreli plodovi maline" },
-    { src: IMG.harvest, alt: "Ubrane maline u pakovanju" },
-    { src: IMG.handberry, alt: "Plod maline u ruci proizvođača" },
-    { src: IMG.crates, alt: "Gajbe ubranih malina" },
-    { src: IMG.greenhouse, alt: "Plastenička proizvodnja maline" },
+    { src: "/gallery/sadnice-u-gajbama.webp", alt: t("Mlade sadnice maline u transportnim gajbama","Young raspberry plants in transport crates") },
+    { src: "/gallery/supstrat-u-upotrebi.webp", alt: t("Biljke u kokosovom supstratu sa navodnjavanjem","Plants growing in coco coir with irrigation") },
+    { src: "/gallery/redovi-maline.webp", alt: t("Razvijeni redovi maline u plasteniku","Established raspberry rows in a greenhouse") },
+    { src: IMG.greenhouse, alt: t("Plastenička proizvodnja maline","Raspberry greenhouse production") },
+    { src: IMG.plants, alt: t("Maline na biljci u zasadu","Raspberries on the plant") },
+    { src: IMG.berries, alt: t("Zreli plodovi maline","Ripe raspberries") },
+    { src: IMG.handberry, alt: t("Plod maline u ruci proizvođača","Raspberries in the grower's hand") },
+    { src: IMG.harvest, alt: t("Ubrane maline u pakovanju","Packed harvested raspberries") },
+    { src: IMG.crates, alt: t("Gajbe ubranih malina","Crates of harvested raspberries") },
   ];
-  const row = items;
+  const galleryRef=React.useRef<HTMLDivElement>(null);
+  const [near,setNear]=React.useState(false);
+  React.useEffect(()=>{
+    const node=galleryRef.current;
+    if(!node)return;
+    if(!window.IntersectionObserver){setNear(true);return;}
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting){setNear(true);observer.disconnect();}
+    },{rootMargin:"700px 0px"});
+    observer.observe(node);
+    return ()=>observer.disconnect();
+  },[]);
   return (
-    <section className="py-20 lg:py-24 overflow-hidden">
+    <section id="od-sadnice-do-ploda" className="py-20 lg:py-24 overflow-hidden">
       <Reveal className="max-w-7xl mx-auto px-4 sm:px-6">
-        <Kicker>Iz proizvodnje</Kicker>
+        <Kicker>{t("Iz proizvodnje","From production")}</Kicker>
         <h2 className="mt-4 font-display font-black text-pine-900 tracking-tight text-[clamp(1.9rem,3.6vw,3rem)]">
-          Od sadnice do ploda
+          {t("Od sadnice do ploda","From plant to fruit")}
         </h2>
       </Reveal>
-      <div className="mt-10 marquee-paused">
-        <div className="marquee-track gap-5 px-4">
-          {row.map((g, i) => (
-            <figure key={i} className="group relative w-[240px] sm:w-[300px] shrink-0 overflow-hidden bg-pine-800">
-              <DeferredImage
-                src={g.src}
-                alt={g.alt}
-                loading="lazy"
-                className="w-full aspect-[16/11] object-cover transition-transform duration-[1200ms] group-hover:scale-110"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-400 bg-pine-950/85 text-cream font-mono text-[10.5px] uppercase tracking-[0.16em] px-3 py-2">
-                {g.alt}
-              </figcaption>
-            </figure>
-          ))}
+      <div ref={galleryRef} className="mt-10 marquee-paused overflow-hidden motion-reduce:overflow-x-auto">
+        {/* Two identical, equal-width groups ensure the -50% marquee has no blank tail. */}
+        <div className="marquee-track" style={{animationDuration:"48s",animationPlayState:near?undefined:"paused"}}>
+          {[0,1].map(copy=><div key={copy} aria-hidden={copy===1?true:undefined} className={"flex shrink-0 gap-5 pr-5 "+(copy===1?"motion-reduce:hidden":"")}>
+            {items.map(g=><figure key={g.src} className="group relative w-[240px] sm:w-[300px] shrink-0 overflow-hidden bg-pine-800 border border-moss-500/40">
+              <img src={g.src} alt={copy===1?"":g.alt} loading={near?"eager":"lazy"} decoding="async" width={600} height={413}
+                className="block w-full aspect-[16/11] object-cover transition-transform duration-[1200ms] group-hover:scale-110"/>
+              <figcaption className="absolute inset-x-0 bottom-0 translate-y-full group-hover:translate-y-0 transition-transform duration-400 bg-pine-950/85 text-cream font-mono text-[10.5px] uppercase tracking-[0.16em] px-3 py-2">{g.alt}</figcaption>
+            </figure>)}
+          </div>)}
         </div>
       </div>
     </section>

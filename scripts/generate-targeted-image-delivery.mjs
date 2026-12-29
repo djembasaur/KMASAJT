@@ -5,8 +5,8 @@ import sharp from "sharp";
 const out="public/responsive/";
 await fs.mkdir(out,{recursive:true});
 const cards={
- "/dutch-nursery.webp": {stem:"news-dutch-nursery",widths:[384,640,960,1080],quality:56},
- "/remmy-process/01.jpg": {stem:"news-remmy-process-01",widths:[384,640,768,950],quality:56},
+ "/dutch-nursery.webp": {stem:"news-dutch-nursery",widths:[384,640,672,768,960,1080],quality:56},
+ "/remmy-process/01.jpg": {stem:"news-remmy-process-01",widths:[384,640,672,768,950],quality:56},
 };
 const candidates={};
 for(const [src,{stem,widths,quality}] of Object.entries(cards)){

@@ -24,6 +24,20 @@ export default function Supstrat(){
    </div>
   </section>
   {open&&<SupstratQuizModal close={()=>setOpen(false)}/>}
+  <section aria-labelledby="coir-grants-title" className="coir-wrap py-8 lg:py-10">
+   <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center bg-paper border-2 border-moss-500/40 p-5 sm:p-7">
+    <div className="flex items-start gap-4">
+     <span className="w-11 h-11 shrink-0 flex items-center justify-center bg-pine-900 text-honey-300"><Icons.shield className="w-6 h-6"/></span>
+     <div className="min-w-0">
+      <p className="coir-label">{t("Podsticaji Ministarstva poljoprivrede","Ministry of Agriculture subsidies")}</p>
+      <h2 id="coir-grants-title" className="mt-1 font-display font-black text-pine-950 text-[clamp(1.3rem,2.4vw,1.9rem)]">{t("Podsticaji za kokosov supstrat za maline i borovnice","Subsidies for coco coir substrate for raspberries and blueberries")}</h2>
+      <p className="mt-2 text-sm sm:text-base text-ink/80 leading-relaxed">{t("Nabavka kokosovog supstrata sa odgovarajućim sertifikatom može biti prihvatljiv trošak pri podizanju proizvodnih zasada maline i borovnice u saksijama ili vrećama, u okviru podsticaja","Purchases of coco coir substrate with the relevant certificate may qualify as eligible expenditure for establishing commercial raspberry and blueberry plantations in pots or grow bags under the subsidy programme of the")}{" "}<a href="https://www.minpolj.gov.rs/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 text-pine-900 font-semibold">{t("Ministarstva poljoprivrede, šumarstva i vodoprivrede Republike Srbije","Ministry of Agriculture, Forestry and Water Management of the Republic of Serbia")}</a>.</p>
+      <p className="mt-2 text-xs sm:text-sm text-ink/65">{t("Ostvarivanje prava zavisi od uslova važećeg pravilnika, javnog poziva i dokumentacije za konkretan zasad.","Eligibility depends on the applicable regulation, public call and documentation for the specific plantation.")}</p>
+     </div>
+    </div>
+    <Link to="/subvencije" className="btn btn-rasp px-5 py-3 self-start lg:self-center">{t("Više o subvencijama","Learn about subsidies")} <Icons.arrow className="w-4 h-4"/></Link>
+   </div>
+  </section>
   <CultureGrid/>
   <GrowingGuide/>
   <div id="priprema" className="coir-sheet"><CoirPrepGuide/></div>

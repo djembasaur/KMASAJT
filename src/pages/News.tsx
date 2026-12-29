@@ -1,5 +1,6 @@
 import React from "react";
 import { responsiveImage } from "../data/responsiveHomeImages";
+import { newsAvifSrcSet } from "../data/optimizedImageDelivery";
 import { english } from "../i18n/language";
 import { Link, useRoute, type Route } from "../lib/router";
 import { NEWS, local, findNews, newsRoute, type NewsArticle } from "../data/news";
@@ -24,10 +25,14 @@ function DateLabel({ date }: {date: string}) {
   return <time dateTime={date}>{new Date(date+"T12:00:00Z").toLocaleDateString(english?"en-GB":"sr-Latn-RS",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}</time>;
 }
 
+const NEWS_CARD_SIZES = "(min-width: 1280px) 394px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 72px) / 2), calc(100vw - 32px)";
 function NewsCard({ article }: { article: NewsArticle }) {
   return <article className="group bg-white border border-pine-800/15 flex flex-col h-full shadow-sm">
     <Link to={newsRoute(article.slug)} className="block overflow-hidden aspect-[16/10] bg-pine-900" aria-label={local(article.title)}>
-      <img className="w-full h-full object-cover group-hover:scale-[1.035] transition-transform duration-500" loading="lazy" width={800} height={500} src={article.image} {...responsiveImage(article.image, "(min-width: 1280px) 394px, (min-width: 1024px) calc((100vw - 96px) / 3), (min-width: 768px) calc((100vw - 72px) / 2), calc(100vw - 32px)")} alt={local(article.alt)} />
+      <picture className="block w-full h-full">
+        {newsAvifSrcSet[article.image] && <source type="image/avif" srcSet={newsAvifSrcSet[article.image]} sizes={NEWS_CARD_SIZES} />}
+        <img className="w-full h-full object-cover group-hover:scale-[1.035] transition-transform duration-500" loading="lazy" width={800} height={500} src={article.image} {...responsiveImage(article.image, NEWS_CARD_SIZES)} alt={local(article.alt)} />
+      </picture>
     </Link>
     <div className="flex flex-col flex-1 p-6">
       <p className="text-xs font-mono text-moss-500 uppercase tracking-wide flex flex-wrap gap-2"><span>{local(article.category)}</span><span aria-hidden="true">·</span><DateLabel date={article.date}/></p>

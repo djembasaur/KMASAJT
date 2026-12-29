@@ -31,9 +31,10 @@ for (const [url,widths] of Object.entries(assets)) {
   const stem=pathname.slice(1).replace(/\.[^.]+$/,"").replaceAll("/","-");
   const list=[];
   for(const width of widths.filter(w=>w<orig)) {
-    const name=stem+"-"+width+"w.webp";
+    const tunedHero = url === "/hero.webp" && width === 768;
+    const name=stem+"-"+width+"w"+(tunedHero?"-q74":"")+".webp";
     const out=path.join("public/responsive",name);
-    const info=await sharp(input).resize({width,withoutEnlargement:true}).webp({quality:84,effort:5}).toFile(out);
+    const info=await sharp(input).resize({width,withoutEnlargement:true}).webp({quality:tunedHero?74:84,effort:tunedHero?6:5}).toFile(out);
     if(info.width!==width) throw Error("Invalid candidate width: "+name);
     if(info.size >= (await fs.stat(input)).size) { await fs.unlink(out); continue; }
     list.push("/responsive/"+name+" "+width+"w");

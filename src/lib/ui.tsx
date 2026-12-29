@@ -425,7 +425,9 @@ export const Icons = {
 export function LogoMark({ className = "w-9 h-9" }: IP) {
   return (
     <img
-      src={`${BASE}logo-small.webp`}
+      src={`${BASE}responsive/logo-72w.webp`}
+      srcSet={`${BASE}responsive/logo-36w.webp 36w, ${BASE}responsive/logo-72w.webp 72w, ${BASE}responsive/logo-108w.webp 108w, ${BASE}logo-small.webp 144w`}
+      sizes="36px"
       alt="Logotip INSA KMA Fields"
       className={`${className} object-contain`}
       style={{ backgroundColor: "transparent" }}

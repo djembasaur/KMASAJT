@@ -5,6 +5,7 @@ import {SupstratQuizModal} from "../components/SupstratQuizModal";
 import {CultureGrid} from "../components/supstrat/CultureGrid";
 import {SubstrateCategoryCards} from "../components/supstrat/SubstrateCategoryCards";
 import {CoirHero} from "../components/supstrat/FlagshipOverview";
+import {CoirProcess} from "../components/supstrat/CoirProcess";
 import {GrowingGuide} from "../components/supstrat/GrowingGuide";
 import {CoirPrepGuide} from "../components/supstrat/CoirPrepGuide";
 import {FormatDocuments} from "../components/supstrat/FormatDocuments";
@@ -40,6 +41,7 @@ export default function Supstrat(){
   </section>
   <CultureGrid/>
   <GrowingGuide/>
+  <CoirProcess/>
   <div id="priprema" className="coir-sheet"><CoirPrepGuide/></div>
   <FormatDocuments/>
   <section className="coir-wrap py-8 flex flex-wrap gap-4 justify-between items-center border-y border-moss-500/35">

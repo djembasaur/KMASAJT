@@ -6,7 +6,7 @@ export type Localized = { sr: string; en: string };
 export interface NewsArticle {
   slug: string; date: string; image: string;
   category: Localized; alt: Localized; title: Localized; description: Localized;
-  sections: {title: Localized; body: Localized; sources?: {label: Localized; url: string}[]}[];
+  sections: {title: Localized; body: Localized; image?: string; alt?: Localized; sources?: {label: Localized; url: string}[]}[];
   related: string[]; youtube?: string; phoneConsultation?: boolean;
 }
 export const NEWS: NewsArticle[] = [...news].sort((a,b) => b.date.localeCompare(a.date));

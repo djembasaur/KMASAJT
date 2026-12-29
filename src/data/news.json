@@ -1,5 +1,183 @@
 [
   {
+    "slug": "from-tree-to-soil",
+    "date": "2026-12-29",
+    "image": "/remmy-process/01.jpg",
+    "category": {
+      "sr": "Kokosov supstrat",
+      "en": "Coco coir"
+    },
+    "alt": {
+      "sr": "Kokosove ljuske u pogonu Remmy Substrates",
+      "en": "Coconut husks at the Remmy Substrates facility"
+    },
+    "title": {
+      "sr": "Od palme do supstrata – From Tree to Soil",
+      "en": "From Tree to Soil – How coco coir is made"
+    },
+    "description": {
+      "sr": "Zavirite u stvarnu proizvodnju kokosovog supstrata: od odabira sirovine do kontrole kvaliteta i otpreme. Autentične fotografije našeg proizvođača Remmy Substrates prikazuju svaki korak.",
+      "en": "Explore the real coco coir production process: from raw materials to quality control and dispatch. Authentic photographs from our manufacturer, Remmy Substrates, show each stage."
+    },
+    "sections": [
+      {
+        "title": {
+          "sr": "Sirovina",
+          "en": "Raw material"
+        },
+        "body": {
+          "sr": "Proizvodnja počinje od ljuske kokosa, prikupljene od lokalnih uzgajivača. Materijal se pregleda pre skladištenja.",
+          "en": "Production starts with coconut husks sourced from local growers. Incoming material is inspected before storage."
+        },
+        "image": "/remmy-process/01.jpg",
+        "alt": {
+          "sr": "Sirovina – stvarna proizvodnja Remmy Substrates",
+          "en": "Raw material – Remmy Substrates production facility"
+        }
+      },
+      {
+        "title": {
+          "sr": "Usitnjavanje",
+          "en": "Crushing"
+        },
+        "body": {
+          "sr": "Specijalizovana oprema razdvaja i usitnjava ljusku, oslobađajući kokosova vlakna.",
+          "en": "Specialised machinery breaks down the husks and releases coconut fibres."
+        },
+        "image": "/remmy-process/02.jpg",
+        "alt": {
+          "sr": "Usitnjavanje – stvarna proizvodnja Remmy Substrates",
+          "en": "Crushing – Remmy Substrates production facility"
+        }
+      },
+      {
+        "title": {
+          "sr": "Izdvajanje kokosovog treseta",
+          "en": "Pith extraction"
+        },
+        "body": {
+          "sr": "Sitna frakcija ljuske odvaja se od dužih vlakana. Tako nastaje kokosov treset, osnovna komponenta mnogih supstrata.",
+          "en": "The fine husk fraction is separated from longer fibres. The resulting coco pith forms the basis of many growing-media blends."
+        },
+        "image": "/remmy-process/03.jpg",
+        "alt": {
+          "sr": "Izdvajanje kokosovog treseta – stvarna proizvodnja Remmy Substrates",
+          "en": "Pith extraction – Remmy Substrates production facility"
+        }
+      },
+      {
+        "title": {
+          "sr": "Prosejavanje",
+          "en": "Screening"
+        },
+        "body": {
+          "sr": "Prosejavanjem se razvrstava materijal i proverava njegova ujednačenost. Struktura je važna za raspodelu vode i vazduha oko korena.",
+          "en": "Screening grades the material and checks its consistency. Structure matters for the distribution of water and air around roots."
+        },
+        "image": "/remmy-process/04.jpg",
+        "alt": {
+          "sr": "Prosejavanje – stvarna proizvodnja Remmy Substrates",
+          "en": "Screening – Remmy Substrates production facility"
+        }
+      },
+      {
+        "title": {
+          "sr": "Pranje i dodatno pranje",
+          "en": "Washing & extra washing"
+        },
+        "body": {
+          "sr": "Pranjem se smanjuje sadržaj rastvorljivih soli. Proizvođač prati električnu provodljivost (EC) i pH prema zahtevima odgovarajućeg proizvoda.",
+          "en": "Washing reduces soluble salts. The producer monitors electrical conductivity (EC) and pH against the relevant product requirements."
+        },
+        "image": "/remmy-process/05.jpg",
+        "alt": {
+          "sr": "Pranje i dodatno pranje – stvarna proizvodnja Remmy Substrates",
+          "en": "Washing & extra washing – Remmy Substrates production facility"
+        }
+      },
+      {
+        "title": {
+          "sr": "Sušenje",
+          "en": "Drying"
+        },
+        "body": {
+          "sr": "Oprani materijal se suši na otvorenom, a zatim uz pomoć opreme za sušenje, čime se priprema za kompresovanje.",
+          "en": "The washed material is dried outdoors and then processed with drying equipment to prepare it for compression."
+        },
+        "image": "/remmy-process/06.jpg",
+        "alt": {
+          "sr": "Sušenje – stvarna proizvodnja Remmy Substrates",
+          "en": "Drying – Remmy Substrates production facility"
+        }
+      },
+      {
+        "title": {
+          "sr": "Kompresovanje",
+          "en": "Compressing"
+        },
+        "body": {
+          "sr": "Osušeni supstrat se presuje u kompaktne formate. Kompresija olakšava skladištenje i transport; materijal se priprema za upotrebu prema uputstvu za konkretan proizvod.",
+          "en": "Dry substrate is pressed into compact formats. Compression simplifies storage and transport; preparation for use follows the specific product instructions."
+        },
+        "image": "/remmy-process/07.jpg",
+        "alt": {
+          "sr": "Kompresovanje – stvarna proizvodnja Remmy Substrates",
+          "en": "Compressing – Remmy Substrates production facility"
+        }
+      },
+      {
+        "title": {
+          "sr": "Kontrola kvaliteta",
+          "en": "Quality check"
+        },
+        "body": {
+          "sr": "Pre pakovanja proveravaju se karakteristike proizvoda i prisustvo nepoželjnih primesa. Za izbor u proizvodnji važni su tehnički podaci i dokumentacija konkretne partije.",
+          "en": "Before packing, the producer checks product characteristics and unwanted impurities. Product-specific technical data and batch documentation matter when selecting growing media."
+        },
+        "image": "/remmy-process/08.jpg",
+        "alt": {
+          "sr": "Kontrola kvaliteta – stvarna proizvodnja Remmy Substrates",
+          "en": "Quality check – Remmy Substrates production facility"
+        }
+      },
+      {
+        "title": {
+          "sr": "Pakovanje i paletiranje",
+          "en": "Packing & palletising"
+        },
+        "body": {
+          "sr": "Gotov materijal se pakuje i slaže na pripremljene palete za otpremu. Ujednačeno pakovanje olakšava rukovanje do kupca.",
+          "en": "Finished material is packed and stacked on prepared pallets for dispatch. Consistent packaging simplifies handling along the supply chain."
+        },
+        "image": "/remmy-process/09.jpg",
+        "alt": {
+          "sr": "Pakovanje i paletiranje – stvarna proizvodnja Remmy Substrates",
+          "en": "Packing & palletising – Remmy Substrates production facility"
+        }
+      },
+      {
+        "title": {
+          "sr": "Logistika i transport",
+          "en": "Logistics & shipping"
+        },
+        "body": {
+          "sr": "Paletirani proizvodi putuju kopnenim i pomorskim putem do svojih tržišta. Tako se završava put od kokosove ljuske do profesionalnog uzgoja.",
+          "en": "Palletised products travel by road and sea to their markets, completing the journey from coconut husk to professional growing."
+        },
+        "image": "/remmy-process/10.jpg",
+        "alt": {
+          "sr": "Logistika i transport – stvarna proizvodnja Remmy Substrates",
+          "en": "Logistics & shipping – Remmy Substrates production facility"
+        }
+      }
+    ],
+    "related": [
+      "/supstrat",
+      "/sertifikati-i-licence",
+      "/kalkulator"
+    ]
+  },
+  {
     "slug": "poreklo-sadnica-maline",
     "date": "2026-12-28",
     "image": "/dutch-nursery.webp",

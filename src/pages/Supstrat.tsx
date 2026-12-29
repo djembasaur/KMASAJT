@@ -42,6 +42,7 @@ export default function Supstrat(){
   </section>
   <CultureGrid/>
   <GrowingGuide/>
+  <InterviewClips route="/supstrat"/>
   <CoirProcess/>
   <div id="priprema" className="coir-sheet"><CoirPrepGuide/></div>
   <FormatDocuments/>
@@ -49,7 +50,6 @@ export default function Supstrat(){
    <div><p className="coir-label">{t("Planiranje proizvodnje","Production planning")}</p><h2 className="mt-1 font-display font-bold text-pine-950 text-2xl">{t("Koliko vam supstrata treba?","How much coir do you need?")}</h2></div>
    <Link to="/kalkulator" className="btn btn-ghost px-5 py-3">{t("Otvorite kalkulator","Open calculator")} →</Link>
   </section>
-  <InterviewClips route="/supstrat"/>
   <NewsPreview related="/supstrat"/>
   <CropCTA product="INSA ACTIVE PLUS"/>
  </>;

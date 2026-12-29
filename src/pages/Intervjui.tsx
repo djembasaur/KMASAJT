@@ -82,7 +82,7 @@ export function InterviewClips({route}: {route: Route}) {
   return <section className="border-y border-moss-500/25 bg-paper/80" aria-labelledby="interview-clips-title">
     <div className={(collection?"max-w-7xl":"max-w-5xl")+" mx-auto px-4 sm:px-6 py-10 lg:py-14"}>
       <p className="text-xs font-mono uppercase tracking-widest text-moss-500 font-bold">TV B92 · Plodno i rodno</p>
-      <h2 id="interview-clips-title" className="mt-2 font-display font-black text-pine-950 text-[clamp(1.6rem,3vw,2.45rem)]">{collection?t("Intervju po temama","Interview by topic"):t("Sandra Ćapin: iskustva iz prakse","Sandra Ćapin: grower insights")}</h2>
+      <h2 id="interview-clips-title" className="mt-2 font-display font-black text-pine-950 text-[clamp(1.6rem,3vw,2.45rem)]">{collection?t("Intervju po temama","Interview by topic"):t("Iskustva iz prakse","Grower insights")}</h2>
       <p className="mt-2 max-w-2xl text-sm sm:text-base text-ink/75 leading-relaxed">{collection?t("Devet kratkih izdvojenih tema iz razgovora o savremenom uzgoju maline.","Nine short interviews on practical topics in modern raspberry growing."):t("Kratak tematski video iz emisije „Plodno i rodno“.","A short topical clip from the programme Plodno i rodno.")}</p>
       <div className={collection?"grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-6":"grid gap-4 mt-6"}>{items.map(n=><ClipCard key={n} index={n} compact={!collection}/>)}</div>
       {!collection&&<Link to="/intervjui" className="mt-5 inline-block font-semibold text-pine-900 underline underline-offset-4">{t("Ceo intervju i ostali video saveti","Full interview and more video insights")} →</Link>}

@@ -265,121 +265,167 @@ export function Header({ route }: { route: Route }) {
 }
 
 /* ── Footer ──────────────────────────────────────────────── */
+function FooterNewsletter() {
+  const host = React.useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+
+  useEffect(() => {
+    const container = host.current;
+    if (!container || (window as any).__KMA_PRERENDER__) return;
+    let active = true;
+    let loaded = false;
+    let observer: IntersectionObserver | undefined;
+    const load = () => {
+      if (loaded || !active) return;
+      loaded = true;
+      observer?.disconnect();
+      const script = document.createElement("script");
+      script.type = "text/javascript";
+      script.src = "https://app.insakma.rs/form/generate.js?id=3";
+      script.async = true;
+      script.onload = () => {
+        if (!active) return;
+        const form = container.querySelector<HTMLFormElement>("#mauticform_newsletter");
+        const email = container.querySelector<HTMLInputElement>("#mauticform_input_newsletter_email");
+        const label = container.querySelector<HTMLElement>("#mauticform_label_newsletter_email");
+        const help = container.querySelector<HTMLElement>(".mauticform-helpmessage");
+        const submit = container.querySelector<HTMLButtonElement>("#mauticform_input_newsletter_submit");
+        if (!form || !email || !submit) {
+          setStatus("error");
+          return;
+        }
+        email.required = true;
+        email.autocomplete = "email";
+        email.placeholder = english ? "Your email address" : "Vaša e-pošta";
+        if (label) label.textContent = english ? "Email address" : "E-pošta";
+        if (help) help.textContent = english ? "Your email address" : "Vaša e-pošta";
+        submit.textContent = english ? "Subscribe" : "Prijavi se";
+        setStatus("ready");
+      };
+      script.onerror = () => { if (active) setStatus("error"); };
+      container.appendChild(script);
+    };
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) load();
+      }, { rootMargin: "400px" });
+      observer.observe(container);
+    } else load();
+    return () => {
+      active = false;
+      observer?.disconnect();
+      container.replaceChildren();
+    };
+  }, []);
+
+  return (
+    <div className="min-w-0">
+      <style>{`
+        #footer-newsletter .mauticform_wrapper{max-width:none;margin:0}
+        #footer-newsletter .mauticform-page-wrapper{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
+        #footer-newsletter .mauticform-row{margin:0;min-width:0}
+        #footer-newsletter .mauticform-label,#footer-newsletter .mauticform-helpmessage{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+        #footer-newsletter .mauticform-input{height:46px;width:100%;border:1px solid #a9c4ae;background:#fbf9f2;color:#161f17;border-radius:0;padding:10px 12px;font-size:15px}
+        #footer-newsletter .mauticform-input::placeholder{color:#526259}
+        #footer-newsletter .mauticform-button-wrapper .mauticform-button{height:46px;display:inline-flex;align-items:center;justify-content:center;color:#fff;background:#c22249;border:1px solid #c22249;border-radius:0;font-size:14px;padding:0 18px;font-weight:700}
+        #footer-newsletter .mauticform-button-wrapper .mauticform-button:hover{background:#a31a3d}
+        #footer-newsletter .mauticform-input:focus-visible,#footer-newsletter .mauticform-button:focus-visible{outline:2px solid #f2cb7a;outline-offset:3px}
+        #footer-newsletter .mauticform-error,#footer-newsletter .mauticform-errormsg{color:#ffc3ce;font-size:13px}
+        #footer-newsletter .mauticform-message{color:#cbdccb;font-size:13px}
+        #footer-newsletter .mauticform-error:empty,#footer-newsletter .mauticform-message:empty{margin:0}
+        @media(max-width:420px){#footer-newsletter .mauticform-button-wrapper .mauticform-button{padding:0 12px}}
+      `}</style>
+      <div id="footer-newsletter" ref={host} className="min-h-[46px] min-w-0" />
+      {status === "loading" && <p className="text-sm text-sage-300" role="status">{english ? "Loading newsletter signup…" : "Učitavanje forme za prijavu…"}</p>}
+      {status === "error" && <p className="text-sm text-sage-300" role="status">{english ? "Newsletter signup is temporarily unavailable." : "Prijava na newsletter trenutno nije dostupna."}</p>}
+      <p className="mt-2 text-[12px] text-sage-300/90">{english ? "Receive our latest news by email. Unsubscribe at any time." : "Primajte novosti putem e-pošte. Odjava je moguća u svakom trenutku."}</p>
+    </div>
+  );
+}
+
+function SocialLinks() {
+  const socials = [
+    { name: "YouTube", href: "https://www.youtube.com/@insakmafields", bg: "#FF0000",
+      icon: <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true"><path fill="currentColor" d="M9.5 5.5v13L20 12z"/></svg> },
+    { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61597589117272", bg: "#1877F2",
+      icon: <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true"><path fill="currentColor" d="M14 21v-8h2.7l.4-3.1H14v-2c0-.9.3-1.6 1.6-1.6h1.7V3.5c-.3 0-1.3-.2-2.5-.2-2.5 0-4.2 1.5-4.2 4.3v2.3H8V13h2.6v8z"/></svg> },
+    { name: "Instagram", href: CONTACT.instagram, bg: "linear-gradient(145deg,#833AB4,#E1306C,#FCAF45)",
+      icon: <Icons.insta className="w-5 h-5" /> },
+    { name: "TikTok", href: "https://www.tiktok.com/@insakmafields", bg: "#101010",
+      icon: <svg viewBox="0 0 24 24" className="w-5 h-5" aria-hidden="true"><path fill="#25F4EE" d="M13.5 3h3.1c.3 3 1.8 4.6 4.4 4.8v2.9a8 8 0 0 1-4.4-1.4v7.1a5.7 5.7 0 1 1-5.7-5.7h.8v3.2a2.7 2.7 0 1 0 1.8 2.5z" transform="translate(-.7 .4)"/><path fill="#FE2C55" d="M13.5 3h3.1c.3 3 1.8 4.6 4.4 4.8v2.9a8 8 0 0 1-4.4-1.4v7.1a5.7 5.7 0 1 1-5.7-5.7h.8v3.2a2.7 2.7 0 1 0 1.8 2.5z" transform="translate(.6 .2)"/><path fill="#fff" d="M13.5 3h3.1c.3 3 1.8 4.6 4.4 4.8v2.9a8 8 0 0 1-4.4-1.4v7.1a5.7 5.7 0 1 1-5.7-5.7h.8v3.2a2.7 2.7 0 1 0 1.8 2.5z"/></svg> },
+  ];
+  return (
+    <div className="mt-5">
+      <p className="text-xs uppercase tracking-[0.13em] text-sage-300 mb-2">{english ? "Follow us" : "Pratite nas"}</p>
+      <div className="flex flex-wrap gap-2">
+        {socials.map(s => <a key={s.name} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name} className="flex items-center justify-center w-10 h-10 border border-white/20 text-white hover:opacity-80 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey-300" style={{background:s.bg}}>{s.icon}</a>)}
+      </div>
+    </div>
+  );
+}
+
 export function Footer() {
+  const pages: ReadonlyArray<{ to: Route; label: string }> = [
+    {to:"/",label:english?"Home":"Početna"},
+    {to:"/supstrat",label:english?"Substrates":"Supstrati"},
+    {to:"/sadnice",label:english?"Plants":"Sadnice"},
+    {to:"/subvencije",label:english?"Grants":"Subvencije"},
+    {to:"/o-nama",label:english?"About us":"O kompaniji"},
+  ];
+  const offers: ReadonlyArray<{to: Route; label: string}> = [
+    {to:"/supstrat",label:english?"Substrates":"Supstrati"},
+    {to:"/sadnice",label:english?"Plants":"Sadnice"},
+  ];
+  const headClass = "font-mono text-[11px] uppercase tracking-[0.18em] text-cream mb-4";
+  const linkClass = "text-sage-300 hover:text-honey-300 transition-colors";
   return (
     <footer className="bg-pine-950 text-sage-200 dark-rows">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 lg:py-16 grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
-        <div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid gap-x-8 gap-y-8 grid-cols-2 lg:grid-cols-[1.3fr_0.75fr_0.7fr_1.2fr]">
+        <div className="col-span-2 lg:col-span-1 min-w-0">
           <Logo light />
-          <p className="mt-5 text-[15px] leading-relaxed text-sage-300 max-w-sm">
-            Uvozne, EU-sertifikovane sadnice maline iz Holandije i kvalitetan
-            kokosov supstrat prilagođen klimi Srbije — uz stručnu podršku od
-            planiranja do fertirigacije.
-          </p>
-          <p className="mt-5 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-honey-300">
-            <span className="relative flex w-2 h-2">
-              <span className="absolute inline-flex w-full h-full bg-honey-300 animate-pulse-dot" />
-              <span className="relative inline-flex w-2 h-2 bg-honey-400" />
-            </span>
-            Otvorene su rezervacije za proleće i jesen 2027.
-          </p>
+          <p className="mt-4 text-[15px] font-bold text-cream">INSA K.M.A. FIELDS</p>
+          <address className="not-italic mt-1.5 text-[14px] leading-relaxed text-sage-300">
+            Tršćanska 21, 11080<br />{english ? "Belgrade (Zemun), Serbia" : "Beograd (Zemun), Srbija"}
+          </address>
+          <p className="mt-2 text-[13px] leading-relaxed text-sage-300">{english ? "Tax ID" : "PIB"}: 113178670<br />{english ? "Registration no." : "MB"}: 21817724</p>
+          <SocialLinks />
         </div>
-
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cream mb-4">
-            Strane
-          </p>
-          <ul className="space-y-2.5">
-            {NAV.flatMap((n: NavItem) =>
-              isDropdownItem(n)
-                ? n.children.map((child: NavLinkItem) => (
-                    <li key={child.to}>
-                      <Link
-                        to={child.to}
-                        className="text-[15px] text-sage-300 hover:text-honey-300 transition-colors"
-                      >
-                        {child.label}
-                      </Link>
-                    </li>
-                  ))
-                : (
-                    <li key={n.to}>
-                      <Link
-                        to={n.to}
-                        className="text-[15px] text-sage-300 hover:text-honey-300 transition-colors"
-                      >
-                        {n.label}
-                      </Link>
-                    </li>
-                  )
-            )}
+        <nav aria-label={english ? "Footer pages" : "Stranice u podnožju"}>
+          <p className={headClass}>{english ? "Pages" : "Stranice"}</p>
+          <ul className="space-y-2 text-[15px]">
+            {pages.map(p => <li key={p.to}><Link to={p.to} className={linkClass}>{p.label}</Link></li>)}
           </ul>
-        </div>
-
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cream mb-4">
-            Ponuda
-          </p>
-          <ul className="space-y-2.5 text-[15px]">
-            {VARIETIES.map(v => <li key={v.id}><Link to={v.route} className="text-sage-300 hover:text-honey-300 transition-colors">{v.name}</Link></li>)}
-            <li>
-              <Link to="/supstrat" className="text-sage-300 hover:text-honey-300 transition-colors">
-                Kokosov supstrat 1–80 L
-              </Link>
-            </li>
-            {SUBSTRATE_CATEGORIES.map(c=><li key={c.type}><Link to={c.route} className="text-sage-300 hover:text-honey-300 transition-colors">{c.name}</Link></li>)}
-            <li>
-              <Link to="/subvencije" className="text-sage-300 hover:text-honey-300 transition-colors">
-                {english ? "Grants and IPARD" : "Subvencije i IPARD"}
-              </Link>
-            </li>
-            <li>
-              <Link to="/kontakt" className="text-sage-300 hover:text-honey-300 transition-colors">
-                Stručna podrška
-              </Link>
-            </li>
+        </nav>
+        <nav aria-label={english ? "Products" : "Ponuda"}>
+          <p className={headClass}>{english ? "Products" : "Ponuda"}</p>
+          <ul className="space-y-2 text-[15px]">
+            {offers.map(p => <li key={p.to}><Link to={p.to} className={linkClass}>{p.label}</Link></li>)}
           </ul>
-        </div>
-
-        <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-cream mb-4">
-            Kontakt
-          </p>
-          <div className="space-y-3 text-[15px]">
-            <a
-              href={CONTACT.phoneHref}
-              className="flex items-center gap-2.5 text-cream font-semibold hover:text-honey-300 transition-colors"
-            >
-              <Icons.phone className="w-4 h-4 text-rasp-400" /> {CONTACT.phone}
+        </nav>
+        <div className="col-span-2 lg:col-span-1 min-w-0">
+          <Link to="/kontakt" className={headClass+" block hover:text-honey-300"}>{english ? "Contact" : "Kontakt"}</Link>
+          <div className="space-y-2 text-[14px]">
+            <p className="font-bold text-cream text-[16px]">{CONTACT.person}</p>
+            <a href={`mailto:${CONTACT.email}`} className={linkClass+" flex items-center gap-2 break-all"}><Icons.mail className="w-4 h-4 text-rasp-400 shrink-0" />{CONTACT.email}</a>
+            <a href={CONTACT.phoneHref} className={linkClass+" flex items-center gap-2"}><Icons.phone className="w-4 h-4 text-rasp-400 shrink-0" />{CONTACT.phone}</a>
+            <a href="mailto:info@insakma.com" className={linkClass+" flex items-center gap-2 break-all"}><Icons.mail className="w-4 h-4 text-rasp-400 shrink-0" />info@insakma.com</a>
+            <a href="https://wa.me/381648763499" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sage-300 hover:text-cream transition">
+              <span className="shrink-0 flex h-8 w-8 items-center justify-center bg-[#128C7E] text-white"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 11.8A8.5 8.5 0 0 1 8.1 19.4L4 20.5l1.1-4A8.5 8.5 0 1 1 20.5 11.8Z"/><path d="m9 7.6 1.2 2-1 1c.8 1.8 2 3 3.8 3.8l1-1 2 1.2c.7.5.3 1.6-.4 2.1-2.2 1.4-8.3-3.9-8.5-6.4 0-.9.9-2.9 1.9-2.7Z"/></svg></span>
+              <span className="leading-tight"><strong className="block text-cream">WhatsApp Business</strong><span className="text-[13px]">+381 64 876 3499</span></span>
             </a>
-            <a
-              href={`mailto:${CONTACT.email}`}
-              className="flex items-center gap-2.5 text-sage-300 hover:text-honey-300 transition-colors break-all"
-            >
-              <Icons.mail className="w-4 h-4 text-rasp-400 shrink-0" /> {CONTACT.email}
-            </a>
-            <a
-              href={CONTACT.instagram}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-2.5 text-sage-300 hover:text-honey-300 transition-colors"
-            >
-              <Icons.insta className="w-4 h-4 text-rasp-400 shrink-0" /> {CONTACT.instagramLabel}
-            </a>
-            <p className="flex items-center gap-2.5 text-sage-300">
-              <Icons.pin className="w-4 h-4 text-rasp-400 shrink-0" /> Dostava širom Srbije
-            </p>
           </div>
-          <CTA id="cta-footer" href="/kontakt" className="mt-6">
-            Zatražite ponudu
-          </CTA>
         </div>
       </div>
-
       <div className="border-t border-cream/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-sage-300/70">
-          <p>© {new Date().getFullYear()} INSA KMA Fields</p>
-          <p>Sertifikovan sadni materijal · Kokosov supstrat · Podrška do berbe</p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid lg:grid-cols-2 gap-4 lg:gap-12 items-center">
+          <div><h2 className="font-display font-bold text-cream text-[21px]">Newsletter</h2><p className="mt-1 text-[14px] leading-relaxed text-sage-300">{english ? "Stay up to date with news, practical tips and developments from INSA KMA." : "Budite u toku sa novostima, praktičnim savetima i aktuelnostima iz INSA KMA."}</p></div>
+          <FooterNewsletter />
+        </div>
+      </div>
+      <div className="border-t border-cream/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 font-mono text-[11px] text-sage-300/80">
+          <p>© {new Date().getFullYear()} INSA K.M.A. FIELDS</p>
+          <p>{english ? "Certified planting material · Coco coir · Professional support" : "Sertifikovan sadni materijal · Kokosov supstrat · Stručna podrška"}</p>
         </div>
       </div>
     </footer>
